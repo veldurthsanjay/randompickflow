@@ -83,7 +83,8 @@ export function YesNoWheelPage() {
     setIsSpinning(true);
     soundEngine.setMuted(!soundEnabled);
     if (soundEnabled) soundEngine.unlock();
-    trackEvent('wheel_spun', { tool: 'yes-or-no-wheel' });
+    trackEvent('wheel_spin', { tool: 'yes-or-no-wheel' });
+    trackEvent('tool_used', { tool: 'yes-or-no-wheel' });
 
     let handled = false;
     const soundSnapshot = soundEnabled;

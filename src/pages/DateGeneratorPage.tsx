@@ -87,7 +87,7 @@ export function DateGeneratorPage() {
         picked.push(candidate);
       }
       setResults(picked);
-      trackEvent('selection_completed', { tool: 'random-date-generator' });
+      trackEvent('tool_used', { tool: 'random-date-generator' });
       return;
     }
 
@@ -119,7 +119,7 @@ export function DateGeneratorPage() {
     }
 
     setResults(picked);
-    trackEvent('selection_completed', { tool: 'random-date-generator' });
+    trackEvent('tool_used', { tool: 'random-date-generator' });
   };
 
   return (
@@ -306,13 +306,14 @@ export function DateGeneratorPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
                         exportRowsToCsv(
                           ['Index', 'Date', 'ISO'],
                           results.map((d, i) => [i + 1, formatDate(d, format), formatDate(d, 'iso')]),
                           `random-dates-${Date.now()}.csv`
-                        )
-                      }
+                        );
+                        trackEvent('result_exported', { tool: 'random-date-generator', export_format: 'csv' });
+                      }}
                       className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-violet-700 cursor-pointer"
                     >
                       <FileSpreadsheet className="w-3.5 h-3.5" />

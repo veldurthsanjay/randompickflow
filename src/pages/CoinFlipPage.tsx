@@ -315,7 +315,8 @@ export function CoinFlipPage() {
         T: prev.T + outcomes.filter((o) => o === 'T').length,
       }));
       setFlipping(false);
-      trackEvent('selection_completed', { tool: 'coin-flip' });
+      trackEvent('coin_flip', { tool: 'coin-flip', entry_count: coinCount });
+      trackEvent('tool_used', { tool: 'coin-flip' });
     }, prefersReduced ? 130 : 760);
   };
 

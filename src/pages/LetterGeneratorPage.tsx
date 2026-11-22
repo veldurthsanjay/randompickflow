@@ -79,7 +79,7 @@ export function LetterGeneratorPage() {
       });
     }
     soundEngine.playTick(0.7);
-    trackEvent('selection_completed', { tool: 'random-letter-generator' });
+    trackEvent('tool_used', { tool: 'random-letter-generator' });
   };
 
   return (

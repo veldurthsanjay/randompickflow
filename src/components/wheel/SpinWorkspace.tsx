@@ -217,12 +217,25 @@ export function SpinWorkspace({
       soundEngine.unlock();
     }
 
-    trackEvent('wheel_spun', {
+    trackEvent('wheel_spin', {
       tool: toolSlug,
       reveal_style: customization.revealStyle,
+      entry_count: activeEntries.length,
       entry_count_bucket: bucketEntryCount(activeEntries.length),
       weighted: weightedMode,
     });
+    trackEvent('tool_used', {
+      tool: toolSlug,
+      reveal_style: customization.revealStyle,
+      entry_count: activeEntries.length,
+    });
+    if (toolSlug === 'random-name-picker') {
+      trackEvent('name_pick', {
+        tool: 'random-name-picker',
+        reveal_style: customization.revealStyle,
+        entry_count: activeEntries.length,
+      });
+    }
 
     const primaryWinner = chosen[0];
     const poolSnapshot = activeEntries.map((e) => e.label);
@@ -410,6 +423,7 @@ export function SpinWorkspace({
     };
     const slug = (wheelTitle || 'randompickflow-wheel').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     exportJsonFile(wheelExport, `${slug}.json`);
+    trackEvent('result_exported', { tool: toolSlug, export_format: 'json' });
   };
 
   const compactPresentation = presentationMode && stageSize.height > 0 && stageSize.height < 560;

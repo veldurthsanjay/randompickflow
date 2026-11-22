@@ -168,7 +168,12 @@ export function GiveawayPickerPage() {
         void mod.default({ particleCount: 75, spread: 70, origin: { y: 0.55 } });
       });
     }
-    trackEvent('selection_completed', { tool: 'giveaway-picker', weighted: supportWeights });
+    trackEvent('giveaway_draw', {
+      tool: 'giveaway-picker',
+      entry_count: parsedEntries.length,
+      weighted: supportWeights,
+    });
+    trackEvent('tool_used', { tool: 'giveaway-picker' });
   };
 
   const handleStartDraw = () => {
@@ -556,7 +561,7 @@ export function GiveawayPickerPage() {
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
                       downloadWinnerImagePng({
                         heading: result.title,
                         winners: result.primaryWinners.map((w) => w.label),
@@ -564,8 +569,9 @@ export function GiveawayPickerPage() {
                         weighted: result.weighted,
                         timestamp: result.timestamp,
                         commitmentHash: result.fingerprint,
-                      })
-                    }
+                      });
+                      trackEvent('result_exported', { tool: 'giveaway-picker', export_format: 'png' });
+                    }}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -574,7 +580,7 @@ export function GiveawayPickerPage() {
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
                       exportRowsToCsv(
                         ['Tier', 'Rank', 'Entrant', 'Weight', 'Timestamp', 'Draw Reference Code'],
                         [
@@ -596,8 +602,9 @@ export function GiveawayPickerPage() {
                           ]),
                         ],
                         `giveaway-${result.timestamp}.csv`
-                      )
-                    }
+                      );
+                      trackEvent('result_exported', { tool: 'giveaway-picker', export_format: 'csv' });
+                    }}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5" />

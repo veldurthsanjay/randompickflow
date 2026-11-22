@@ -137,7 +137,7 @@ export function ImagePickerPage() {
           prev.map((img) => (img.id === chosen.id ? { ...img, eliminated: true } : img))
         );
       }
-      trackEvent('selection_completed', { tool: 'random-image-picker' });
+      trackEvent('tool_used', { tool: 'random-image-picker' });
     };
 
     if (prefersReduced || poolSnapshot.length === 1) {

@@ -1,28 +1,44 @@
 /**
  * Consent-aware, privacy-preserving Google Analytics 4 (GA4) tracker.
- * - Disabled by default unless VITE_ANALYTICS_ENABLED="true" and a valid VITE_GA_MEASUREMENT_ID is configured.
- * - Loads gtag.js dynamically ONLY after explicit user analytics consent.
- * - Configures send_page_view: false and emits single deduplicated, sanitized canonical page_view events
- *   so query parameters (?wheel=...), URL fragments (#wheel=...), and participant names NEVER leak to GA4.
- * - Supports full consent revocation via ga-disable flag and gtag('consent', 'update').
+ * - Measurement ID: G-WPN3141XBC (or configured via VITE_GA_MEASUREMENT_ID)
+ * - Basic Consent Mode: gtag.js is strictly NOT loaded until explicit user analytics consent is granted.
+ * - Revocation & Opt-Out: Immediately honored via window['ga-disable-G-XXXX'] and gtag('consent', 'update').
+ * - Advertising personalization disabled (allow_google_signals: false, allow_ad_personalization_signals: false).
+ * - Strips all query parameters (?wheel=...) and URL fragments (#wheel=...) before transmission.
+ * - Only non-sensitive parameters (tool type, reveal style, entry count, export format) are allowlisted.
+ * - Participant names, student rosters, uploaded files, and custom entries are never transmitted.
+ * - Deduplicates page views across React Router navigations and StrictMode remounts.
  */
 
 import { SITE_CONFIG } from '../../config/site';
 
 export type SafeAnalyticsEvent =
+  | 'wheel_spin'
+  | 'name_pick'
+  | 'team_generated'
+  | 'number_generated'
+  | 'dice_roll'
+  | 'coin_flip'
+  | 'giveaway_draw'
+  | 'template_loaded'
+  | 'tool_used'
+  | 'wheel_saved'
+  | 'result_exported'
+  | 'presentation_started'
+  | 'pickflow_completed'
+  // Preserved event names for compatibility
   | 'tool_viewed'
   | 'wheel_spun'
   | 'selection_completed'
   | 'template_used'
   | 'file_import_completed'
-  | 'team_generated'
-  | 'result_exported'
   | 'workflow_completed'
   | 'app_error';
 
 const ALLOWED_PARAM_KEYS = new Set([
   'tool',
   'reveal_style',
+  'entry_count',
   'entry_count_bucket',
   'weighted',
   'template_id',
@@ -41,14 +57,19 @@ export interface ConsentState {
 
 const CONSENT_STORAGE_KEY = 'rpf_consent_v1';
 const GA_ID_REGEX = /^G-[A-Z0-9]{6,20}$/i;
+export const DEFAULT_GA_MEASUREMENT_ID = 'G-WPN3141XBC';
 
 export function getAnalyticsConfig(env: Record<string, unknown> = import.meta.env as Record<string, unknown>) {
-  const enabledFlag = String(env.VITE_ANALYTICS_ENABLED || '').toLowerCase() === 'true';
-  const measurementId = String(env.VITE_GA_MEASUREMENT_ID || '').trim();
-  const validId = GA_ID_REGEX.test(measurementId);
+  const rawId = env.VITE_GA_MEASUREMENT_ID !== undefined
+    ? String(env.VITE_GA_MEASUREMENT_ID).trim()
+    : DEFAULT_GA_MEASUREMENT_ID;
+  const validId = GA_ID_REGEX.test(rawId);
+  const enabledFlag = env.VITE_ANALYTICS_ENABLED !== undefined
+    ? String(env.VITE_ANALYTICS_ENABLED).toLowerCase() === 'true'
+    : validId;
   return {
     enabled: enabledFlag && validId,
-    measurementId: validId ? measurementId : '',
+    measurementId: validId ? rawId : '',
   };
 }
 
@@ -80,11 +101,9 @@ export function sanitizeConsentForDeployment(
 
 /**
  * Determines whether the first-visit optional cookie consent banner should be displayed.
- * - Never displays when BOTH optional analytics and advertising are disabled
- *   (strictly essential local storage does not require an opt-in consent banner).
+ * - Never displays when BOTH optional analytics and advertising are disabled.
  * - Never displays once the visitor has made a choice, during presentation mode, or while the modal is open.
- * - Defers to a verified Google-certified CMP (TCF v2.2 ping + loaded status) when advertising is managed
- *   by the CMP and optional first-party analytics is disabled, avoiding duplicate consent prompts.
+ * - Defers to a verified Google-certified CMP when advertising is active and first-party analytics is disabled.
  */
 export function shouldDisplayConsentBanner(input: ConsentBannerVisibilityInput): boolean {
   if (input.decided || input.presentationMode || input.modalOpen) return false;
@@ -140,7 +159,7 @@ let gtagScriptInjected = false;
 let lastTrackedPagePath: string | null = null;
 
 /**
- * Resets internal page-view deduplication state (used in unit tests).
+ * Resets internal page-view and script injection state (used in unit tests).
  */
 export function __resetAnalyticsTrackerForTests(): void {
   gtagScriptInjected = false;
@@ -148,7 +167,8 @@ export function __resetAnalyticsTrackerForTests(): void {
 }
 
 /**
- * Synchronizes GA4 script loading and Google Consent Mode v2 state with user preferences.
+ * Synchronizes GA4 script loading and Google Consent Mode state with user preferences.
+ * Implements Google Basic Consent Mode: gtag.js is only injected when analytics consent is granted.
  */
 export function syncAnalyticsConsent(consent: ConsentState): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -172,8 +192,12 @@ export function syncAnalyticsConsent(consent: ConsentState): void {
     });
   }
 
+  // Google Basic Consent Mode:
   // Only inject gtag.js when analytics consent is explicitly granted
-  if (consent.analytics && !gtagScriptInjected) {
+  const existingScript = document.querySelector<HTMLScriptElement>(
+    'script[data-rpf-analytics="ga4"], script[src*="googletagmanager.com/gtag/js"]'
+  );
+  if (consent.analytics && (!gtagScriptInjected || !existingScript)) {
     gtagScriptInjected = true;
     w.dataLayer = w.dataLayer || [];
     const gtag = (...args: unknown[]) => {
@@ -188,17 +212,23 @@ export function syncAnalyticsConsent(consent: ConsentState): void {
       ad_personalization: consent.advertising ? 'granted' : 'denied',
     });
     gtag('js', new Date());
-    // Disable automatic page_view so raw query/fragment URLs are never transmitted
+
+    // Disable automatic page_view and advertising personalization
     gtag('config', measurementId, {
       anonymize_ip: true,
       send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      restricted_data_processing: true,
     });
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    script.dataset.rpfAnalytics = 'ga4';
-    document.head.appendChild(script);
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      script.dataset.rpfAnalytics = 'ga4';
+      document.head.appendChild(script);
+    }
 
     // Emit one sanitized initial page_view for the current route
     trackPageView(window.location.pathname, document.title);

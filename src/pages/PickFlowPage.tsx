@@ -91,10 +91,11 @@ export function PickFlowPage() {
     const res = executePickFlow(steps);
     setExecution(res);
     if (!res.hasErrors) {
-      trackEvent('workflow_completed', {
+      trackEvent('pickflow_completed', {
         tool: 'pickflow',
         step_count: steps.filter((s) => s.enabled).length,
       });
+      trackEvent('tool_used', { tool: 'pickflow' });
     }
   };
 

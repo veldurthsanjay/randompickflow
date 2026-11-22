@@ -57,9 +57,29 @@ export function PrivacyPolicyPage() {
       <p>
         RandomPickFlow never sends participant names, student rosters, or uploaded file contents to analytics or advertising services. When you choose to create a shareable wheel link, your entries are stored inside the link fragment so they are not sent to our servers, and only after you confirm that no private personal information is included.
       </p>
-      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">3. Optional Analytics & Advertising</h2>
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">3. Google Analytics 4 & Consent Management</h2>
       <p>
-        Non-personal product analytics and advertisements load only when enabled and permitted by your privacy preferences. Page-view metrics record only general page paths without participant lists or shared wheel data. You can review or change your choices anytime using the Privacy & Cookie Settings link in the footer.
+        RandomPickFlow uses Google Analytics 4 (GA4) with measurement ID G-WPN3141XBC to measure aggregate, anonymous tool usage and improve site reliability. Google Analytics operates under Google Basic Consent Mode:
+      </p>
+      <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+        <li>
+          <strong>Basic Consent Mode:</strong> No analytics scripts (gtag.js) are loaded and no tracking cookies or network pings are initiated until you explicitly grant analytics consent.
+        </li>
+        <li>
+          <strong>Rejection & Revocation:</strong> If you decline or revoke analytics consent, the gtag script is not loaded, existing tracking is disabled immediately via the Google Analytics opt-out property (ga-disable), and consent state is set to denied.
+        </li>
+        <li>
+          <strong>Sanitized Route Tracking:</strong> Page views track strictly sanitized canonical pathnames. All query parameters (such as ?wheel=...) and URL hash fragments are stripped before transmission to prevent accidental data leaks.
+        </li>
+        <li>
+          <strong>Anonymous Custom Events:</strong> Custom events (such as wheel spins, name picks, team generation, number generation, dice rolls, coin flips, giveaway draws, template loading, tool usage, wheel saving, result exports, and PickFlow completions) transmit only high-level parameters like tool type, reveal style, entry count, and export format. Participant names, student rosters, uploaded files, and custom wheel entries are never sent.
+        </li>
+        <li>
+          <strong>No Advertising Personalization:</strong> Advertising personalization signals and ad-related tracking remain disabled.
+        </li>
+      </ul>
+      <p>
+        You can review or change your privacy choices at any time using the Privacy & Cookie Settings link in the footer.
       </p>
     </LegalShell>
   );

@@ -20,6 +20,7 @@ import { cryptoShuffle } from '../lib/random/engine';
 import { localDb } from '../lib/storage/db';
 import { soundEngine } from '../lib/sound/audio';
 import { normalizeHex } from '../lib/a11y/contrast';
+import { trackEvent } from '../lib/analytics/tracker';
 
 function normalizeTextColorSetting(val: unknown, fallback: 'auto' | string): 'auto' | string {
   if (typeof val !== 'string') return fallback;
@@ -468,6 +469,7 @@ export const useWheelStore = create<WheelStoreState>((set, get) => ({
     const all = await localDb.listSavedWheels();
     set({ savedWheels: all, wheelTitle: saved.name });
     scheduleWorkingPersist(get());
+    trackEvent('wheel_saved', { entry_count: s.entries.length });
     return saved;
   },
 
@@ -556,6 +558,7 @@ export const useWheelStore = create<WheelStoreState>((set, get) => ({
   },
 
   loadTemplate: (name, entries, themeId) => {
+    trackEvent('template_loaded', { template_id: name });
     const built = entries.map((e) => createEntry(e));
     // Reset history and eliminatedEntries to prevent history leakage from previous wheels
     set((s) => ({

@@ -6,6 +6,7 @@ import {
   sanitizeConsentForDeployment,
   saveConsentState,
   syncAnalyticsConsent,
+  trackEvent,
 } from '../lib/analytics/tracker';
 import { ADVERTISEMENT_CONFIG } from '../config/advertisements';
 
@@ -109,7 +110,12 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ workspaceMode: mode });
   },
 
-  setPresentationMode: (active) => set({ presentationMode: active }),
+  setPresentationMode: (active) => {
+    if (active) {
+      trackEvent('presentation_started');
+    }
+    set({ presentationMode: active });
+  },
 
   updateConsent: (next) => {
     const analyticsEnabled = getAnalyticsConfig().enabled;

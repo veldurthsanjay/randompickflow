@@ -6,6 +6,7 @@ import { ConsentBanner } from './components/layout/ConsentBanner';
 import { ConsentModal } from './components/layout/ConsentModal';
 import { AdProvider } from './components/ads/AdProvider';
 import { useWheelStore } from './stores/useWheelStore';
+import { trackPageView } from './lib/analytics/tracker';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -79,6 +80,18 @@ function ScrollToTop() {
   return null;
 }
 
+function RoutePageViewTracker() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Schedule on microtask/next tick so child route's SeoHead has updated document.title
+    const timer = window.setTimeout(() => {
+      trackPageView(pathname, document.title);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+  return null;
+}
+
 function RouteFallback() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
@@ -102,6 +115,7 @@ export default function App() {
     <BrowserRouter>
       <AdProvider>
         <ScrollToTop />
+        <RoutePageViewTracker />
         <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100">
           <Header />
           <main className="flex-1">

@@ -90,7 +90,9 @@ export function TeamGeneratorPage() {
     trackEvent('team_generated', {
       tool: 'random-team-generator',
       team_count: generated.teams.length,
+      entry_count: participants.length,
     });
+    trackEvent('tool_used', { tool: 'random-team-generator' });
   };
 
   const handleAddConstraint = () => {

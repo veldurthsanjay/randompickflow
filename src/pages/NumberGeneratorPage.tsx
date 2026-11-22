@@ -55,7 +55,11 @@ export function NumberGeneratorPage() {
     setResults(res.values);
     setHistory((prev) => [{ values: res.values, time: new Date().toLocaleTimeString() }, ...prev].slice(0, 30));
     soundEngine.playTick(0.6);
-    trackEvent('selection_completed', { tool: 'random-number-generator' });
+    trackEvent('number_generated', {
+      tool: 'random-number-generator',
+      entry_count: res.values.length,
+    });
+    trackEvent('tool_used', { tool: 'random-number-generator' });
   };
 
   return (
@@ -107,13 +111,14 @@ export function NumberGeneratorPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
                     exportRowsToCsv(
                       ['Index', 'Value'],
                       results.map((v, i) => [i + 1, v]),
                       `random-numbers-${Date.now()}.csv`
-                    )
-                  }
+                    );
+                    trackEvent('result_exported', { tool: 'random-number-generator', export_format: 'csv' });
+                  }}
                   className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-violet-700 cursor-pointer"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5" />

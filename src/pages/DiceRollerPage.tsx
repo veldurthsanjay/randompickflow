@@ -97,7 +97,8 @@ export function DiceRollerPage() {
         [{ ...snapshot, id: nextSeq, time: new Date().toLocaleTimeString() }, ...prev].slice(0, 30)
       );
       setRolling(false);
-      trackEvent('selection_completed', { tool: 'dice-roller' });
+      trackEvent('dice_roll', { tool: 'dice-roller', entry_count: count });
+      trackEvent('tool_used', { tool: 'dice-roller' });
     }, prefersReduced ? 120 : 480);
   };
 

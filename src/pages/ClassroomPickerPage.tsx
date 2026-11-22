@@ -22,6 +22,7 @@ import {
 import { sanitizeLabel } from '../lib/security/sanitize';
 import { soundEngine } from '../lib/sound/audio';
 import { useAppStore } from '../stores/useAppStore';
+import { trackEvent } from '../lib/analytics/tracker';
 import { ClassroomList, ClassroomStudent, GeneratedTeam } from '../types';
 
 function createDefaultClassroom(): ClassroomList {
@@ -199,6 +200,8 @@ export function ClassroomPickerPage() {
 
     setSelectedStudent(picked);
     setSelectedQuestion(question);
+    trackEvent('name_pick', { tool: 'classroom-picker' });
+    trackEvent('tool_used', { tool: 'classroom-picker' });
     setLastModeSummary(
       pick.modeUsed === 'fairness'
         ? `Fairness Tracker (drawn from ${pick.candidatePoolSize} student${pick.candidatePoolSize === 1 ? '' : 's'} with fewest picks)`

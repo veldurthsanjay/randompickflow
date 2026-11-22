@@ -37,6 +37,7 @@ export function TemplatesPage() {
 
   const handleUseTemplate = (tpl: TemplateItem) => {
     loadTemplate(tpl.name, tpl.entries, tpl.themeId);
+    trackEvent('template_loaded', { template_id: tpl.id });
     trackEvent('template_used', { template_id: tpl.id });
     navigate('/');
   };

@@ -37,6 +37,7 @@ export function HomePage() {
 
   const handleLaunchTemplate = (tpl: (typeof WHEEL_TEMPLATES)[number]) => {
     loadTemplate(tpl.name, tpl.entries, tpl.themeId);
+    trackEvent('template_loaded', { template_id: tpl.id });
     trackEvent('template_used', { template_id: tpl.id });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

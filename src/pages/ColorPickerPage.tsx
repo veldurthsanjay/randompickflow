@@ -98,7 +98,7 @@ export function ColorPickerPage() {
       }
       return next;
     });
-    trackEvent('selection_completed', { tool: 'random-color-picker' });
+    trackEvent('tool_used', { tool: 'random-color-picker' });
   };
 
   const handleCountChange = (n: number) => {
