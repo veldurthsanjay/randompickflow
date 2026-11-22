@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-giveaway" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <filter id="sh-tpl-giveaway" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#9D174D" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-giveaway)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.32" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Confetti accents -->
+  <circle cx="62" cy="48" r="4" fill="#F43F5E"/>
+  <rect x="82" y="34" width="9" height="4" rx="2" transform="rotate(-24 82 34)" fill="#7C3AED"/>
+  <circle cx="256" cy="44" r="4.5" fill="#F59E0B"/>
+  <rect x="240" y="72" width="10" height="4" rx="2" transform="rotate(28 240 72)" fill="#10B981"/>
+  <circle cx="72" cy="148" r="3.5" fill="#0EA5E9"/>
+  <rect x="252" y="146" width="8" height="4" rx="2" transform="rotate(-18 252 146)" fill="#EC4899"/>
+  <!-- Main gift box & golden ticket -->
+  <g filter="url(#sh-tpl-giveaway)">
+    <!-- Gift box body -->
+    <rect x="82" y="92" width="104" height="76" rx="12" fill="#7C3AED"/>
+    <rect x="74" y="72" width="120" height="26" rx="9" fill="#6D28D9"/>
+    <!-- Ribbons -->
+    <rect x="125" y="72" width="18" height="96" fill="#F59E0B"/>
+    <rect x="82" y="122" width="104" height="14" fill="#F59E0B"/>
+    <!-- Bow loops -->
+    <path d="M134 72 C116 72 106 54 118 46 C128 40 134 56 134 72 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M134 72 C152 72 162 54 150 46 C140 40 134 56 134 72 Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="134" cy="70" r="6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Floating winning raffle ticket -->
+    <g transform="translate(152,54) rotate(-8)">
+      <rect x="0" y="0" width="106" height="58" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+      <rect x="10" y="10" width="86" height="38" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-dasharray="4 3" stroke-width="1.2"/>
+      <path d="M32 22 L34.5 27.2 L40 28 L36 31.8 L37 37.2 L32 34.5 L27 37.2 L28 31.8 L24 28 L29.5 27.2 Z" fill="#F59E0B"/>
+      <rect x="46" y="21" width="38" height="6" rx="3" fill="#0F172A"/>
+      <rect x="46" y="32" width="26" height="4.5" rx="2.25" fill="#B45309"/>
+    </g>
+  </g>
+</svg>

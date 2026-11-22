@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-yn" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+    <filter id="sh-yn" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-yn)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-yn)">
+    <circle cx="160" cy="106" r="72" fill="#FFFFFF"/>
+    <g transform="translate(160,106)">
+      <!-- Left half YES (Emerald) -->
+      <path d="M0 -66 A66 66 0 0 0 0 66 Z" fill="#10B981"/>
+      <!-- Right half NO (Rose) -->
+      <path d="M0 -66 A66 66 0 0 1 0 66 Z" fill="#F43F5E"/>
+      <line x1="0" y1="-66" x2="0" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="-34" y="6" text-anchor="middle" font-family="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">YES</text>
+      <text x="34" y="6" text-anchor="middle" font-family="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">NO</text>
+      <circle cx="0" cy="0" r="16" fill="#0F172A" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <!-- Pointer -->
+  <path d="M160 44 L151 22 C150 19 152 17 155 17 H165 C168 17 170 19 169 22 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

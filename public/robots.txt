@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /saved-wheels
+Disallow: /live/
+
+Sitemap: https://randompickflow.online/sitemap.xml

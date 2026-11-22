@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-weekend" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="sky-postcard" x1="60" y1="32" x2="250" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <filter id="sh-tpl-weekend" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0369A1" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-weekend)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.32" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-tpl-weekend)">
+    <!-- Scenic Postcard Frame -->
+    <rect x="58" y="28" width="204" height="142" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Postcard Landscape Viewport -->
+    <clipPath id="clip-weekend">
+      <rect x="70" y="40" width="180" height="86" rx="10"/>
+    </clipPath>
+    <g clip-path="url(#clip-weekend)">
+      <rect x="70" y="40" width="180" height="86" fill="url(#sky-postcard)"/>
+      <!-- Sun -->
+      <circle cx="214" cy="64" r="14" fill="#FDE047"/>
+      <!-- Soft clouds -->
+      <rect x="86" y="54" width="38" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.85"/>
+      <rect x="132" y="64" width="28" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.7"/>
+      <!-- Mountains & Trail -->
+      <path d="M68 126 L124 74 L172 126 Z" fill="#059669"/>
+      <path d="M138 126 L192 80 L252 126 Z" fill="#10B981"/>
+      <path d="M124 74 L134 84 L124 88 L114 84 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    <!-- Map Pin Badge -->
+    <circle cx="238" cy="116" r="15" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M238 108 C234 108 231 111 231 114.8 C231 119.5 238 124.5 238 124.5 C238 124.5 245 119.5 245 114.8 C245 111 242 108 238 108 Z" fill="#FFFFFF"/>
+    <circle cx="238" cy="114.5" r="2.5" fill="#F43F5E"/>
+    <!-- Bottom caption lines -->
+    <rect x="72" y="138" width="94" height="7" rx="3.5" fill="#0F172A"/>
+    <rect x="72" y="151" width="62" height="5" rx="2.5" fill="#94A3B8"/>
+    <circle cx="196" cy="147" r="6" fill="#F59E0B"/>
+    <circle cx="212" cy="147" r="6" fill="#0EA5E9"/>
+  </g>
+</svg>

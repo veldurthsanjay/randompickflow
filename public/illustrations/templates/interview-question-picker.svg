@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-interview" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="sh-tpl-interview" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1E293B" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-interview)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.38" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-tpl-interview)">
+    <!-- Back stacked prompt card -->
+    <rect x="74" y="28" width="188" height="114" rx="14" fill="#E2E8F0"/>
+    <!-- Middle card -->
+    <rect x="64" y="38" width="188" height="114" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <!-- Front highlighted interview question card -->
+    <rect x="54" y="48" width="194" height="118" rx="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+    <!-- Question mark emblem -->
+    <rect x="72" y="66" width="34" height="34" rx="10" fill="#4F46E5"/>
+    <path d="M84 78 C84 74.5 86.5 72.5 89.5 72.5 C92.5 72.5 94.5 74.3 94.5 76.8 C94.5 79 92.8 80 91 81.2 C89.8 82 89.2 82.8 89.2 84.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="89.2" cy="89.5" r="1.7" fill="#FFFFFF"/>
+    <!-- Prompt lines -->
+    <rect x="118" y="70" width="110" height="8" rx="4" fill="#0F172A"/>
+    <rect x="118" y="85" width="84" height="6" rx="3" fill="#64748B"/>
+    <rect x="72" y="114" width="156" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="72" y="128" width="126" height="6" rx="3" fill="#E2E8F0"/>
+    <!-- Rating rubric indicator -->
+    <circle cx="234" cy="144" r="18" fill="#10B981" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M226 144 L231.5 149.5 L242.5 138.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

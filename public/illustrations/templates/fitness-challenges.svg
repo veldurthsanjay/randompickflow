@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-fitness" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="sh-tpl-fitness" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F766E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-fitness)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-tpl-fitness)">
+    <!-- Main Fitness Ring Card -->
+    <rect x="44" y="34" width="136" height="132" rx="18" fill="#0F172A"/>
+    <circle cx="112" cy="100" r="44" stroke="#1E293B" stroke-width="10"/>
+    <circle cx="112" cy="100" r="44" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="212 276" transform="rotate(-90 112 100)"/>
+    <circle cx="112" cy="100" r="30" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-dasharray="140 188" transform="rotate(-40 112 100)"/>
+    <!-- Dumbbell icon in ring center -->
+    <rect x="97" y="97" width="30" height="6" rx="3" fill="#FFFFFF"/>
+    <rect x="93" y="90" width="7" height="20" rx="3" fill="#F59E0B"/>
+    <rect x="124" y="90" width="7" height="20" rx="3" fill="#F59E0B"/>
+
+    <!-- Stacked Challenge Rep Tiles on right -->
+    <rect x="194" y="36" width="84" height="38" rx="11" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+    <circle cx="212" cy="55" r="9" fill="#D1FAE5"/>
+    <path d="M208 55 L211 58 L216 52" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="228" y="48" width="36" height="6" rx="3" fill="#0F172A"/>
+    <rect x="228" y="59" width="24" height="4.5" rx="2.25" fill="#10B981"/>
+
+    <rect x="194" y="82" width="84" height="38" rx="11" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <circle cx="212" cy="101" r="9" fill="#E0F2FE"/>
+    <path d="M212 96 V101 L215 103" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="228" y="94" width="36" height="6" rx="3" fill="#334155"/>
+    <rect x="228" y="105" width="28" height="4.5" rx="2.25" fill="#94A3B8"/>
+
+    <rect x="194" y="128" width="84" height="38" rx="11" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <circle cx="212" cy="147" r="9" fill="#FEF3C7"/>
+    <path d="M212 141 L216 149 H208 Z" fill="#D97706"/>
+    <rect x="228" y="140" width="32" height="6" rx="3" fill="#334155"/>
+    <rect x="228" y="151" width="22" height="4.5" rx="2.25" fill="#94A3B8"/>
+  </g>
+</svg>

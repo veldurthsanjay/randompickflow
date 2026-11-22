@@ -1,0 +1,6 @@
+{
+  "name": "RandomPickFlow",
+  "description": "Pick anything. Decide instantly. Free cryptographically fair spin-the-wheel, random name picker, team generator, classroom fairness picker, and visual PickFlow workflow builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

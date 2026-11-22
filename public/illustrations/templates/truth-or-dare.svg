@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-tod" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+    <filter id="sh-tpl-tod" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#312E81" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-tod)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-tpl-tod)">
+    <!-- Left Card: TRUTH -->
+    <g transform="translate(50,36) rotate(-7)">
+      <rect x="0" y="0" width="110" height="132" rx="16" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="55" cy="48" r="22" fill="#6366F1"/>
+      <!-- Speech bubble icon -->
+      <path d="M44 42 C44 38 48 35 55 35 C62 35 66 38 66 44 C66 49 62 52 55 52 L48 57 L49 52 C45.5 50.5 44 47.5 44 42 Z" fill="#FFFFFF"/>
+      <rect x="26" y="84" width="58" height="8" rx="4" fill="#FFFFFF"/>
+      <rect x="34" y="100" width="42" height="5" rx="2.5" fill="#C7D2FE"/>
+      <rect x="40" y="111" width="30" height="5" rx="2.5" fill="#A5B4FC"/>
+    </g>
+    <!-- Right Card: DARE -->
+    <g transform="translate(162,32) rotate(7)">
+      <rect x="0" y="0" width="110" height="132" rx="16" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="55" cy="48" r="22" fill="#FB7185"/>
+      <!-- Lightning bolt icon -->
+      <path d="M58 34 L45 50 H54 L51 63 L65 46 H56 Z" fill="#FFFFFF"/>
+      <rect x="28" y="84" width="54" height="8" rx="4" fill="#FFFFFF"/>
+      <rect x="34" y="100" width="42" height="5" rx="2.5" fill="#FECDD3"/>
+      <rect x="40" y="111" width="30" height="5" rx="2.5" fill="#FDA4AF"/>
+    </g>
+    <!-- Center VS / Spin Orb -->
+    <circle cx="160" cy="100" r="21" fill="#0F172A" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M153 96 A8 8 0 0 1 167 96" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M167 104 A8 8 0 0 1 153 104" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="160" cy="100" r="3" fill="#FFFFFF"/>
+  </g>
+</svg>

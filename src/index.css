@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-primary: #7C3AED;
+    --color-secondary: #6366F1;
+    --color-success: #10B981;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* High-contrast accessible text selection across light, dark, and colored surfaces */
+  ::selection {
+    background-color: #FEF08A;
+    color: #0F172A;
+  }
+
+  .dark ::selection {
+    background-color: #FDE047;
+    color: #0F172A;
+  }
+
+  /* Prevent accidental text highlighting on interactive controls while keeping inputs selectable */
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    user-select: text;
+  }
+
+  /* Consistent WCAG-compliant keyboard focus indicator */
+  :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 2px;
+  }
+
+  .dark :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline-color: #A78BFA;
+  }
+}
+
+/* Tabular numeral enforcement for counters, tables, and probabilities */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headline orphan balance */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels while keeping scroll gestures native */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3D perspective & backface helpers for realistic coin, dice, and card flip animations */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.75);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-flow" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="sh-flow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1E1B4B" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-flow)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Flow connectors -->
+  <path d="M98 62 H122 C132 62 132 100 144 100 H150" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M98 138 H122 C132 138 132 100 144 100 H150" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M206 100 H232" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="236,100 227,95 227,105" fill="#10B981"/>
+
+  <!-- Node 1: Import -->
+  <g filter="url(#sh-flow)">
+    <rect x="26" y="42" width="72" height="40" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.75"/>
+    <circle cx="42" cy="62" r="6" fill="#7C3AED"/>
+    <rect x="54" y="59" width="32" height="6" rx="3" fill="#334155"/>
+  </g>
+  <!-- Node 2: Filter -->
+  <g filter="url(#sh-flow)">
+    <rect x="26" y="118" width="72" height="40" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.75"/>
+    <circle cx="42" cy="138" r="6" fill="#6366F1"/>
+    <rect x="54" y="135" width="32" height="6" rx="3" fill="#334155"/>
+  </g>
+  <!-- Node 3: Center Decision Diamond / Engine -->
+  <g filter="url(#sh-flow)">
+    <rect x="148" y="72" width="58" height="56" rx="14" fill="#0F172A" stroke="#7C3AED" stroke-width="2.5"/>
+    <circle cx="177" cy="100" r="14" fill="#7C3AED"/>
+    <path d="M173 95 L183 100 L173 105 Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Node 4: Final Teams / Export -->
+  <g filter="url(#sh-flow)">
+    <rect x="236" y="74" width="60" height="52" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <circle cx="266" cy="94" r="9" fill="#10B981"/>
+    <path d="M262 94 L265 97 L270.5 91.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="248" y="111" width="36" height="5" rx="2.5" fill="#0F172A"/>
+  </g>
+</svg>

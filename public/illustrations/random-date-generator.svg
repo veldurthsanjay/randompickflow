@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-date" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="sh-date" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-date)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Calendar Card -->
+  <g filter="url(#sh-date)">
+    <rect x="74" y="32" width="172" height="142" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Header bar -->
+    <rect x="74" y="32" width="172" height="34" rx="14" fill="#0F172A"/>
+    <rect x="74" y="52" width="172" height="14" fill="#0F172A"/>
+    <!-- Binding rings -->
+    <rect x="108" y="22" width="8" height="20" rx="4" fill="#7C3AED"/>
+    <rect x="204" y="22" width="8" height="20" rx="4" fill="#7C3AED"/>
+    <rect x="132" y="46" width="56" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+    <!-- Day grid (5 cols x 3 rows) -->
+    <g fill="#E2E8F0">
+      <rect x="90" y="80" width="22" height="20" rx="5"/>
+      <rect x="119" y="80" width="22" height="20" rx="5"/>
+      <rect x="148" y="80" width="22" height="20" rx="5"/>
+      <rect x="177" y="80" width="22" height="20" rx="5"/>
+      <rect x="206" y="80" width="22" height="20" rx="5"/>
+
+      <rect x="90" y="108" width="22" height="20" rx="5"/>
+      <rect x="119" y="108" width="22" height="20" rx="5"/>
+      <rect x="177" y="108" width="22" height="20" rx="5"/>
+      <rect x="206" y="108" width="22" height="20" rx="5"/>
+
+      <rect x="90" y="136" width="22" height="20" rx="5"/>
+      <rect x="119" y="136" width="22" height="20" rx="5"/>
+      <rect x="148" y="136" width="22" height="20" rx="5"/>
+      <rect x="177" y="136" width="22" height="20" rx="5"/>
+      <rect x="206" y="136" width="22" height="20" rx="5"/>
+    </g>
+    <!-- Highlighted Random Date Cell -->
+    <rect x="146" y="105" width="26" height="26" rx="7" fill="#7C3AED"/>
+    <text x="159" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FFFFFF">17</text>
+  </g>
+</svg>

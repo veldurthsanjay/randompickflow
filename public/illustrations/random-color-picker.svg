@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-col" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <filter id="sh-col" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-col)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- 5-Swatch Palette Card -->
+  <g filter="url(#sh-col)">
+    <rect x="42" y="34" width="236" height="132" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Swatches -->
+    <rect x="56" y="48" width="38" height="82" rx="8" fill="#7C3AED"/>
+    <rect x="98" y="48" width="38" height="82" rx="8" fill="#6366F1"/>
+    <rect x="140" y="48" width="38" height="82" rx="8" fill="#0EA5E9"/>
+    <rect x="182" y="48" width="38" height="82" rx="8" fill="#10B981"/>
+    <rect x="224" y="48" width="38" height="82" rx="8" fill="#F59E0B"/>
+    <!-- HEX labels bar -->
+    <rect x="56" y="142" width="38" height="6" rx="3" fill="#0F172A"/>
+    <rect x="98" y="142" width="34" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="140" y="142" width="34" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="182" y="142" width="34" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="224" y="142" width="34" height="6" rx="3" fill="#94A3B8"/>
+    <!-- Active swatch dot -->
+    <circle cx="75" cy="116" r="5" fill="#FFFFFF"/>
+  </g>
+</svg>

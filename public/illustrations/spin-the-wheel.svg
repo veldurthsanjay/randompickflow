@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-wheel" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="sh-wheel" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4C1D95" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-wheel)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Subtle spin motion trails -->
+  <path d="M74 62 A90 90 0 0 1 114 26" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35"/>
+  <path d="M246 138 A90 90 0 0 1 206 174" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35"/>
+  <!-- Wheel outer shadow & rim -->
+  <g filter="url(#sh-wheel)">
+    <circle cx="160" cy="105" r="74" fill="#FFFFFF"/>
+    <g transform="translate(160,105)">
+      <path d="M0 0 L0 -68 A68 68 0 0 1 48.08 -48.08 Z" fill="#7C3AED"/>
+      <path d="M0 0 L48.08 -48.08 A68 68 0 0 1 68 0 Z" fill="#6366F1"/>
+      <path d="M0 0 L68 0 A68 68 0 0 1 48.08 48.08 Z" fill="#0EA5E9"/>
+      <path d="M0 0 L48.08 48.08 A68 68 0 0 1 0 68 Z" fill="#10B981"/>
+      <path d="M0 0 L0 68 A68 68 0 0 1 -48.08 48.08 Z" fill="#F59E0B"/>
+      <path d="M0 0 L-48.08 48.08 A68 68 0 0 1 -68 0 Z" fill="#F43F5E"/>
+      <path d="M0 0 L-68 0 A68 68 0 0 1 -48.08 -48.08 Z" fill="#EC4899"/>
+      <path d="M0 0 L-48.08 -48.08 A68 68 0 0 1 0 -68 Z" fill="#8B5CF6"/>
+      <!-- Clean segment dividers -->
+      <g stroke="#FFFFFF" stroke-width="2">
+        <line x1="0" y1="-68" x2="0" y2="68"/>
+        <line x1="-68" y1="0" x2="68" y2="0"/>
+        <line x1="-48.08" y1="-48.08" x2="48.08" y2="48.08"/>
+        <line x1="48.08" y1="-48.08" x2="-48.08" y2="48.08"/>
+      </g>
+      <!-- Rim pegs -->
+      <circle cx="0" cy="-64" r="2.2" fill="#FFFFFF"/>
+      <circle cx="45.2" cy="-45.2" r="2.2" fill="#FFFFFF"/>
+      <circle cx="64" cy="0" r="2.2" fill="#FFFFFF"/>
+      <circle cx="45.2" cy="45.2" r="2.2" fill="#FFFFFF"/>
+      <circle cx="0" cy="64" r="2.2" fill="#FFFFFF"/>
+      <circle cx="-45.2" cy="45.2" r="2.2" fill="#FFFFFF"/>
+      <circle cx="-64" cy="0" r="2.2" fill="#FFFFFF"/>
+      <circle cx="-45.2" cy="-45.2" r="2.2" fill="#FFFFFF"/>
+      <!-- Center hub -->
+      <circle cx="0" cy="0" r="19" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.5"/>
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <!-- 12 o'clock Pointer -->
+  <path d="M160 44 L150 22 C149 19 151 16 154 16 H166 C169 16 171 19 170 22 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="160" cy="24" r="3" fill="#FFFFFF"/>
+</svg>

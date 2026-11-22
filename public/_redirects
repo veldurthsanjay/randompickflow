@@ -1,0 +1,4 @@
+# RandomPickFlow Static Routing Rules (Cloudflare Pages / Netlify)
+# All 21 public routes are prerendered into static index.html files by scripts/prerender.mjs.
+# Unknown paths fall through to /404.html with an authentic HTTP 404 status code.
+/* /404.html 404

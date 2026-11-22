@@ -1,0 +1,142 @@
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
+import { ConsentBanner } from './components/layout/ConsentBanner';
+import { ConsentModal } from './components/layout/ConsentModal';
+import { AdProvider } from './components/ads/AdProvider';
+import { useWheelStore } from './stores/useWheelStore';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+// Route-based code splitting for fast initial homepage LCP
+const RandomNamePickerPage = lazy(() =>
+  import('./pages/RandomNamePickerPage').then((m) => ({ default: m.RandomNamePickerPage }))
+);
+const TeamGeneratorPage = lazy(() =>
+  import('./pages/TeamGeneratorPage').then((m) => ({ default: m.TeamGeneratorPage }))
+);
+const NumberGeneratorPage = lazy(() =>
+  import('./pages/NumberGeneratorPage').then((m) => ({ default: m.NumberGeneratorPage }))
+);
+const YesNoWheelPage = lazy(() =>
+  import('./pages/YesNoWheelPage').then((m) => ({ default: m.YesNoWheelPage }))
+);
+const GiveawayPickerPage = lazy(() =>
+  import('./pages/GiveawayPickerPage').then((m) => ({ default: m.GiveawayPickerPage }))
+);
+const ImagePickerPage = lazy(() =>
+  import('./pages/ImagePickerPage').then((m) => ({ default: m.ImagePickerPage }))
+);
+const ClassroomPickerPage = lazy(() =>
+  import('./pages/ClassroomPickerPage').then((m) => ({ default: m.ClassroomPickerPage }))
+);
+const CoinFlipPage = lazy(() =>
+  import('./pages/CoinFlipPage').then((m) => ({ default: m.CoinFlipPage }))
+);
+const DiceRollerPage = lazy(() =>
+  import('./pages/DiceRollerPage').then((m) => ({ default: m.DiceRollerPage }))
+);
+const LetterGeneratorPage = lazy(() =>
+  import('./pages/LetterGeneratorPage').then((m) => ({ default: m.LetterGeneratorPage }))
+);
+const ColorPickerPage = lazy(() =>
+  import('./pages/ColorPickerPage').then((m) => ({ default: m.ColorPickerPage }))
+);
+const DateGeneratorPage = lazy(() =>
+  import('./pages/DateGeneratorPage').then((m) => ({ default: m.DateGeneratorPage }))
+);
+const PickFlowPage = lazy(() =>
+  import('./pages/PickFlowPage').then((m) => ({ default: m.PickFlowPage }))
+);
+const TemplatesPage = lazy(() =>
+  import('./pages/TemplatesPage').then((m) => ({ default: m.TemplatesPage }))
+);
+const SavedWheelsPage = lazy(() =>
+  import('./pages/SavedWheelsPage').then((m) => ({ default: m.SavedWheelsPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsOfServicePage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.TermsOfServicePage }))
+);
+const CookiePolicyPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.CookiePolicyPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.ContactPage }))
+);
+
+function ScrollToTop() {
+  const { pathname, key } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, key]);
+  return null;
+}
+
+function RouteFallback() {
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="h-8 w-56 rounded-lg bg-slate-200/70 dark:bg-slate-800 animate-pulse mb-5" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 h-[440px] rounded-2xl bg-slate-200/60 dark:bg-slate-800/70 animate-pulse" />
+        <div className="lg:col-span-5 h-[440px] rounded-2xl bg-slate-200/60 dark:bg-slate-800/70 animate-pulse" />
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const hydrate = useWheelStore((s) => s.hydrate);
+
+  useEffect(() => {
+    void hydrate();
+  }, [hydrate]);
+
+  return (
+    <BrowserRouter>
+      <AdProvider>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100">
+          <Header />
+          <main className="flex-1">
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/random-name-picker" element={<RandomNamePickerPage />} />
+                <Route path="/random-team-generator" element={<TeamGeneratorPage />} />
+                <Route path="/random-number-generator" element={<NumberGeneratorPage />} />
+                <Route path="/yes-or-no-wheel" element={<YesNoWheelPage />} />
+                <Route path="/giveaway-picker" element={<GiveawayPickerPage />} />
+                <Route path="/random-image-picker" element={<ImagePickerPage />} />
+                <Route path="/classroom-picker" element={<ClassroomPickerPage />} />
+                <Route path="/coin-flip" element={<CoinFlipPage />} />
+                <Route path="/dice-roller" element={<DiceRollerPage />} />
+                <Route path="/random-letter-generator" element={<LetterGeneratorPage />} />
+                <Route path="/random-color-picker" element={<ColorPickerPage />} />
+                <Route path="/random-date-generator" element={<DateGeneratorPage />} />
+                <Route path="/pickflow" element={<PickFlowPage />} />
+                <Route path="/templates" element={<TemplatesPage />} />
+                <Route path="/saved-wheels" element={<SavedWheelsPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+                <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+          <ConsentBanner />
+          <ConsentModal />
+        </div>
+      </AdProvider>
+    </BrowserRouter>
+  );
+}

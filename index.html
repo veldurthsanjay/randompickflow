@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>RandomPickFlow | Free Spin the Wheel & Random Picker Tools</title>
+    <meta
+      name="description"
+      content="Pick anything. Decide instantly. Spin the wheel, pick random names, build balanced teams, run fair classroom draws, and create multi-step PickFlow workflows."
+    />
+    <meta name="theme-color" content="#7C3AED" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://randompickflow.online/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RandomPickFlow" />
+    <meta property="og:title" content="RandomPickFlow | Free Spin the Wheel & Random Picker Tools" />
+    <meta
+      property="og:description"
+      content="Pick anything. Decide instantly. Free spin the wheel, random name picker, team generator, classroom picker, and PickFlow builder."
+    />
+    <meta property="og:url" content="https://randompickflow.online/" />
+    <meta property="og:image" content="https://randompickflow.online/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RandomPickFlow: Pick anything. Decide instantly." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RandomPickFlow: Pick anything. Decide instantly." />
+    <meta
+      name="twitter:description"
+      content="Free spinning wheel, random team generator, giveaway picker, classroom picker, and visual PickFlow workflow builder."
+    />
+    <meta name="twitter:image" content="https://randompickflow.online/og-image.jpg" />
+
+    <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RandomPickFlow",
+        "url": "https://randompickflow.online",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Pick anything. Decide instantly. Free spin the wheel, random name picker, team generator, classroom picker, and visual PickFlow workflow builder.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Strip legacy ?wheel= query tokens BEFORE any optional scripts initialize, and prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          if (window.location && window.location.search) {
+            var params = new URLSearchParams(window.location.search);
+            var legacyToken = params.get('wheel');
+            if (legacyToken) {
+              window.__RPF_PENDING_SHARE_TOKEN__ = legacyToken;
+              params.delete('wheel');
+              var qs = params.toString();
+              var cleanUrl =
+                window.location.pathname +
+                (qs ? '?' + qs : '') +
+                (window.location.hash || '');
+              if (window.history && typeof window.history.replaceState === 'function') {
+                window.history.replaceState(null, '', cleanUrl);
+              }
+            }
+          }
+        } catch (e) {}
+        try {
+          var saved = localStorage.getItem('rpf_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100 antialiased selection:bg-violet-500/20 selection:text-violet-700 dark:selection:text-violet-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

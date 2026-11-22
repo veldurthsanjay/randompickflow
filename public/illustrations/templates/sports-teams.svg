@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-sports" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="sh-tpl-sports" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#064E3B" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-sports)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <g filter="url(#sh-tpl-sports)">
+    <!-- Team Shield Left -->
+    <path d="M68 48 L106 38 L144 48 V98 C144 128 106 148 106 148 C106 148 68 128 68 98 Z" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M106 52 L110.5 64.5 L124 65 L113.5 73 L117 86 L106 78.5 L95 86 L98.5 73 L88 65 L101.5 64.5 Z" fill="#FBBF24"/>
+    <rect x="86" y="102" width="40" height="6" rx="3" fill="#BFDBFE"/>
+    <!-- Team Shield Right -->
+    <path d="M176 48 L214 38 L252 48 V98 C252 128 214 148 214 148 C214 148 176 128 176 98 Z" fill="#059669" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="214" cy="74" r="15" fill="#A7F3D0"/>
+    <path d="M206 74 L212 80 L224 68" stroke="#065F46" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="194" y="102" width="40" height="6" rx="3" fill="#A7F3D0"/>
+    <!-- Draft Order Pill Bar at bottom -->
+    <rect x="88" y="156" width="144" height="24" rx="12" fill="#0F172A"/>
+    <circle cx="108" cy="168" r="6" fill="#F59E0B"/>
+    <rect x="122" y="165" width="38" height="6" rx="3" fill="#FFFFFF"/>
+    <rect x="168" y="165" width="22" height="6" rx="3" fill="#38BDF8"/>
+    <rect x="196" y="165" width="20" height="6" rx="3" fill="#34D399"/>
+  </g>
+</svg>

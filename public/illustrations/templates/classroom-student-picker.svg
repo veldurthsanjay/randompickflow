@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-tpl-class" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <filter id="sh-tpl-class" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1E3A8A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-tpl-class)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Classroom board frame -->
+  <g filter="url(#sh-tpl-class)">
+    <rect x="44" y="24" width="232" height="152" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Header bar -->
+    <rect x="44" y="24" width="232" height="30" rx="16" fill="#0F172A"/>
+    <rect x="44" y="40" width="232" height="14" fill="#0F172A"/>
+    <circle cx="62" cy="39" r="3.5" fill="#F43F5E"/>
+    <circle cx="74" cy="39" r="3.5" fill="#F59E0B"/>
+    <circle cx="86" cy="39" r="3.5" fill="#10B981"/>
+    <rect x="196" y="34" width="64" height="10" rx="5" fill="#334155"/>
+    <!-- 2x3 Student roster tiles -->
+    <!-- Row 1 -->
+    <rect x="60" y="68" width="60" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="76" cy="84" r="7" fill="#93C5FD"/>
+    <rect x="88" y="80" width="24" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="68" y="96" width="38" height="4" rx="2" fill="#CBD5E1"/>
+
+    <!-- Highlighted Selected Student -->
+    <rect x="130" y="64" width="64" height="46" rx="11" fill="#7C3AED"/>
+    <circle cx="147" cy="83" r="8" fill="#FDE68A"/>
+    <rect x="160" y="78" width="25" height="5.5" rx="2.75" fill="#FFFFFF"/>
+    <rect x="139" y="97" width="42" height="4.5" rx="2.25" fill="#DDD6FE"/>
+    <!-- Star indicator -->
+    <circle cx="192" cy="65" r="10" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M192 59.5 L193.6 63.1 L197.5 63.5 L194.5 66 L195.4 69.8 L192 67.8 L188.6 69.8 L189.5 66 L186.5 63.5 L190.4 63.1 Z" fill="#FFFFFF"/>
+
+    <rect x="204" y="68" width="56" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="220" cy="84" r="7" fill="#A7F3D0"/>
+    <rect x="232" y="80" width="20" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="212" y="96" width="34" height="4" rx="2" fill="#CBD5E1"/>
+
+    <!-- Row 2 -->
+    <rect x="60" y="120" width="60" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="76" cy="136" r="7" fill="#FBCFE8"/>
+    <rect x="88" y="132" width="24" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="68" y="148" width="38" height="4" rx="2" fill="#CBD5E1"/>
+
+    <rect x="130" y="120" width="64" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="147" cy="136" r="7" fill="#FDE68A"/>
+    <rect x="160" y="132" width="24" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="139" y="148" width="40" height="4" rx="2" fill="#CBD5E1"/>
+
+    <rect x="204" y="120" width="56" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="220" cy="136" r="7" fill="#C4B5FD"/>
+    <rect x="232" y="132" width="20" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="212" y="148" width="34" height="4" rx="2" fill="#CBD5E1"/>
+  </g>
+</svg>

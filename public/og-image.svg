@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0F172A"/>
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="8" rx="4" fill="#7C3AED"/>
+  <!-- Abstract Flow Wheel Mark -->
+  <g transform="translate(820, 125)">
+    <circle cx="150" cy="150" r="142" fill="#0F172A" stroke="#334155" stroke-width="4"/>
+    <path d="M150 150 L150 18 A132 132 0 0 1 264 84 Z" fill="#7C3AED"/>
+    <path d="M150 150 L264 84 A132 132 0 0 1 264 216 Z" fill="#6366F1"/>
+    <path d="M150 150 L264 216 A132 132 0 0 1 150 282 Z" fill="#10B981"/>
+    <path d="M150 150 L150 282 A132 132 0 0 1 36 216 Z" fill="#0EA5E9"/>
+    <path d="M150 150 L36 216 A132 132 0 0 1 36 84 Z" fill="#F59E0B"/>
+    <path d="M150 150 L36 84 A132 132 0 0 1 150 18 Z" fill="#EC4899"/>
+    <circle cx="150" cy="150" r="34" fill="#0F172A" stroke="#F8FAFC" stroke-width="5"/>
+    <path d="M150 4 L164 34 L136 34 Z" fill="#F8FAFC"/>
+  </g>
+  <text x="90" y="160" fill="#A78BFA" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="28" font-weight="700">RandomPickFlow</text>
+  <text x="90" y="255" fill="#F8FAFC" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="64" font-weight="800">Pick anything.</text>
+  <text x="90" y="330" fill="#F8FAFC" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="64" font-weight="800">Decide instantly.</text>
+  <text x="90" y="405" fill="#94A3B8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="26" font-weight="500">Free Web Crypto Wheel, Team Builder, Giveaway Picker &amp; PickFlow</text>
+  <text x="90" y="535" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500">randompickflow.online · 100% Free · Local-First · No Login Required</text>
+</svg>

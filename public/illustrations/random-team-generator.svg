@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-team" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="sh-team" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-team)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 50H320M0 100H320M0 150H320M80 0V200M160 0V200M240 0V200"/>
+  </g>
+  <!-- Team A Card (Violet) -->
+  <g filter="url(#sh-team)">
+    <rect x="28" y="34" width="118" height="132" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.75"/>
+    <rect x="28" y="34" width="118" height="30" rx="14" fill="#7C3AED"/>
+    <rect x="28" y="50" width="118" height="14" fill="#7C3AED"/>
+    <rect x="44" y="46" width="54" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="128" cy="49" r="5" fill="#FDE68A"/>
+    <!-- Member rows -->
+    <circle cx="52" cy="86" r="10" fill="#EDE9FE"/>
+    <circle cx="52" cy="83.5" r="3.5" fill="#7C3AED"/>
+    <path d="M46 93 C47.5 89.5 56.5 89.5 58 93" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="70" y="83" width="56" height="6" rx="3" fill="#334155"/>
+
+    <circle cx="52" cy="116" r="10" fill="#EDE9FE"/>
+    <circle cx="52" cy="113.5" r="3.5" fill="#7C3AED"/>
+    <path d="M46 123 C47.5 119.5 56.5 119.5 58 123" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="70" y="113" width="46" height="6" rx="3" fill="#94A3B8"/>
+
+    <circle cx="52" cy="146" r="10" fill="#EDE9FE"/>
+    <circle cx="52" cy="143.5" r="3.5" fill="#7C3AED"/>
+    <path d="M46 153 C47.5 149.5 56.5 149.5 58 153" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="70" y="143" width="52" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+  <!-- Center balance connector -->
+  <circle cx="160" cy="100" r="14" fill="#0F172A" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M154 97 H166 M154 103 H166" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- Team B Card (Emerald) -->
+  <g filter="url(#sh-team)">
+    <rect x="174" y="34" width="118" height="132" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.75"/>
+    <rect x="174" y="34" width="118" height="30" rx="14" fill="#10B981"/>
+    <rect x="174" y="50" width="118" height="14" fill="#10B981"/>
+    <rect x="190" y="46" width="54" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="274" cy="49" r="5" fill="#FDE68A"/>
+    <!-- Member rows -->
+    <circle cx="198" cy="86" r="10" fill="#D1FAE5"/>
+    <circle cx="198" cy="83.5" r="3.5" fill="#059669"/>
+    <path d="M192 93 C193.5 89.5 202.5 89.5 204 93" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="216" y="83" width="54" height="6" rx="3" fill="#334155"/>
+
+    <circle cx="198" cy="116" r="10" fill="#D1FAE5"/>
+    <circle cx="198" cy="113.5" r="3.5" fill="#059669"/>
+    <path d="M192 123 C193.5 119.5 202.5 119.5 204 123" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="216" y="113" width="44" height="6" rx="3" fill="#94A3B8"/>
+
+    <circle cx="198" cy="146" r="10" fill="#D1FAE5"/>
+    <circle cx="198" cy="143.5" r="3.5" fill="#059669"/>
+    <path d="M192 153 C193.5 149.5 202.5 149.5 204 153" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="216" y="143" width="50" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+</svg>

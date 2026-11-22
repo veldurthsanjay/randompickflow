@@ -1,0 +1,271 @@
+/**
+ * Consent-aware, privacy-preserving Google Analytics 4 (GA4) tracker.
+ * - Disabled by default unless VITE_ANALYTICS_ENABLED="true" and a valid VITE_GA_MEASUREMENT_ID is configured.
+ * - Loads gtag.js dynamically ONLY after explicit user analytics consent.
+ * - Configures send_page_view: false and emits single deduplicated, sanitized canonical page_view events
+ *   so query parameters (?wheel=...), URL fragments (#wheel=...), and participant names NEVER leak to GA4.
+ * - Supports full consent revocation via ga-disable flag and gtag('consent', 'update').
+ */
+
+import { SITE_CONFIG } from '../../config/site';
+
+export type SafeAnalyticsEvent =
+  | 'tool_viewed'
+  | 'wheel_spun'
+  | 'selection_completed'
+  | 'template_used'
+  | 'file_import_completed'
+  | 'team_generated'
+  | 'result_exported'
+  | 'workflow_completed'
+  | 'app_error';
+
+const ALLOWED_PARAM_KEYS = new Set([
+  'tool',
+  'reveal_style',
+  'entry_count_bucket',
+  'weighted',
+  'template_id',
+  'file_type',
+  'export_format',
+  'step_count',
+  'team_count',
+  'error_code',
+]);
+
+export interface ConsentState {
+  analytics: boolean;
+  advertising: boolean;
+  decided: boolean;
+}
+
+const CONSENT_STORAGE_KEY = 'rpf_consent_v1';
+const GA_ID_REGEX = /^G-[A-Z0-9]{6,20}$/i;
+
+export function getAnalyticsConfig(env: Record<string, unknown> = import.meta.env as Record<string, unknown>) {
+  const enabledFlag = String(env.VITE_ANALYTICS_ENABLED || '').toLowerCase() === 'true';
+  const measurementId = String(env.VITE_GA_MEASUREMENT_ID || '').trim();
+  const validId = GA_ID_REGEX.test(measurementId);
+  return {
+    enabled: enabledFlag && validId,
+    measurementId: validId ? measurementId : '',
+  };
+}
+
+export interface ConsentBannerVisibilityInput {
+  analyticsEnabled: boolean;
+  adsEnabled: boolean;
+  decided: boolean;
+  presentationMode: boolean;
+  modalOpen: boolean;
+  cmpVerified?: boolean;
+  /** @deprecated Use cmpVerified instead */
+  hasGoogleCertifiedCmp?: boolean;
+}
+
+/**
+ * Ensures disabled services cannot store premature `true` consent flags.
+ * Only services actively configured in the deployment may store `true`.
+ */
+export function sanitizeConsentForDeployment(
+  next: Partial<ConsentState>,
+  flags: { analyticsEnabled: boolean; adsEnabled: boolean }
+): ConsentState {
+  return {
+    analytics: flags.analyticsEnabled ? Boolean(next.analytics) : false,
+    advertising: flags.adsEnabled ? Boolean(next.advertising) : false,
+    decided: Boolean(next.decided ?? true),
+  };
+}
+
+/**
+ * Determines whether the first-visit optional cookie consent banner should be displayed.
+ * - Never displays when BOTH optional analytics and advertising are disabled
+ *   (strictly essential local storage does not require an opt-in consent banner).
+ * - Never displays once the visitor has made a choice, during presentation mode, or while the modal is open.
+ * - Defers to a verified Google-certified CMP (TCF v2.2 ping + loaded status) when advertising is managed
+ *   by the CMP and optional first-party analytics is disabled, avoiding duplicate consent prompts.
+ */
+export function shouldDisplayConsentBanner(input: ConsentBannerVisibilityInput): boolean {
+  if (input.decided || input.presentationMode || input.modalOpen) return false;
+  if (!input.analyticsEnabled && !input.adsEnabled) return false;
+  const verifiedCmp = Boolean(input.cmpVerified ?? input.hasGoogleCertifiedCmp);
+  if (verifiedCmp && !input.analyticsEnabled) return false;
+  return true;
+}
+
+/**
+ * Normalizes any pathname into a strict canonical URL with zero query parameters or hash fragments.
+ */
+export function getSanitizedCanonicalUrl(
+  rawPathname: string,
+  baseUrl: string = SITE_CONFIG.url
+): { pagePath: string; pageLocation: string } {
+  const withoutHash = String(rawPathname || '/').split('#')[0] ?? '/';
+  const withoutQuery = withoutHash.split('?')[0] ?? '/';
+  const normalizedPath = withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
+  const cleanPath = normalizedPath.length > 1 ? normalizedPath.replace(/\/+$/, '') : '/';
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  return {
+    pagePath: cleanPath,
+    pageLocation: `${cleanBase}${cleanPath}`,
+  };
+}
+
+export function loadConsentState(): ConsentState {
+  try {
+    const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!raw) return { analytics: false, advertising: false, decided: false };
+    const parsed = JSON.parse(raw) as Partial<ConsentState>;
+    return {
+      analytics: Boolean(parsed.analytics),
+      advertising: Boolean(parsed.advertising),
+      decided: Boolean(parsed.decided),
+    };
+  } catch {
+    return { analytics: false, advertising: false, decided: false };
+  }
+}
+
+export function saveConsentState(state: ConsentState) {
+  try {
+    localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage quota failures for consent preference
+  }
+  syncAnalyticsConsent(state);
+}
+
+let gtagScriptInjected = false;
+let lastTrackedPagePath: string | null = null;
+
+/**
+ * Resets internal page-view deduplication state (used in unit tests).
+ */
+export function __resetAnalyticsTrackerForTests(): void {
+  gtagScriptInjected = false;
+  lastTrackedPagePath = null;
+}
+
+/**
+ * Synchronizes GA4 script loading and Google Consent Mode v2 state with user preferences.
+ */
+export function syncAnalyticsConsent(consent: ConsentState): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const { enabled, measurementId } = getAnalyticsConfig();
+  if (!enabled || !measurementId) return;
+
+  const w = window as unknown as Record<string, unknown> & {
+    dataLayer?: unknown[][];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  // Honor revocation immediately via standard Google Analytics opt-out property
+  w[`ga-disable-${measurementId}`] = !consent.analytics;
+
+  if (typeof w.gtag === 'function') {
+    w.gtag('consent', 'update', {
+      analytics_storage: consent.analytics ? 'granted' : 'denied',
+      ad_storage: consent.advertising ? 'granted' : 'denied',
+      ad_user_data: consent.advertising ? 'granted' : 'denied',
+      ad_personalization: consent.advertising ? 'granted' : 'denied',
+    });
+  }
+
+  // Only inject gtag.js when analytics consent is explicitly granted
+  if (consent.analytics && !gtagScriptInjected) {
+    gtagScriptInjected = true;
+    w.dataLayer = w.dataLayer || [];
+    const gtag = (...args: unknown[]) => {
+      w.dataLayer!.push(args);
+    };
+    w.gtag = gtag;
+
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: consent.advertising ? 'granted' : 'denied',
+      ad_user_data: consent.advertising ? 'granted' : 'denied',
+      ad_personalization: consent.advertising ? 'granted' : 'denied',
+    });
+    gtag('js', new Date());
+    // Disable automatic page_view so raw query/fragment URLs are never transmitted
+    gtag('config', measurementId, {
+      anonymize_ip: true,
+      send_page_view: false,
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.dataset.rpfAnalytics = 'ga4';
+    document.head.appendChild(script);
+
+    // Emit one sanitized initial page_view for the current route
+    trackPageView(window.location.pathname, document.title);
+  }
+}
+
+/**
+ * Emits a single sanitized canonical page_view event to GA4 (never includes query strings or fragments).
+ * Deduplicates consecutive emissions for the same route path.
+ */
+export function trackPageView(pathname: string, pageTitle?: string): void {
+  if (typeof window === 'undefined') return;
+  const { enabled } = getAnalyticsConfig();
+  if (!enabled) return;
+
+  const consent = loadConsentState();
+  if (!consent.analytics) return;
+
+  const { pagePath, pageLocation } = getSanitizedCanonicalUrl(pathname);
+  if (lastTrackedPagePath === pagePath) return;
+
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag !== 'function') return;
+
+  lastTrackedPagePath = pagePath;
+  w.gtag('event', 'page_view', {
+    page_location: pageLocation,
+    page_path: pagePath,
+    page_title: pageTitle || document.title || SITE_CONFIG.name,
+    page_referrer: '',
+  });
+}
+
+export function bucketEntryCount(count: number): string {
+  if (count <= 5) return '1-5';
+  if (count <= 20) return '6-20';
+  if (count <= 100) return '21-100';
+  if (count <= 500) return '101-500';
+  return '500+';
+}
+
+export function sanitizeAnalyticsParams(
+  params: Record<string, string | number | boolean>
+): Record<string, string | number | boolean> {
+  const safeParams: Record<string, string | number | boolean> = {};
+  for (const [k, v] of Object.entries(params)) {
+    if (ALLOWED_PARAM_KEYS.has(k)) {
+      safeParams[k] = typeof v === 'string' ? v.slice(0, 64) : v;
+    }
+  }
+  return safeParams;
+}
+
+export function trackEvent(
+  event: SafeAnalyticsEvent,
+  params: Record<string, string | number | boolean> = {}
+) {
+  if (typeof window === 'undefined') return;
+  const { enabled } = getAnalyticsConfig();
+  if (!enabled) return;
+
+  const consent = loadConsentState();
+  if (!consent.analytics) return;
+
+  const safeParams = sanitizeAnalyticsParams(params);
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === 'function') {
+    w.gtag('event', event, safeParams);
+  }
+}
