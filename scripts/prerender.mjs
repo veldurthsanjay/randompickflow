@@ -4,7 +4,9 @@ import path from 'node:path';
 const SITE_URL = String(process.env.VITE_SITE_URL || 'https://randompickflow.online').replace(/\/+$/, '');
 const DIST_DIR = path.resolve(import.meta.dirname, '..', 'dist');
 const ADSENSE_PUBLISHER_REGEX = /^ca-pub-\d{16}$/;
-const RAW_PUBLISHER_ID = String(process.env.VITE_ADSENSE_PUBLISHER_ID || '').trim();
+const RAW_PUBLISHER_ID = String(
+  process.env.VITE_ADSENSE_PUBLISHER_ID || 'ca-pub-7206665019755267'
+).trim();
 const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_PUBLISHER_ID : '';
 
 /**
@@ -574,6 +576,7 @@ function renderHtml(template, route) {
     /<meta\s+name="description"[\s\S]*?\/>/,
     `<meta name="description" content="${escapeHtml(route.description)}" />`
   );
+  html = html.replace(/\s*<meta\s+name="google-adsense-account"[\s\S]*?\/>/g, '');
   html = html.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <meta name="robots" content="${robots}" />` +
