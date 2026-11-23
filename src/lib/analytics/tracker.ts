@@ -176,7 +176,7 @@ export function syncAnalyticsConsent(consent: ConsentState): void {
   if (!enabled || !measurementId) return;
 
   const w = window as unknown as Record<string, unknown> & {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   };
 
@@ -200,9 +200,13 @@ export function syncAnalyticsConsent(consent: ConsentState): void {
   if (consent.analytics && (!gtagScriptInjected || !existingScript)) {
     gtagScriptInjected = true;
     w.dataLayer = w.dataLayer || [];
-    const gtag = (...args: unknown[]) => {
-      w.dataLayer!.push(args);
-    };
+    function gtag(..._args: unknown[]) {
+      // Standard Google Analytics gtag function: MUST pass native arguments object, NOT an Array.
+      // gtag.js checks Object.prototype.toString.call(entry) === '[object Arguments]'.
+      // Passing a JavaScript Array causes gtag.js to silently skip queued commands.
+      // eslint-disable-next-line prefer-rest-params
+      (w.dataLayer = w.dataLayer || []).push(arguments);
+    }
     w.gtag = gtag;
 
     gtag('consent', 'default', {
