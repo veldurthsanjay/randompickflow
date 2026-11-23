@@ -417,7 +417,14 @@ const PUBLIC_ROUTES = [
       'Read how RandomPickFlow keeps your lists private in your browser and handles optional analytics and advertising preferences.',
     heading: 'Privacy Policy',
     summary:
-      'Plain-language privacy policy explaining how your lists, imported files, and optional share links stay private.',
+      'Plain-language privacy policy explaining browser-only data retention, student privacy, GA4 basic consent, and Google AdSense advertising disclosures.',
+    highlights: [
+      'Browser-only storage for entries, rosters, files, and workflows with zero server uploads',
+      'Google Basic Consent Mode for GA4 with zero tracking prior to explicit visitor consent',
+      'Google AdSense third-party vendor advertising disclosures and opt-out controls',
+      'IAB Europe TCF v2.2 certified CMP integration for EEA, UK, and Swiss compliance',
+      'Strict zero-interference ad policy preventing ads over wheel, buttons, inputs, or popups',
+    ],
   },
   {
     path: '/terms-of-service',
@@ -426,6 +433,11 @@ const PUBLIC_ROUTES = [
       'Terms of service for using RandomPickFlow’s free online random picker tools, wheels, and workflow builder.',
     heading: 'Terms of Service',
     summary: 'Terms governing use of RandomPickFlow free online random picker tools.',
+    highlights: [
+      'Free access for educational, personal, commercial, and classroom decision-making',
+      'Cryptographically fair random number generation directly in your browser',
+      'User ownership of custom wheel entries and exported lists',
+    ],
   },
   {
     path: '/cookie-policy',
@@ -434,6 +446,12 @@ const PUBLIC_ROUTES = [
       'Learn how RandomPickFlow uses essential browser storage and optional consent-controlled cookies.',
     heading: 'Cookie Policy',
     summary: 'Details on essential browser storage and optional analytics and advertising preferences.',
+    highlights: [
+      'Essential browser storage for theme preferences and offline list persistence',
+      'Optional product analytics active only after visitor opt-in',
+      'Optional third-party advertising cookies governed by Google-certified CMP in regulated regions',
+      'Direct links to Google Ads Settings and AboutAds for personal preference management',
+    ],
   },
   {
     path: '/about',

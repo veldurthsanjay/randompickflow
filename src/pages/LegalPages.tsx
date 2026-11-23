@@ -81,6 +81,66 @@ export function PrivacyPolicyPage() {
       <p>
         You can review or change your privacy choices at any time using the Privacy & Cookie Settings link in the footer.
       </p>
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">4. Google AdSense & Third-Party Advertising Disclosures</h2>
+      <p>
+        To keep RandomPickFlow free for educators, teams, and individuals, we are preparing to support unobtrusive online advertising via Google AdSense. In compliance with Google AdSense program policies, we disclose the following terms regarding third-party advertising cookies and data practices:
+      </p>
+      <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+        <li>
+          <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to RandomPickFlow or other websites on the Internet.
+        </li>
+        <li>
+          <strong>Google Advertising Cookies:</strong> Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to RandomPickFlow and/or other sites across the Internet.
+        </li>
+        <li>
+          <strong>User Opt-Out Options:</strong> You may opt out of personalized advertising by visiting{' '}
+          <a
+            href="https://www.google.com/settings/ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            Google Ads Settings
+          </a>{' '}
+          or{' '}
+          <a
+            href="https://myadcenter.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            Google My Ad Center
+          </a>
+          . Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            AboutAds.info Choices
+          </a>{' '}
+          or the{' '}
+          <a
+            href="https://optout.networkadvertising.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            Network Advertising Initiative opt-out page
+          </a>
+          .
+        </li>
+        <li>
+          <strong>EEA, UK & Switzerland Consent Compliance:</strong> For visitors residing in the European Economic Area (EEA), the United Kingdom, or Switzerland, RandomPickFlow adheres to Google's EU User Consent Policy. When advertising is active, consent is managed using an IAB Europe Transparency and Consent Framework (TCF v2.2) certified Consent Management Platform (CMP) provided via Google AdSense Privacy & messaging.
+        </li>
+        <li>
+          <strong>Strict Placement Rules:</strong> Advertisements are strictly prohibited from overlaying or interfering with interactive picker components, including the spinning wheel canvas, spin/draw buttons, input textareas, winner announcement dialogs, fullscreen mode, and presentation mode.
+        </li>
+        <li>
+          <strong>Current Advertising State:</strong> Third-party advertisements are currently disabled on this site and will remain unrendered until Google AdSense approval and authorized publisher unit configuration.
+        </li>
+      </ul>
     </LegalShell>
   );
 }
@@ -131,7 +191,25 @@ export function CookiePolicyPage() {
           <strong>Product Analytics (Optional):</strong> Only active if you opt in. Measures aggregate feature usage and visited pages without collecting participant names or shared wheel lists.
         </li>
         <li>
-          <strong>Advertising (Optional):</strong> Only active when advertising is enabled and you grant permission. Ads stay outside tool controls, fullscreen views, presentation mode, and winner popups. In regions that require a certified consent prompt (EEA, UK, and Switzerland), an approved regional consent notice manages ad-partner permissions alongside your site preferences.
+          <strong>Advertising (Optional):</strong> Only active when advertising is enabled and you grant permission. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You can manage personalized ad settings at{' '}
+          <a
+            href="https://www.google.com/settings/ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            Google Ads Settings
+          </a>{' '}
+          or{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
+          >
+            AboutAds.info
+          </a>
+          . Advertisements stay outside tool controls, fullscreen views, presentation mode, and winner popups. In regions requiring certified consent (EEA, UK, and Switzerland), an IAB TCF v2.2 certified consent platform manages vendor permissions alongside your local preferences.
         </li>
       </ul>
       <div className="pt-2">
