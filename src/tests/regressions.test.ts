@@ -1811,6 +1811,22 @@ describe('Final Release Audit: Regression Verification (BUG-01 through BUG-09)',
     const trapSrc = fs.readFileSync(path.join(root, 'src/hooks/useDialogFocusTrap.ts'), 'utf8');
     expect(trapSrc).toContain('lastFocusedElement');
     expect(trapSrc).toContain('alreadyFocusedInside');
+
+    // BUG-11: Square 96x96 PNG favicon for Google Search with clean single rel=icon declaration
+    const faviconPath = path.join(root, 'public/favicon.png');
+    expect(fs.existsSync(faviconPath)).toBe(true);
+    const favBuf = fs.readFileSync(faviconPath);
+    expect(favBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]))).toBe(true);
+    expect(favBuf.readUInt32BE(16)).toBe(96);
+    expect(favBuf.readUInt32BE(20)).toBe(96);
+
+    const indexHtmlText = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const iconTags = indexHtmlText.match(/<link[^>]*rel=["'][^"']*icon[^"']*["'][^>]*>/gi) || [];
+    expect(iconTags).toHaveLength(1);
+    expect(iconTags[0]).toBe('<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />');
+
+    const robotsTxt = fs.readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
+    expect(robotsTxt).not.toContain('/favicon');
   });
 });
 

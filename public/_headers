@@ -17,3 +17,6 @@
 
 /og-image.jpg
   Cache-Control: public, max-age=86400
+
+/favicon.png
+  Cache-Control: public, max-age=86400
