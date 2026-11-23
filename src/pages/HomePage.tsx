@@ -56,7 +56,7 @@ export function HomePage() {
       <SpinWorkspace
         toolSlug="spin-the-wheel"
         heading="Spin the Wheel"
-        subheading="Pick anything and decide instantly with a fast, fair, customizable wheel."
+        subheading="Free online wheel spinner and random picker with custom weights, themes, and sound effects."
         defaultRevealStyle="wheel"
       />
 

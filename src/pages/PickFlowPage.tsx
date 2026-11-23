@@ -202,7 +202,7 @@ export function PickFlowPage() {
               PickFlow Builder
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Connect import, filter, duplicate removal, winner picks, team building, captain picks, and export into one workflow.
+              Visual multi-step random decision maker: import, filter, pick winners, and generate teams.
             </p>
           </div>
 

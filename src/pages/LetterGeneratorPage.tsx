@@ -101,7 +101,7 @@ export function LetterGeneratorPage() {
             Random Letter Generator
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            Draw A–Z letters with vowel/consonant filters, custom letter exclusions, and no-repeat tracking.
+            Random letter picker from A to Z with vowel, consonant, and no-repeat round filters.
           </p>
         </div>
 

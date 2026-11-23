@@ -83,7 +83,7 @@ export function RandomNamePickerPage() {
       <SpinWorkspace
         toolSlug="random-name-picker"
         heading="Random Name Picker"
-        subheading="Draw one or multiple names fairly using Name Shuffle, Spotlight, or Classic Wheel."
+        subheading="Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom name picker wheel."
         defaultRevealStyle="name-shuffle"
       />
 

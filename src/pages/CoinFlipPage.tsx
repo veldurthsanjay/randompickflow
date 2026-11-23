@@ -353,10 +353,10 @@ export function CoinFlipPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Coin Flip
+              Coin Flip Online
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Fair 50/50 3D coin toss supporting 1 to 10 coins at once.
+              Flip a coin online with realistic 3D animation, custom labels, and 1 to 10 coin toss counts.
             </p>
           </div>
 

@@ -144,10 +144,10 @@ export function ColorPickerPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Random Color Picker
+              Random Color Generator
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Generate random colors and palettes, lock favorites, check text readability, and copy color codes.
+              Random color picker and palette generator with HEX, RGB, HSL codes, and contrast checks.
             </p>
           </div>
 

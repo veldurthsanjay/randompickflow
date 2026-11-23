@@ -179,7 +179,7 @@ export function TeamGeneratorPage() {
             Random Team Generator
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            Build balanced teams or random pairs with captains, attribute balancing, and pairing constraints.
+            Random group generator and team picker with skill balancing, captains, and pairing rules.
           </p>
         </div>
 

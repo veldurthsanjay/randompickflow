@@ -128,7 +128,7 @@ export function YesNoWheelPage() {
               Yes or No Wheel
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Equal {includeMaybe ? '1-in-3' : '50/50'} odds with an instant spin.
+              Instant yes or no picker and random decision maker with equal {includeMaybe ? '1-in-3' : '50/50'} odds.
             </p>
           </div>
           <button

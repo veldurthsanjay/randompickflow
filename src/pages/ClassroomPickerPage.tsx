@@ -331,10 +331,10 @@ export function ClassroomPickerPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-                  Classroom Random Picker
+                  Random Student Picker
                 </h1>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-                  Create, manage, and switch between class rosters, track participation fairness, assign random questions, and present full-screen.
+                  Random name picker for classroom teachers with student fairness tracker, rosters, and question prompts.
                 </p>
               </div>
               <button

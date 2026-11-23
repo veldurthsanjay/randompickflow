@@ -198,7 +198,7 @@ export function ImagePickerPage() {
               Random Image Picker
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Upload your own photos or try the starter gallery to pick a random image.
+              Image picker wheel and visual photo selector with custom uploads, labels, and spotlight reveal.
             </p>
           </div>
 

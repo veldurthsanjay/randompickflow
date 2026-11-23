@@ -141,7 +141,7 @@ export function DateGeneratorPage() {
             Random Date Generator
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            Pick fair random calendar dates across any date range with weekday and weekend filters.
+            Pick random calendar dates across custom ranges with weekday and weekend filters.
           </p>
         </div>
 

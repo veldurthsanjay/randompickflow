@@ -58,10 +58,10 @@ export function TemplatesPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Template Library
+              Wheel Templates Library
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Preview any ready-made template and start spinning immediately.
+              Preview any ready-made picker wheel template or random choice picker preset and start spinning immediately.
             </p>
           </div>
 

@@ -163,10 +163,10 @@ export function DiceRollerPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Dice Roller
+              Dice Roller Online
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Roll fair 3D D4, D6, D8, D10, D12, D20, and D100 dice with custom modifiers.
+              Roll a dice online with 3D virtual D4, D6, D8, D10, D12, D20, and D100 dice and modifier totals.
             </p>
           </div>
 

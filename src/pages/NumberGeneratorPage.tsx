@@ -81,7 +81,7 @@ export function NumberGeneratorPage() {
             Random Number Generator
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            Generate fair random whole numbers or decimals with custom ranges, no-repeat options, and easy sorting.
+            Fair random number picker with custom ranges, random number 1 to 100 preset, and no-repeat draws.
           </p>
         </div>
 

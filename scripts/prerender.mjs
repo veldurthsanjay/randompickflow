@@ -18,300 +18,386 @@ const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'RandomPickFlow | Free Spin the Wheel & Random Picker',
+    title: 'Spin the Wheel Online: Free Custom Wheel Spinner | RandomPickFlow',
     description:
-      'Spin a free customizable wheel online with fair random results, optional weights, smart file import, and full-screen presentation mode.',
+      'Spin the wheel online with our free custom wheel spinner. Create a weighted random wheel, picker wheel, or custom decision maker with fair odds and smart import.',
     heading: 'Spin the Wheel',
     summary:
-      'Pick anything. Decide instantly with fair random results, private file imports, 6 reveal styles, and no sign-up required.',
+      'Free custom wheel spinner and random choice picker. Create a weighted random wheel, choose reveal styles, and import rosters easily.',
     highlights: [
-      'Fair, unbiased random selection on every spin',
+      'Cryptographically fair random wheel spinner with uniform odds',
       '6 reveal styles: Spinning Wheel, Mystery Box, Slot Machine, Card Flip, Name Shuffle, and Spotlight',
-      'Smart Import for CSV, TXT, Excel, Word, PDF, public Google Sheets, and photos',
-      '10 curated themes, weighted odds, elimination mode, and full-screen presentation mode',
+      'Smart Import for CSV, TXT, Excel (.xlsx), Word (.docx), PDF, Google Sheets, and photos via OCR',
+      'Weighted random wheel odds, multi-winner elimination mode, themes, and full-screen presentation',
     ],
     faqs: [
       {
-        q: 'Is RandomPickFlow truly random and fair?',
-        a: 'Yes. Every spin uses your browser’s secure random number generator so every slice gets a fair, unbiased chance.',
+        q: 'Is the RandomPickFlow spinning wheel genuinely random?',
+        a: 'Yes. Every spin uses your browser’s secure random number generator, ensuring every slice has an exact, unbiased chance.',
       },
       {
-        q: 'Do I need an account to save my wheels?',
-        a: 'No. You can save, reuse, and export wheels right away without creating an account.',
+        q: 'How is RandomPickFlow different from a traditional wheel of names?',
+        a: 'RandomPickFlow is a privacy-first wheel spinner that processes all entries locally in your browser. Unlike a basic wheel of names, it offers 6 unique reveal styles, weighted random odds, multi-format file import (PDF, Excel, Word), and multi-step PickFlow workflows.',
+      },
+      {
+        q: 'How does a weighted random wheel work?',
+        a: 'When weighted mode is enabled, each slice size and winning probability scale proportionally to its assigned weight. The wheel clearly displays a weighted indicator so all participants can verify odds transparently.',
+      },
+      {
+        q: 'Can I import entries from Excel, CSV, or PDF documents?',
+        a: 'Yes. Open Smart Import inside the entries panel to load participants from CSV, TXT, Excel (.xlsx), Word (.docx), PDF, public Google Sheets links, or photos via built-in optical character recognition.',
       },
     ],
   },
   {
     path: '/random-name-picker',
-    title: 'Random Name Picker: Pick Fair Winners Instantly | RandomPickFlow',
+    title: 'Random Name Picker: Fair Name Picker Wheel & Generator | RandomPickFlow',
     description:
-      'Free online random name picker with multi-winner draws, no-repeat elimination, smart CSV and Excel import, and Spotlight or Name Shuffle reveals.',
+      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, draw multiple unique winners, and export results.',
     heading: 'Random Name Picker',
     summary:
-      'Pick one or multiple names fairly from lists of any size with automatic removal, duplicate cleanup, and easy exports.',
+      'Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom name picker wheel.',
     highlights: [
-      'Pick 1 to 50 unique winners in a single draw',
-      'Automatic duplicate cleanup and eliminated-name recovery',
-      'Instant Name Shuffle, Spotlight, and Spinning Wheel reveal styles',
+      'Draw 1 to 25 unique winners in a single batch',
+      'Automatic elimination mode removes picked names for multi-round draws',
+      'Instant Name Shuffle, Spotlight, Card Flip, and name picker wheel reveal styles',
+      'Smart roster import from CSV, Excel, Word, and PDF with duplicate cleanup',
     ],
     faqs: [
       {
-        q: 'Can I pick multiple unique winners at once?',
-        a: 'Yes. Open Draw Rules, set Winners per spin, and keep duplicate winners turned off so every winner is unique.',
+        q: 'Can I pick multiple unique winners at once with this random name picker?',
+        a: 'Yes. In the workspace header, adjust the pick count up to 25 and enable "No-repeat (remove picked)" to guarantee every selected name in the batch is completely distinct.',
+      },
+      {
+        q: 'Is this random name generator suitable as a wheel of names alternative?',
+        a: 'Yes. In addition to a classic spinning wheel, RandomPickFlow provides dedicated Name Shuffle and Spotlight reveal styles designed specifically for quick, professional name drawings without waiting through long spin animations.',
+      },
+      {
+        q: 'How many names can I import into the name picker wheel?',
+        a: 'You can paste or import thousands of names instantly. Smart Import automatically trims whitespace, removes blank lines, and cleans up duplicate entries.',
       },
     ],
   },
   {
     path: '/random-team-generator',
-    title: 'Random Team Generator: Balanced Groups & Captains | RandomPickFlow',
+    title: 'Random Team Generator: Free Random Group Generator & Team Picker | RandomPickFlow',
     description:
-      'Divide people into balanced random teams or pairs. Assign captains, balance by skill or role, keep selected people together or apart, and export results.',
+      'Free random team generator and random group generator. Split names into balanced teams, pick captains, apply keep-together rules, and export team lists.',
     heading: 'Random Team Generator',
     summary:
-      'Generate balanced random teams with automatic captain picks, skill balancing, keep-together or keep-apart rules, and CSV or PDF exports.',
+      'Random group generator and team picker with skill balancing, captains, and pairing rules.',
     highlights: [
-      'Split by number of teams or target team size',
-      'Keep-together and keep-apart pairing rules',
-      'Automatic team captain picks and skill or role balancing',
+      'Split by team count, group size, or random pairs',
+      'Stratified skill and department balancing for equal squads',
+      'Automatic team captain selection',
+      'Keep-together and keep-apart pairing constraints with conflict detection',
     ],
     faqs: [
       {
-        q: 'Can I balance teams by skill level or role?',
-        a: 'Yes. Add a skill or role label for each person and turn on balanced distribution to spread levels evenly across teams.',
+        q: 'How does the random team picker balance skills and roles?',
+        a: 'When you tag participants with roles or skills (such as Senior, Junior, Designer, Developer), the generator stratifies each tag group and distributes members evenly across all generated teams.',
+      },
+      {
+        q: 'Can I force specific people to stay together or stay apart?',
+        a: 'Yes. Add Keep Together rules for pairs who must collaborate, or Keep Apart rules for competitors or conflicting members. The generator validates your constraints and alerts you if any rules conflict.',
+      },
+      {
+        q: 'Can this random group generator automatically pick team captains?',
+        a: 'Yes. Enable the "Assign Captains" toggle and the generator will designate one fair, random captain for each team.',
       },
     ],
   },
   {
     path: '/random-number-generator',
-    title: 'Random Number Generator: Free Custom Range Picker | RandomPickFlow',
+    title: 'Random Number Generator: Online Number Picker (1 to 100) | RandomPickFlow',
     description:
-      'Generate fair random whole numbers and decimals online. Supports custom min and max ranges, no-repeat draws, sorting, and CSV export.',
+      'Free random number generator and random number picker. Generate random numbers 1 to 100 or custom ranges with no duplicates, decimals, sorting, and CSV export.',
     heading: 'Random Number Generator',
     summary:
-      'Generate fair random whole numbers or decimals across custom ranges with no-repeat draws, sorting, and quick presets.',
+      'Fair random number picker with custom ranges, random number 1 to 100 preset, and no-repeat draws.',
     highlights: [
-      'Supports whole numbers, decimals, and very large ranges with no duplicates',
-      'Custom minimum and maximum values, quantity, decimal places, and sorting',
-      'One-click copy and CSV export',
+      'Generate random numbers 1 to 100, 1 to 10, 1 to 50, or custom ranges',
+      'Unique numbers only guarantee with zero duplicate draws',
+      'Decimal precision support from 1 to 6 decimal places',
+      'Ascending, descending, or unsorted ordering with one-click CSV export',
     ],
     faqs: [
       {
-        q: 'Are unique decimal draws guaranteed to have no duplicates?',
-        a: 'Yes. When "Unique numbers only" is enabled, every generated whole number or decimal in your batch is distinct.',
+        q: 'How do I generate a random number 1 to 100?',
+        a: 'Simply click the "1 to 100" quick preset button, choose how many numbers you need, and click Generate Numbers.',
+      },
+      {
+        q: 'Are generated numbers guaranteed to be unique?',
+        a: 'Yes. When "Unique numbers only" is checked, the random number picker guarantees no duplicate numbers appear in your generated batch.',
+      },
+      {
+        q: 'What algorithm powers the random number picker?',
+        a: 'RandomPickFlow uses browser-native secure random number generation, providing uniform, unbiased probability across your entire range.',
       },
     ],
   },
   {
     path: '/yes-or-no-wheel',
-    title: 'Yes or No Wheel: Instant Fair Decision Spinner | RandomPickFlow',
+    title: 'Yes or No Wheel: Instant 50/50 Decision Picker | RandomPickFlow',
     description:
-      'Need a quick answer? Spin our free Yes or No Wheel with equal 50/50 odds, optional Maybe mode, sound effects, and a live result tally.',
+      'Spin our free Yes or No wheel for instant answers. Fair 50/50 yes or no picker and random decision maker with an optional Maybe slice and live tally.',
     heading: 'Yes or No Wheel',
     summary:
-      'Instant 50/50 Yes or No decision spinner with an optional Maybe slice, sound effects, and live session tally.',
+      'Instant yes or no picker and random decision maker with equal 50/50 odds or optional Maybe slice.',
     highlights: [
-      'Equal 50/50 odds between Yes and No',
-      'Optional Yes / No / Maybe mode',
-      'Live session tally and keyboard Space shortcut',
+      'Exact 50/50 mathematical probability between Yes and No',
+      'Optional balanced 3-way Yes / No / Maybe mode',
+      'Live session tally tracking wins and percentage split',
+      'Keyboard Spacebar shortcut for instant spins',
     ],
     faqs: [
       {
-        q: 'Are Yes and No odds strictly 50/50?',
-        a: 'Yes. Both choices carry equal weight and are selected fairly on every spin.',
+        q: 'Are the odds on the Yes or No wheel strictly 50/50?',
+        a: 'Yes. Whether you display 2, 4, 6, or 8 alternating slices, the Yes and No options have exactly equal slice sizes and identical 50% probability.',
+      },
+      {
+        q: 'Can I add a "Maybe" option to the yes or no picker?',
+        a: 'Yes. Toggle "Include Maybe" in the workspace controls to switch to a balanced 3-way wheel with equal 33.3% odds for Yes, No, and Maybe.',
       },
     ],
   },
   {
     path: '/giveaway-picker',
-    title: 'Giveaway Winner Picker: Free Raffle & Contest Draws | RandomPickFlow',
+    title: 'Giveaway Winner Picker: Raffle & Online Lucky Draw Tool | RandomPickFlow',
     description:
-      'Pick fair giveaway and contest winners with multiple winner slots, reserve backups, bonus ticket weights, duplicate removal, and downloadable draw receipts.',
+      'Free giveaway winner picker and random winner generator. Run a raffle winner picker or online lucky draw with primary winners, backups, and draw receipts.',
     heading: 'Giveaway Winner Picker',
     summary:
-      'Run fair raffle and contest draws with primary winners, reserve alternates, duplicate removal, and downloadable draw receipts.',
+      'Random winner generator, raffle winner picker, and online lucky draw tool with downloadable receipts.',
     highlights: [
       'Select primary winners and reserve backup alternates at once',
-      'Automatic duplicate removal and optional bonus ticket weights',
-      'Downloadable PNG winner cards plus CSV and PDF draw receipts',
+      'One-click duplicate entry removal for fair contest draws',
+      'Optional bonus ticket weights for multi-entry raffles',
+      'Downloadable PNG winner cards and verified PDF/CSV draw receipts',
     ],
     faqs: [
       {
-        q: 'What is included in the downloadable giveaway receipt?',
-        a: 'Each receipt lists the draw date and time, total eligible entries, draw settings, winners, backup alternates, and a unique draw reference code.',
+        q: 'What information is recorded in the downloadable giveaway receipt?',
+        a: 'Every draw receipt records the giveaway title, timestamp, total entry count, bonus weight status, primary winners, backup alternates, and a tamper-resistant draw reference ID.',
+      },
+      {
+        q: 'How do reserve backup winners work in the raffle winner picker?',
+        a: 'You can configure 1 to 10 backup alternates alongside your primary winners. Backups are selected from remaining non-winning entries in the same draw batch.',
       },
     ],
   },
   {
     path: '/random-image-picker',
-    title: 'Random Image Picker: Pick Photos Online Free | RandomPickFlow',
+    title: 'Random Image Picker: Image Picker Wheel & Photo Selector | RandomPickFlow',
     description:
-      'Upload your own photos or use starter visual cards to pick a random image fairly.',
+      'Free random image picker and image picker wheel. Upload your own photos or use starter image cards to choose random pictures with smooth spotlight reveal.',
     heading: 'Random Image Picker',
     summary:
-      'Pick randomly from your own photos, visual menus, flashcards, or starter image cards with spotlight highlight animation.',
+      'Image picker wheel and visual photo selector with custom uploads, labels, and spotlight reveal.',
     highlights: [
-      'Upload PNG, JPG, and WebP photos in bulk',
-      'Automatic removal option and spotlight highlight animation',
-      'Ready-to-use starter gallery included',
+      'Upload PNG, JPG, and WebP pictures or use the built-in starter gallery',
+      'Custom text labels for each picture card',
+      'Engaging spotlight selection animation',
+      'No-repeat mode eliminates chosen photos between rounds',
     ],
     faqs: [
       {
-        q: 'What image formats are supported?',
-        a: 'You can add PNG, JPG, and WebP photos in bulk, rename each card label, and optionally remove picked images automatically between rounds.',
+        q: 'What image formats can I upload to the random image picker?',
+        a: 'You can upload PNG, JPG, JPEG, and WebP image files. Images are processed locally in your browser for complete privacy.',
+      },
+      {
+        q: 'Can I eliminate drawn images across multiple rounds?',
+        a: 'Yes. Toggle "No-repeat (remove picked)" to eliminate each chosen image card so each picture is selected exactly once.',
       },
     ],
   },
   {
     path: '/classroom-picker',
-    title: 'Classroom Random Picker: Student Fairness Tracker | RandomPickFlow',
+    title: 'Random Student Picker: Classroom Name Picker for Teachers | RandomPickFlow',
     description:
-      'Free classroom student picker for teachers. Manage multiple class rosters, track participation, turn on Fairness Mode, assign questions, and present full-screen.',
-    heading: 'Classroom Random Picker',
+      'Free random student picker and random name picker for classroom use. Track participation with student name picker fairness mode, multiple rosters, and prompts.',
+    heading: 'Random Student Picker',
     summary:
-      'Teacher-ready student picker with multiple class rosters, Fairness Tracker, absence toggles, question pairing, and distraction-free presentation mode.',
+      'Random name picker for classroom teachers with student fairness tracker, rosters, and question prompts.',
     highlights: [
-      'Create, manage and switch between class rosters',
-      'Fairness Mode ensures every student is called before anyone repeats',
-      'Mark absent students temporarily and pair picks with discussion prompts',
+      'Multiple class rosters with quick switching between periods',
+      'Fairness Mode ensures all students are called before anyone repeats',
+      'One-click absent student exclusion toggles',
+      'Integrated Question Bank pairs students with discussion prompts',
     ],
     faqs: [
       {
-        q: 'Can I manage multiple class periods?',
-        a: 'Yes. Create separate rosters for each class period, mark absent students, and switch between classes in one click.',
+        q: 'How does Fairness Mode work in this random student picker?',
+        a: 'Fairness Mode tracks each student’s pick frequency. Students called fewer times receive higher probability so every student is called before anyone is repeated across class periods.',
+      },
+      {
+        q: 'Can I manage multiple class periods with this student name picker?',
+        a: 'Yes. You can create separate class tabs (e.g., Period 1, Period 2, Homeroom), each with its own roster, absent student list, and question bank.',
       },
     ],
   },
   {
     path: '/coin-flip',
-    title: 'Flip a Coin Online: Fair Virtual Coin Toss | RandomPickFlow',
+    title: 'Coin Flip Online: Flip a Coin with 3D Heads or Tails | RandomPickFlow',
     description:
-      'Flip 1 to 10 virtual coins online with smooth motion, custom Heads and Tails labels, fair 50/50 odds, and live flip tracking.',
-    heading: 'Coin Flip',
+      'Instant coin flip online tool. Flip a coin with realistic 3D animation, toss 1 to 10 coins simultaneously, customize labels, and track Heads vs Tails percentages.',
+    heading: 'Coin Flip Online',
     summary:
-      'Fair 50/50 virtual coin toss supporting 1 to 10 coins at once, custom labels, and live session percentages.',
+      'Flip a coin online with realistic 3D animation, custom labels, and 1 to 10 coin toss counts.',
     highlights: [
-      'Flip 1 to 10 coins at once',
-      'Custom side labels for quick two-way choices',
-      'Live Heads vs. Tails count and percentages',
+      'Flip 1 to 10 virtual 3D coins simultaneously',
+      'Custom side labels for two-way choices and player picks',
+      'Live Heads and Tails tally with percentage calculations',
+      'Cryptographically fair 50/50 probability',
     ],
     faqs: [
       {
-        q: 'How fair is the virtual coin flip?',
-        a: 'Each coin flip gives Heads and Tails an exact 50/50 chance.',
+        q: 'Is this online coin flip truly 50/50 fair?',
+        a: 'Yes. Every virtual coin toss uses cryptographic random generation, guaranteeing an exact mathematical 50% probability for Heads and 50% for Tails.',
+      },
+      {
+        q: 'Can I flip multiple coins at the same time?',
+        a: 'Yes. You can select between 1 and 10 coins to flip simultaneously, and the tool displays both individual coin faces and total tally counts.',
       },
     ],
   },
   {
     path: '/dice-roller',
-    title: 'Online Dice Roller: D6 & RPG Dice | RandomPickFlow',
+    title: 'Dice Roller Online: Roll a Dice Online (D6 & RPG Dice) | RandomPickFlow',
     description:
-      'Roll fair virtual D4, D6, D8, D10, D12, D20, and D100 dice online. Supports multiple dice, plus or minus modifiers, instant totals, and roll history.',
-    heading: 'Dice Roller',
+      'Free 3D dice roller online. Roll a dice online with D4, D6, D8, D10, D12, D20, and D100 dice, roll up to 20 dice at once, add modifiers, and see instant totals.',
+    heading: 'Dice Roller Online',
     summary:
-      'Roll 3D D4, D6, D8, D10, D12, D20, and D100 dice with quantity controls, modifiers, instant totals, and roll history.',
+      'Roll a dice online with 3D virtual D4, D6, D8, D10, D12, D20, and D100 dice and modifier totals.',
     highlights: [
-      'Full tabletop set: D4, D6, D8, D10, D12, D20, and D100',
-      'Roll up to 20 dice with plus or minus modifiers',
-      'Instant totals and session roll history',
+      'Complete polyhedral dice set: D4, D6, D8, D10, D12, D20, and D100',
+      'Roll 1 to 20 dice simultaneously with realistic 3D physics',
+      'Positive and negative modifiers (+/-) with instant sum totals',
+      'Session roll log tracking all individual dice faces',
     ],
     faqs: [
       {
-        q: 'Are D20 and D100 rolls unbiased?',
-        a: 'Yes. Every face on every die has the exact same chance of being rolled.',
+        q: 'Are dice rolls on this online dice roller unbiased?',
+        a: 'Yes. Every die face has an exact uniform mathematical probability powered by your browser’s secure random number generator.',
+      },
+      {
+        q: 'What polyhedral dice types are supported?',
+        a: 'RandomPickFlow supports the complete standard set of 7 polyhedral tabletop dice: D4, D6, D8, D10, D12, D20, and D100.',
       },
     ],
   },
   {
     path: '/random-letter-generator',
-    title: 'Random Letter Generator: A to Z Picker | RandomPickFlow',
+    title: 'Random Letter Generator: Free A to Z Letter Picker | RandomPickFlow',
     description:
-      'Generate random letters from A to Z with vowel or consonant filters, custom excluded letters, no-repeat rounds, and multi-letter draws.',
+      'Free random letter generator and random letter picker from A to Z. Filter vowels or consonants, exclude letters, prevent repeats, and draw multiple letters.',
     heading: 'Random Letter Generator',
     summary:
-      'Draw random A to Z letters with vowel and consonant filters, custom exclusions, and no-repeat round tracking for word games and classroom drills.',
+      'Random letter picker from A to Z with vowel, consonant, and no-repeat round filters.',
     highlights: [
-      'Filter All A–Z, Vowels only, or Consonants only',
-      'Exclude custom letters and enable no-repeat rounds',
-      'Draw 1 to 26 letters at once',
+      'Draw from All Letters (A–Z), Vowels Only, or Consonants Only',
+      'Letter exclusion grid to skip uncommon letters (Q, X, Z)',
+      'No-Repeat mode for category word games and Scattergories',
+      'Draw 1 to 26 letters at once with bold visual cards',
     ],
     faqs: [
       {
-        q: 'Can I prevent repeating letters during a Scattergories round?',
-        a: 'Yes. Turn on No-Repeat Mode to track used letters until you reset the round.',
+        q: 'Can I exclude specific letters like Q, X, and Z?',
+        a: 'Yes. In the alphabet exclusion grid, simply click any letter to toggle it on or off from the active drawing pool.',
+      },
+      {
+        q: 'How does No-Repeat mode work in this random letter picker?',
+        a: 'When No-Repeat mode is active, drawn letters are removed from the pool until all eligible letters have been drawn or you click Reset Pool.',
       },
     ],
   },
   {
     path: '/random-color-picker',
-    title: 'Random Color Picker & Palette Generator | RandomPickFlow',
+    title: 'Random Color Generator: Color Picker & Palette Builder | RandomPickFlow',
     description:
-      'Generate random colors and 5-swatch palettes with one-click HEX, RGB, and HSL copy, swatch locking, text contrast checks, and CSS export.',
-    heading: 'Random Color Picker',
+      'Free random color generator and random color picker. Generate 1 to 6 harmonious colors, lock favorite swatches, test contrast, and copy HEX, RGB, and CSS.',
+    heading: 'Random Color Generator',
     summary:
-      'Generate random colors and palettes with HEX, RGB, and HSL copy, lockable swatches, text contrast checks, and CSS export.',
+      'Random color picker and palette generator with HEX, RGB, HSL codes, and contrast checks.',
     highlights: [
-      'Lock favorite swatches while refreshing the rest of the palette',
-      'One-click HEX, RGB, and HSL clipboard copy',
-      'Live light and dark text contrast checks and CSS export',
+      'Generate 1 to 6 coordinated swatches with Vibrant, Pastel, or Deep styles',
+      'Lock favorite swatches while rolling new complementary colors',
+      'Live light and dark text readability scores for accessibility',
+      'One-click copy for HEX, RGB, HSL, and full palette CSS variables',
     ],
     faqs: [
       {
-        q: 'Does the color picker show text readability scores?',
-        answer: 'Yes. Every swatch displays its contrast score against both white and dark text.',
+        q: 'What color formats does this random color generator support?',
+        a: 'You can copy colors as HEX codes, RGB values, HSL values, or as a full CSS variables snippet.',
+      },
+      {
+        q: 'Does the tool check text contrast accessibility?',
+        a: 'Yes. Every generated swatch evaluates its contrast ratio against both light and dark text so you know immediately whether text is easily readable.',
       },
     ],
   },
   {
     path: '/random-date-generator',
-    title: 'Random Date Generator: Custom Range & Day Filters | RandomPickFlow',
+    title: 'Random Date Generator: Pick Random Dates & Weekdays | RandomPickFlow',
     description:
-      'Generate random dates between any start and end date. Filter for weekdays, weekends, or specific days of the week, prevent duplicates, and export to CSV.',
+      'Free random date generator for any date range. Filter by weekdays, weekends, or specific days of the week with no repeats, leap year support, and export.',
     heading: 'Random Date Generator',
     summary:
-      'Pick random calendar dates across any range with weekday and weekend filters, leap-year accuracy, sorting, and CSV export.',
+      'Pick random calendar dates across custom ranges with weekday and weekend filters.',
     highlights: [
-      'Accurate leap-year calendar date selection',
-      'Filter by weekdays, weekends, or specific days of the week',
-      'Unique date mode, sorting, and CSV export',
+      'Custom calendar date range selection spanning any year',
+      'Filter for Weekdays Only, Weekends Only, or specific days of the week',
+      'Accurate Gregorian calendar calculations including leap years',
+      'Unique dates mode and clean CSV export',
     ],
     faqs: [
       {
-        q: 'Does it handle leap years accurately?',
-        a: 'Yes. February 29 is included accurately whenever your range spans a leap year.',
+        q: 'Can I generate only weekdays (Monday through Friday)?',
+        a: 'Yes. Select the "Weekdays Only" filter to exclude Saturdays and Sundays automatically from your generated dates.',
+      },
+      {
+        q: 'Does this random date generator handle leap years accurately?',
+        a: 'Yes. The generator adheres strictly to the Gregorian calendar, including February 29 accurately during leap years.',
       },
     ],
   },
   {
     path: '/pickflow',
-    title: 'PickFlow Builder: Visual Random Selection Workflows | RandomPickFlow',
+    title: 'PickFlow Builder: Multi-Step Random Selection Studio | RandomPickFlow',
     description:
-      'Automate multi-step selection workflows: import participants, remove duplicates, pick finalists, split into teams, choose captains, and export results.',
+      'Connect multi-step random selection workflows. Import data, filter, pick winners, split into teams, assign captains, and export results in one visual studio.',
     heading: 'PickFlow Builder',
     summary:
-      'Connect import, filter, remove duplicates, random pick, team generation, captain picks, random assignment, and export steps into reusable workflows.',
+      'Visual multi-step random decision maker: import, filter, pick winners, and generate teams.',
     highlights: [
-      'Chain multi-step draws with clear results at every step',
-      'Automatically updates later steps when your starting list changes',
-      'Save custom workflows for reuse and export CSV, JSON, or PDF summaries',
+      'Chain multi-step selection pipelines with live stage previews',
+      'Import CSV, Excel, Word, PDF, or Google Sheets datasets',
+      'Deduplicate, pick finalists, split teams, and assign captains',
+      'Save custom workflows and export results to CSV, JSON, or PDF',
     ],
     faqs: [
       {
-        q: 'What can I automate with PickFlow Builder?',
-        a: 'You can import a participant list, remove duplicates, pick finalists, split them into balanced teams, choose captains, and export the final output in one click.',
+        q: 'Can I save and reuse my custom PickFlow workflows?',
+        a: 'Yes. You can save any custom workflow setup in your browser and reload it anytime with new participant data.',
+      },
+      {
+        q: 'Is randomization in PickFlow as fair as the spinning wheel?',
+        a: 'Yes. Every step in PickFlow uses the exact same cryptographically secure random number generation as our individual tools.',
       },
     ],
   },
   {
     path: '/templates',
-    title: 'Wheel Templates Library: Ready-to-Spin Presets | RandomPickFlow',
+    title: 'Wheel Templates: 12 Ready-to-Spin Picker Wheel Presets | RandomPickFlow',
     description:
-      'Browse 12 curated spin-the-wheel templates for dinner choices, classroom questions, team icebreakers, giveaways, study topics, and daily decisions.',
+      'Browse 12 ready-to-spin wheel templates and random choice picker presets for classrooms, giveaways, dinner decisions, games, and team icebreakers.',
     heading: 'Wheel Templates Library',
     summary:
-      'Launch 12 ready-to-spin wheel templates directly into RandomPickFlow with one click.',
+      'Preview any ready-made picker wheel template or random choice picker preset and start spinning immediately.',
     highlights: [
-      'Classroom, Events, Social, Work, Lifestyle, and Fitness templates',
-      'One-click launch directly into Spin the Wheel',
+      '12 curated templates across Classroom, Events, Social, Work, and Lifestyle',
+      'One-click launch directly into the Spin the Wheel workspace',
+      'Fully customizable entries, slice colors, and sound effects',
     ],
   },
   {
@@ -351,9 +437,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/about',
-    title: 'About RandomPickFlow | Free Random Picker Platform',
+    title: 'About RandomPickFlow: Free & Fair Online Random Pickers',
     description:
-      'Learn about RandomPickFlow’s privacy-friendly design, fair random selection, and free suite of 14 picker tools.',
+      'Learn about RandomPickFlow, our privacy-first design, cryptographically fair randomization, and our free suite of 14 random picker tools and workflows.',
     heading: 'About RandomPickFlow',
     summary: 'Built for teachers, creators, teams, and everyday decision-makers who want fast, fair, free random picker tools.',
   },

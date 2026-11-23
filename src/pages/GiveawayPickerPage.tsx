@@ -300,7 +300,7 @@ export function GiveawayPickerPage() {
             Giveaway Winner Picker
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            Select primary winners and reserve backups with automatic duplicate removal and downloadable draw receipts.
+            Random winner generator, raffle winner picker, and online lucky draw tool with downloadable receipts.
           </p>
         </div>
 
