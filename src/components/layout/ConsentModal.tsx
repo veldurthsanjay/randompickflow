@@ -15,7 +15,6 @@ export function ConsentModal() {
 
   const analyticsEnabled = getAnalyticsConfig().enabled;
   const adsEnabled = adConfig.globalEnabled;
-  const anyOptionalEnabled = analyticsEnabled || adsEnabled;
 
   useEffect(() => {
     if (consentModalOpen) {
@@ -46,7 +45,7 @@ export function ConsentModal() {
         {/* Fixed Header */}
         <div className="shrink-0 flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
           <h2 id="consent-modal-title" className="text-base font-bold text-slate-900 dark:text-slate-50">
-            Privacy & Cookie Preferences
+            Your Privacy Choices
           </h2>
           <button
             type="button"
@@ -61,21 +60,15 @@ export function ConsentModal() {
         {/* Single Scrollable Content */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            Your wheel lists, classroom rosters, and saved workflows stay private in your browser and are never shared with analytics or advertising networks. Turning off optional cookies never limits any RandomPickFlow tool.
+            We use cookies to improve your experience. You can choose what to allow. Your wheel lists and rosters stay private on your device.
           </p>
-
-          {!anyOptionalEnabled && (
-            <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/30 px-3.5 py-2.5 text-xs text-emerald-800 dark:text-emerald-200 leading-relaxed">
-              Optional analytics and third-party ads are currently turned off on this site. Only essential browser storage is used to remember your theme and saved lists.
-            </div>
-          )}
 
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-3 py-2 border-b border-slate-200 dark:border-slate-800">
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">Essential Browser Storage</div>
+                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">Essential Storage</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Saves your light or dark theme along with your wheels, rosters, and workflows on this device.
+                  Saves your theme preference, custom wheels, and rosters locally on your device.
                 </div>
               </div>
               <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0">
@@ -91,7 +84,7 @@ export function ConsentModal() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                    Anonymous Usage Analytics
+                    Anonymous Analytics
                   </span>
                   {!analyticsEnabled && (
                     <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -100,7 +93,7 @@ export function ConsentModal() {
                   )}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Measures general tool usage without collecting names, entries, or shared links.
+                  Measures general tool usage to help us improve performance without collecting personal data.
                 </div>
               </div>
               <input
@@ -129,7 +122,7 @@ export function ConsentModal() {
                   )}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Allows non-intrusive ads below tool workspaces when advertising is active.
+                  Allows non-intrusive ads below workspaces to keep tools free for everyone.
                 </div>
               </div>
               <input
@@ -143,7 +136,7 @@ export function ConsentModal() {
           </div>
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            You can update your choices anytime from the site footer, or read our{' '}
+            Read our{' '}
             <Link
               to="/privacy-policy"
               onClick={() => setConsentModalOpen(false)}
@@ -151,7 +144,7 @@ export function ConsentModal() {
             >
               Privacy Policy
             </Link>
-            . In regions with additional privacy consent rules (EEA, UK, and Switzerland), an approved regional consent notice is used when ads are enabled.
+            . In regions requiring certified consent (such as the EEA, UK, and Switzerland), an approved regional consent notice manages partner permissions.
           </p>
         </div>
 
@@ -162,22 +155,15 @@ export function ConsentModal() {
             onClick={() => updateConsent({ analytics: false, advertising: false })}
             className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
           >
-            Reject Optional
+            Reject All
           </button>
-          {anyOptionalEnabled && (
-            <button
-              type="button"
-              onClick={() =>
-                updateConsent({
-                  analytics: analyticsEnabled,
-                  advertising: adsEnabled,
-                })
-              }
-              className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              Accept All
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => updateConsent({ analytics: true, advertising: true })}
+            className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            Accept All
+          </button>
           <button
             type="button"
             onClick={() =>
@@ -188,7 +174,7 @@ export function ConsentModal() {
             }
             className="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer"
           >
-            {anyOptionalEnabled ? 'Save Preferences' : 'Close'}
+            Save Preferences
           </button>
         </div>
       </div>

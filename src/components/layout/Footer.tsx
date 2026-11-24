@@ -89,26 +89,21 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/privacy-policy" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
-                  Privacy Policy
+                  Privacy
                 </Link>
               </li>
               <li>
                 <Link to="/terms-of-service" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/cookie-policy" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
-                  Cookie Policy
+                  Terms
                 </Link>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => setConsentModalOpen(true)}
-                  className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors cursor-pointer"
+                  className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors cursor-pointer text-left"
                 >
-                  Privacy & Cookie Settings
+                  Cookie preferences
                 </button>
               </li>
             </ul>
@@ -117,6 +112,23 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p>© {new Date().getFullYear()} RandomPickFlow. Fast, fair random picker tools.</p>
+          <div className="flex items-center gap-3">
+            <Link to="/privacy-policy" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
+              Privacy
+            </Link>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
+            <Link to="/terms-of-service" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
+              Terms
+            </Link>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
+            <button
+              type="button"
+              onClick={() => setConsentModalOpen(true)}
+              className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors cursor-pointer"
+            >
+              Cookie preferences
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,4 +1,5 @@
 import { ReactNode, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SeoHead } from '../components/seo/SeoHead';
 import { SITE_CONFIG } from '../config/site';
 import { useAppStore } from '../stores/useAppStore';
@@ -40,60 +41,46 @@ function LegalShell({
 }
 
 export function PrivacyPolicyPage() {
+  const setConsentModalOpen = useAppStore((s) => s.setConsentModalOpen);
+
   return (
     <LegalShell
       title="Privacy Policy"
-      description="How RandomPickFlow handles local browser storage, imported files, classroom lists, and consent-based analytics."
+      description="How RandomPickFlow handles local browser storage, imported files, classroom lists, and optional cookies."
       path="/privacy-policy"
     >
       <p>
-        RandomPickFlow is built to keep your data on your own device. Core picker tools, including Spin the Wheel, Random Team Generator, Classroom Random Picker, Smart Import, and PickFlow Builder, run directly inside your web browser with no account required.
+        RandomPickFlow is built to keep your data private and on your own device. Core picker tools, including Spin the Wheel, Random Team Generator, Classroom Random Picker, and PickFlow Builder, run directly inside your web browser with no account or sign-up required.
       </p>
+
       <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">1. Browser Storage & Imported Files</h2>
       <p>
-        Your wheel entries, saved wheels, style presets, classroom rosters, student participation counts, and PickFlow workflows are saved privately in your browser. Files imported through Smart Import (such as CSV, Excel, Word, PDF, or images) are read directly on your device and are never uploaded to RandomPickFlow servers.
+        Your wheel entries, saved wheels, style presets, classroom rosters, student participation counts, and PickFlow workflows are saved privately on your device. Files imported through Smart Import (such as spreadsheets, text files, documents, or photos) are read directly by your web browser and are never uploaded to any server.
       </p>
+
       <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">2. Student & Participant Privacy</h2>
       <p>
-        RandomPickFlow never sends participant names, student rosters, or uploaded file contents to analytics or advertising services. When you choose to create a shareable wheel link, your entries are stored inside the link fragment so they are not sent to our servers, and only after you confirm that no private personal information is included.
+        We treat participant names, classroom rosters, and uploaded lists with strict confidentiality. RandomPickFlow never sells, collects, or shares participant names or roster contents with analytics or advertising services. When you choose to create a shareable wheel link, the entries are kept directly inside the link address itself so they are not sent to our servers, and only after you confirm that no private information is included.
       </p>
-      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">3. Google Analytics 4 & Consent Management</h2>
+
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">3. Analytics & Usage Measurement</h2>
       <p>
-        RandomPickFlow uses Google Analytics 4 (GA4) with measurement ID G-WPN3141XBC to measure aggregate, anonymous tool usage and improve site reliability. Google Analytics operates under Google Basic Consent Mode:
+        We use anonymous product analytics to understand general tool usage and improve site reliability. Analytics cookies and measurement pings only activate if you choose to accept optional cookies. If you decline or withdraw consent, analytics is immediately turned off. We track only high-level, aggregate statistics (such as tool type, spin counts, or export formats) and never your entries, participant names, or uploaded files.
+      </p>
+
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">4. Cookies & Choices</h2>
+      <p>
+        We keep cookie usage minimal and transparent:
       </p>
       <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
         <li>
-          <strong>Basic Consent Mode:</strong> No analytics scripts (gtag.js) are loaded and no tracking cookies or network pings are initiated until you explicitly grant analytics consent.
+          <strong>Essential Storage:</strong> Required for core website features, such as remembering your light or dark theme and keeping your saved wheels and rosters on this device.
         </li>
         <li>
-          <strong>Rejection & Revocation:</strong> If you decline or revoke analytics consent, the gtag script is not loaded, existing tracking is disabled immediately via the Google Analytics opt-out property (ga-disable), and consent state is set to denied.
+          <strong>Analytics Cookies (Optional):</strong> Measures aggregate, anonymous website traffic to help us improve tool performance. Active only when you grant permission.
         </li>
         <li>
-          <strong>Sanitized Route Tracking:</strong> Page views track strictly sanitized canonical pathnames. All query parameters (such as ?wheel=...) and URL hash fragments are stripped before transmission to prevent accidental data leaks.
-        </li>
-        <li>
-          <strong>Anonymous Custom Events:</strong> Custom events (such as wheel spins, name picks, team generation, number generation, dice rolls, coin flips, giveaway draws, template loading, tool usage, wheel saving, result exports, and PickFlow completions) transmit only high-level parameters like tool type, reveal style, entry count, and export format. Participant names, student rosters, uploaded files, and custom wheel entries are never sent.
-        </li>
-        <li>
-          <strong>No Advertising Personalization:</strong> Advertising personalization signals and ad-related tracking remain disabled.
-        </li>
-      </ul>
-      <p>
-        You can review or change your privacy choices at any time using the Privacy & Cookie Settings link in the footer.
-      </p>
-      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">4. Google AdSense & Third-Party Advertising Disclosures</h2>
-      <p>
-        To keep RandomPickFlow free for educators, teams, and individuals, we are preparing to support unobtrusive online advertising via Google AdSense. In compliance with Google AdSense program policies, we disclose the following terms regarding third-party advertising cookies and data practices:
-      </p>
-      <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-        <li>
-          <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to RandomPickFlow or other websites on the Internet.
-        </li>
-        <li>
-          <strong>Google Advertising Cookies:</strong> Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to RandomPickFlow and/or other sites across the Internet.
-        </li>
-        <li>
-          <strong>User Opt-Out Options:</strong> You may opt out of personalized advertising by visiting{' '}
+          <strong>Advertising Cookies (Optional):</strong> When advertising is active, third-party partners like Google use cookies to serve non-intrusive ads based on prior visits to this or other websites. You can manage personalized ad preferences through{' '}
           <a
             href="https://www.google.com/settings/ads"
             target="_blank"
@@ -101,8 +88,8 @@ export function PrivacyPolicyPage() {
             className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
           >
             Google Ads Settings
-          </a>{' '}
-          or{' '}
+          </a>
+          ,{' '}
           <a
             href="https://myadcenter.google.com/"
             target="_blank"
@@ -111,36 +98,40 @@ export function PrivacyPolicyPage() {
           >
             Google My Ad Center
           </a>
-          . Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting{' '}
+          , or{' '}
           <a
             href="https://www.aboutads.info/choices/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
           >
-            AboutAds.info Choices
-          </a>{' '}
-          or the{' '}
-          <a
-            href="https://optout.networkadvertising.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
-          >
-            Network Advertising Initiative opt-out page
+            AboutAds.info
           </a>
-          .
-        </li>
-        <li>
-          <strong>EEA, UK & Switzerland Consent Compliance:</strong> For visitors residing in the European Economic Area (EEA), the United Kingdom, or Switzerland, RandomPickFlow adheres to Google's EU User Consent Policy. When advertising is active, consent is managed using an IAB Europe Transparency and Consent Framework (TCF v2.2) certified Consent Management Platform (CMP) provided via Google AdSense Privacy & messaging.
-        </li>
-        <li>
-          <strong>Strict Placement Rules:</strong> Advertisements are strictly prohibited from overlaying or interfering with interactive picker components, including the spinning wheel canvas, spin/draw buttons, input textareas, winner announcement dialogs, fullscreen mode, and presentation mode.
-        </li>
-        <li>
-          <strong>Current Advertising State:</strong> Third-party advertisements are currently disabled on this site and will remain unrendered until Google AdSense approval and authorized publisher unit configuration.
+          . In regions requiring certified consent (such as the EEA, UK, and Switzerland), an approved consent notice provides granular choice before any ads are served. Ads never overlay the spinning wheel, action buttons, or winner announcements.
         </li>
       </ul>
+      <div className="pt-2">
+        <button
+          type="button"
+          onClick={() => setConsentModalOpen(true)}
+          className="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer"
+        >
+          Manage Cookie Preferences
+        </button>
+      </div>
+
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">5. Contact & Support</h2>
+      <p>
+        If you have any questions about this Privacy Policy or your data choices, please reach out via our{' '}
+        <Link to="/contact" className="text-violet-700 dark:text-violet-400 underline underline-offset-2">
+          Contact page
+        </Link>{' '}
+        or email us directly at{' '}
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-semibold text-violet-700 dark:text-violet-400 hover:underline">
+          {SITE_CONFIG.contactEmail}
+        </a>
+        .
+      </p>
     </LegalShell>
   );
 }
@@ -176,49 +167,23 @@ export function CookiePolicyPage() {
   return (
     <LegalShell
       title="Cookie Policy"
-      description="Details on essential local storage, optional analytics cookies, and advertisement consent on RandomPickFlow."
+      description="Details on essential browser storage and optional cookies on RandomPickFlow."
       path="/cookie-policy"
     >
       <p>
-        RandomPickFlow keeps cookie usage minimal by using standard browser storage for core features.
+        Detailed cookie and data practice information is consolidated directly in our{' '}
+        <Link to="/privacy-policy" className="text-violet-700 dark:text-violet-400 font-semibold underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        . Core picker tools run directly on your device using essential storage for theme preferences and saved wheels. Optional analytics or advertising cookies only activate with your explicit permission.
       </p>
-      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 pt-2">Categories Used</h2>
-      <ul className="list-disc pl-5 space-y-2">
-        <li>
-          <strong>Essential Storage:</strong> Saves your light or dark theme preference, privacy choices, saved wheels, classroom rosters, and PickFlow workflows.
-        </li>
-        <li>
-          <strong>Product Analytics (Optional):</strong> Only active if you opt in. Measures aggregate feature usage and visited pages without collecting participant names or shared wheel lists.
-        </li>
-        <li>
-          <strong>Advertising (Optional):</strong> Only active when advertising is enabled and you grant permission. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You can manage personalized ad settings at{' '}
-          <a
-            href="https://www.google.com/settings/ads"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
-          >
-            Google Ads Settings
-          </a>{' '}
-          or{' '}
-          <a
-            href="https://www.aboutads.info/choices/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-violet-700 dark:text-violet-400 underline underline-offset-2"
-          >
-            AboutAds.info
-          </a>
-          . Advertisements stay outside tool controls, fullscreen views, presentation mode, and winner popups. In regions requiring certified consent (EEA, UK, and Switzerland), an IAB TCF v2.2 certified consent platform manages vendor permissions alongside your local preferences.
-        </li>
-      </ul>
       <div className="pt-2">
         <button
           type="button"
           onClick={() => setConsentModalOpen(true)}
           className="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer"
         >
-          Manage Privacy & Cookie Preferences
+          Cookie preferences
         </button>
       </div>
     </LegalShell>

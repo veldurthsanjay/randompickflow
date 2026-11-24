@@ -1827,6 +1827,23 @@ describe('Final Release Audit: Regression Verification (BUG-01 through BUG-09)',
 
     const robotsTxt = fs.readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
     expect(robotsTxt).not.toContain('/favicon');
+
+    // BUG-12: Consumer privacy UX cleanup (minimal footer links, exact consent banner copy, zero technical IDs in policy)
+    const footerSrc = fs.readFileSync(path.join(root, 'src/components/layout/Footer.tsx'), 'utf8');
+    expect(footerSrc).toContain('Cookie preferences');
+    expect(footerSrc).not.toContain('Privacy & Cookie Settings');
+    expect(footerSrc).not.toContain('Cookie Policy');
+
+    const bannerSrc = fs.readFileSync(path.join(root, 'src/components/layout/ConsentBanner.tsx'), 'utf8');
+    expect(bannerSrc).toContain('Your Privacy Choices');
+    expect(bannerSrc).toContain('We use cookies to improve your experience. You can choose what to allow.');
+    expect(bannerSrc).toContain('Reject All');
+    expect(bannerSrc).toContain('Accept All');
+
+    const legalSrc = fs.readFileSync(path.join(root, 'src/pages/LegalPages.tsx'), 'utf8');
+    expect(legalSrc).not.toContain('G-WPN3141XBC');
+    expect(legalSrc).not.toContain('gtag.js');
+    expect(legalSrc).not.toContain('ga-disable');
   });
 });
 

@@ -419,13 +419,13 @@ const PUBLIC_ROUTES = [
       'Read how RandomPickFlow keeps your lists private in your browser and handles optional analytics and advertising preferences.',
     heading: 'Privacy Policy',
     summary:
-      'Plain-language privacy policy explaining browser-only data retention, student privacy, GA4 basic consent, and Google AdSense advertising disclosures.',
+      'Plain-language privacy policy explaining browser-only data retention, student privacy, and cookie preferences.',
     highlights: [
       'Browser-only storage for entries, rosters, files, and workflows with zero server uploads',
-      'Google Basic Consent Mode for GA4 with zero tracking prior to explicit visitor consent',
-      'Google AdSense third-party vendor advertising disclosures and opt-out controls',
-      'IAB Europe TCF v2.2 certified CMP integration for EEA, UK, and Swiss compliance',
-      'Strict zero-interference ad policy preventing ads over wheel, buttons, inputs, or popups',
+      'Strict student and participant confidentiality with zero sharing of lists or rosters',
+      'Optional anonymous analytics active only after explicit visitor consent',
+      'Third-party advertising opt-out controls and regional consent compliance',
+      'Strict policy preventing any ads over interactive wheel, buttons, or winner dialogs',
     ],
   },
   {
@@ -451,8 +451,7 @@ const PUBLIC_ROUTES = [
     highlights: [
       'Essential browser storage for theme preferences and offline list persistence',
       'Optional product analytics active only after visitor opt-in',
-      'Optional third-party advertising cookies governed by Google-certified CMP in regulated regions',
-      'Direct links to Google Ads Settings and AboutAds for personal preference management',
+      'Consolidated privacy and cookie choice management via Cookie preferences',
     ],
   },
   {
