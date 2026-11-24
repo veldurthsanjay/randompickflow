@@ -10,7 +10,7 @@ const RAW_PUBLISHER_ID = String(
 const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_PUBLISHER_ID : '';
 
 /**
- * Complete catalog of all 21 static routes + dedicated 404 output.
+ * Complete catalog of all 22 static routes + dedicated 404 output.
  * Every route receives its own prerendered index.html with:
  * - Unique <title>, <meta name="description">, canonical, OG/Twitter tags (with /og-image.jpg)
  * - Schema.org WebApplication + BreadcrumbList + FAQPage JSON-LD
@@ -20,12 +20,12 @@ const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'Spin the Wheel Online: Free Custom Wheel Spinner | RandomPickFlow',
+    title: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Wheel Spinner | RandomPickFlow',
     description:
-      'Spin the wheel online with our free custom wheel spinner. Create a weighted random wheel, picker wheel, or custom decision maker with fair odds and smart import.',
+      'Spin the wheel online with our free spin the wheel tool and custom wheel spinner. Create an online spinning wheel, random wheel spinner, or picker wheel with fair odds.',
     heading: 'Spin the Wheel',
     summary:
-      'Free custom wheel spinner and random choice picker. Create a weighted random wheel, choose reveal styles, and import rosters easily.',
+      'Free spin the wheel online tool, custom wheel spinner, and online spinning wheel with fair odds, reveal styles, and smart import.',
     highlights: [
       'Cryptographically fair random wheel spinner with uniform odds',
       '6 reveal styles: Spinning Wheel, Mystery Box, Slot Machine, Card Flip, Name Shuffle, and Spotlight',
@@ -55,7 +55,7 @@ const PUBLIC_ROUTES = [
     path: '/random-name-picker',
     title: 'Random Name Picker: Fair Name Picker Wheel & Generator | RandomPickFlow',
     description:
-      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, draw multiple unique winners, and export results.',
+      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, and draw multiple unique winners with this fair random picker.',
     heading: 'Random Name Picker',
     summary:
       'Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom name picker wheel.',
@@ -82,12 +82,12 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-team-generator',
-    title: 'Random Team Generator: Free Random Group Generator & Team Picker | RandomPickFlow',
+    title: 'Random Team Generator: Free Group Generator & Team Randomizer | RandomPickFlow',
     description:
-      'Free random team generator and random group generator. Split names into balanced teams, pick captains, apply keep-together rules, and export team lists.',
+      'Free random team generator and random group generator. Split rosters with this team generator, team randomizer, and random team picker into balanced squads.',
     heading: 'Random Team Generator',
     summary:
-      'Random group generator and team picker with skill balancing, captains, and pairing rules.',
+      'Free random team generator, group generator, and team randomizer with captains, skill balancing, and pairing rules.',
     highlights: [
       'Split by team count, group size, or random pairs',
       'Stratified skill and department balancing for equal squads',
@@ -98,6 +98,10 @@ const PUBLIC_ROUTES = [
       {
         q: 'How does the random team picker balance skills and roles?',
         a: 'When you tag participants with roles or skills (such as Senior, Junior, Designer, Developer), the generator stratifies each tag group and distributes members evenly across all generated teams.',
+      },
+      {
+        q: 'How is this random team generator better than a basic team picker wheel or group generator?',
+        a: 'While a basic team picker wheel only picks one person or team at a time, our complete random team generator and team randomizer splits entire rosters instantly, balances participant skills, assigns fair captains, and supports custom pairing constraints.',
       },
       {
         q: 'Can I force specific people to stay together or stay apart?',
@@ -165,12 +169,12 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/giveaway-picker',
-    title: 'Giveaway Winner Picker: Raffle & Online Lucky Draw Tool | RandomPickFlow',
+    title: 'Giveaway Picker: Fair Random Winner Picker & Raffle Draw | RandomPickFlow',
     description:
-      'Free giveaway winner picker and random winner generator. Run a raffle winner picker or online lucky draw with primary winners, backups, and draw receipts.',
+      'Free giveaway picker, random winner picker, and raffle winner picker. Run an online lucky draw or raffle with primary winners, backups, and verified draw receipts.',
     heading: 'Giveaway Winner Picker',
     summary:
-      'Random winner generator, raffle winner picker, and online lucky draw tool with downloadable receipts.',
+      'Fair giveaway picker, random winner picker, and raffle winner picker with backup winners and verified draw receipts.',
     highlights: [
       'Select primary winners and reserve backup alternates at once',
       'One-click duplicate entry removal for fair contest draws',
@@ -215,12 +219,12 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/classroom-picker',
-    title: 'Random Student Picker: Classroom Name Picker for Teachers | RandomPickFlow',
+    title: 'Random Student Picker: Classroom Name Picker & Student Selector | RandomPickFlow',
     description:
-      'Free random student picker and random name picker for classroom use. Track participation with student name picker fairness mode, multiple rosters, and prompts.',
+      'Free random student picker and classroom name picker for teachers. Use this random student selector and student name picker to track fairness, rosters, and quiz prompts.',
     heading: 'Random Student Picker',
     summary:
-      'Random name picker for classroom teachers with student fairness tracker, rosters, and question prompts.',
+      'Teacher-ready random student picker, student name picker, and classroom name picker with participation fairness tracking.',
     highlights: [
       'Multiple class rosters with quick switching between periods',
       'Fairness Mode ensures all students are called before anyone repeats',
@@ -469,6 +473,40 @@ const PUBLIC_ROUTES = [
       'Contact the RandomPickFlow team for feedback, accessibility reports, or partnership inquiries.',
     heading: 'Contact RandomPickFlow',
     summary: 'Get in touch with questions, bug reports, sponsorship inquiries, or accessibility feedback.',
+  },
+  {
+    path: '/wheel-of-names-alternative',
+    title: 'Wheel of Names Alternative: Feature Comparison & Migration | RandomPickFlow',
+    description:
+      'Looking for a Wheel of Names alternative? Compare RandomPickFlow vs Wheel of Names and Picker Wheel: 6 reveal styles, PDF/Word/Excel import, teams, and zero login.',
+    heading: 'The Modern Wheel of Names Alternative',
+    summary:
+      'Objective feature comparison and 30-second migration guide between RandomPickFlow, Wheel of Names, and Picker Wheel.',
+    highlights: [
+      '6 distinct reveal styles: Spinning Wheel, Mystery Box, Slot Machine, Card Flip, Name Shuffle, and Spotlight',
+      'Smart Import supporting CSV, TXT, Excel (.xlsx), Word (.docx), PDF, and photos via OCR',
+      'Integrated balanced team generation with captains and pairing rules',
+      'Classroom Fairness Mode and discussion Question Bank integration',
+      'Private browser processing with zero sign-up or accounts required',
+    ],
+    faqs: [
+      {
+        q: 'Is RandomPickFlow affiliated with Wheel of Names or Picker Wheel?',
+        a: 'No. RandomPickFlow is an independent, free random decision-making platform built from the ground up to offer modern reveal styles, multi-format file import, and multi-step PickFlow workflows.',
+      },
+      {
+        q: 'Can I import my existing lists from Wheel of Names into RandomPickFlow?',
+        a: 'Yes. Simply copy your list of names from Wheel of Names and paste them into RandomPickFlow’s entry list, or import CSV, TXT, Excel, Word, or PDF files directly via Smart Import.',
+      },
+      {
+        q: 'Do I need an account to save wheels or create teams?',
+        a: 'No. RandomPickFlow requires no accounts, passwords, or subscriptions. Your custom wheels and workflows are saved securely in your web browser.',
+      },
+      {
+        q: 'What reveal animations are available besides the spinning wheel?',
+        a: 'RandomPickFlow provides 6 distinct reveal modes: Spinning Wheel, Mystery Box, Slot Machine, Card Flip, Name Shuffle, and Spotlight.',
+      },
+    ],
   },
 ];
 

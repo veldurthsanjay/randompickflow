@@ -78,6 +78,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/wheel-of-names-alternative" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
+                  Wheel of Names Alternative
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
                   About RandomPickFlow
                 </Link>

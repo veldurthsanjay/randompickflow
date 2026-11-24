@@ -8,12 +8,12 @@ export const TOOLS: ToolMeta[] = [
     name: 'Spin the Wheel',
     shortName: 'Spin Wheel',
     category: 'Wheel',
-    tagline: 'Free custom wheel spinner and random picker with weighted odds, themes, and sound effects.',
-    seoTitle: 'Spin the Wheel Online: Free Custom Wheel Spinner | RandomPickFlow',
+    tagline: 'Free spin the wheel online tool, custom wheel spinner, and random wheel spinner with weighted odds and sound effects.',
+    seoTitle: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Wheel Spinner | RandomPickFlow',
     seoDescription:
-      'Spin the wheel online with our free custom wheel spinner. Create a weighted random wheel, picker wheel, or custom decision maker with fair odds and smart import.',
+      'Spin the wheel online with our free spin the wheel tool and custom wheel spinner. Create an online spinning wheel, random wheel spinner, or picker wheel with fair odds.',
     intro:
-      'RandomPickFlow is a free online wheel spinner and random choice picker. Create a custom wheel spinner with weighted odds, sound effects, 6 reveal styles, and smart spreadsheet import.',
+      'RandomPickFlow is a free spin the wheel online tool, wheel spinner, and random choice picker. Create a custom wheel spinner or online spinning wheel with weighted odds, sound effects, 6 reveal styles, and smart spreadsheet import. Whether you need a spinning wheel for games or a spin wheel for quick decisions, get fair results in seconds.',
     howToSteps: [
       'Type or paste entries into the list editor, or use Smart Import to pull names from CSV, Excel, Word, PDF, or images.',
       'Optionally set weighted random wheel odds, choose multiple winners, or switch reveal styles to Slot Machine, Mystery Box, or Spotlight.',
@@ -74,12 +74,12 @@ export const TOOLS: ToolMeta[] = [
     name: 'Random Name Picker',
     shortName: 'Name Picker',
     category: 'Names & Teams',
-    tagline: 'Pick a random name or draw multiple winners fairly with shuffle, spotlight, or name picker wheel reveals.',
+    tagline: 'Pick a random name or draw multiple winners with a random name picker, name picker wheel, or shuffle reveal.',
     seoTitle: 'Random Name Picker: Fair Name Picker Wheel & Generator | RandomPickFlow',
     seoDescription:
-      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, draw multiple unique winners, and export results.',
+      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, and draw multiple unique winners with this fair random picker.',
     intro:
-      'Need to pick a random name fairly? Our free random name picker and name generator handles rosters of any size. Draw single or multiple winners, eliminate drawn names automatically, and switch between Name Shuffle, Spotlight, and name picker wheel reveals.',
+      'Need to pick a random name fairly? Our free random name picker and random name generator handles rosters of any size. Use this random picker to draw single or multiple winners, spin a name picker wheel, eliminate drawn names automatically, or switch between Name Shuffle and Spotlight reveals.',
     howToSteps: [
       'Paste names one per line, enter comma-separated entries, or load a roster using Smart Import.',
       'Set your target winner count (1 to 25 unique winners) and choose whether to remove picked names for multi-round draws.',
@@ -122,12 +122,12 @@ export const TOOLS: ToolMeta[] = [
     name: 'Random Team Generator',
     shortName: 'Team Generator',
     category: 'Names & Teams',
-    tagline: 'Random team generator and group generator with captains, skill balancing, and pairing rules.',
-    seoTitle: 'Random Team Generator: Free Random Group Generator & Team Picker | RandomPickFlow',
+    tagline: 'Free random team generator, group generator, and team randomizer with captains, skill balancing, and pairing rules.',
+    seoTitle: 'Random Team Generator: Free Group Generator & Team Randomizer | RandomPickFlow',
     seoDescription:
-      'Free random team generator and random group generator. Split names into balanced teams, pick captains, apply keep-together rules, and export team lists.',
+      'Free random team generator and random group generator. Split rosters with this team generator, team randomizer, and random team picker into balanced squads.',
     intro:
-      'Form balanced squads in seconds with our free random team generator and random group generator. Split any roster by team count or group size, pick team captains, balance by skill or role, and apply keep-together or keep-apart rules.',
+      'Form balanced squads in seconds with our free random team generator and random group generator. Whether you need a team generator, team randomizer, random team picker, or team picker wheel mode, split any roster by team count or group size, pick team captains, balance by skill or role, and apply keep-together or keep-apart rules.',
     howToSteps: [
       'Enter participants manually or import a roster via CSV, Excel, Word, or PDF.',
       'Optionally add skill or department tags (e.g., "Alex | Senior" or "Taylor, Design") to enable balanced distribution.',
@@ -144,6 +144,11 @@ export const TOOLS: ToolMeta[] = [
         question: 'How does the random team picker balance skills and roles?',
         answer:
           'When you tag participants with roles or skills (such as Senior, Junior, Designer, Developer), the generator stratifies each tag group and distributes members evenly across all generated teams.',
+      },
+      {
+        question: 'How is this random team generator better than a basic team picker wheel or group generator?',
+        answer:
+          'While a basic team picker wheel only picks one person or team at a time, our complete random team generator and team randomizer splits entire rosters instantly, balances participant skills, assigns fair captains, and supports custom pairing constraints.',
       },
       {
         question: 'Can I force specific people to stay together or stay apart?',
@@ -265,12 +270,12 @@ export const TOOLS: ToolMeta[] = [
     name: 'Giveaway Winner Picker',
     shortName: 'Giveaway Picker',
     category: 'Names & Teams',
-    tagline: 'Fair giveaway winner picker and raffle winner picker with backup winners and verified draw receipts.',
-    seoTitle: 'Giveaway Winner Picker: Raffle & Online Lucky Draw Tool | RandomPickFlow',
+    tagline: 'Fair giveaway picker, random winner picker, and raffle winner picker with backup winners and verified draw receipts.',
+    seoTitle: 'Giveaway Picker: Fair Random Winner Picker & Raffle Draw | RandomPickFlow',
     seoDescription:
-      'Free giveaway winner picker and random winner generator. Run a raffle winner picker or online lucky draw with primary winners, backups, and draw receipts.',
+      'Free giveaway picker, random winner picker, and raffle winner picker. Run an online lucky draw or raffle with primary winners, backups, and verified draw receipts.',
     intro:
-      'Run transparent, verified contests with our free giveaway winner picker and random winner generator. Ideal for social media raffles, community events, and online lucky draws, it selects primary winners plus reserve alternates and generates timestamped draw receipts.',
+      'Run transparent, verified contests with our free giveaway picker and random winner picker. Ideal for social media raffles, community events, and online lucky draws, our random winner generator selects primary winners plus reserve alternates and generates timestamped draw receipts.',
     howToSteps: [
       'Paste participant names or import entries directly from CSV, Excel, TXT, or public Google Sheets.',
       'Use the duplicate removal button to ensure fair single entries, or assign weights for bonus raffle tickets.',
@@ -313,12 +318,12 @@ export const TOOLS: ToolMeta[] = [
     name: 'Classroom Random Picker',
     shortName: 'Classroom Mode',
     category: 'Education',
-    tagline: 'Teacher-ready random student picker and classroom name picker with participation fairness tracking.',
-    seoTitle: 'Random Student Picker: Classroom Name Picker for Teachers | RandomPickFlow',
+    tagline: 'Teacher-ready random student picker, student name picker, and classroom name picker with participation fairness tracking.',
+    seoTitle: 'Random Student Picker: Classroom Name Picker & Student Selector | RandomPickFlow',
     seoDescription:
-      'Free random student picker and random name picker for classroom use. Track participation with student name picker fairness mode, multiple rosters, and prompts.',
+      'Free random student picker and classroom name picker for teachers. Use this random student selector and student name picker to track fairness, rosters, and quiz prompts.',
     intro:
-      'Built specifically for educators, our random student picker and random name picker for classroom use ensures equitable participation. Manage multiple class rosters, track calling history with Fairness Mode, temporarily mark absent students, and pair picks with discussion prompts.',
+      'Built specifically for educators, our classroom random picker and random student selector ensures equitable participation. Manage multiple class rosters, track calling history with Fairness Mode, temporarily mark absent students, and pair picks with discussion prompts.',
     howToSteps: [
       'Create, manage and switch between class rosters.',
       'Choose between Equal-Probability Random or Fairness Mode (which prioritizes students called fewer times).',

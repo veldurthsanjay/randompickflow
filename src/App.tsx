@@ -71,6 +71,9 @@ const AboutPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.ContactPage }))
 );
+const WheelOfNamesAlternativePage = lazy(() =>
+  import('./pages/WheelOfNamesAlternativePage').then((m) => ({ default: m.WheelOfNamesAlternativePage }))
+);
 
 function ScrollToTop() {
   const { pathname, key } = useLocation();
@@ -142,6 +145,7 @@ export default function App() {
                 <Route path="/cookie-policy" element={<CookiePolicyPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/wheel-of-names-alternative" element={<WheelOfNamesAlternativePage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
