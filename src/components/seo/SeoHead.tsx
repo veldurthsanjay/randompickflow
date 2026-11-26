@@ -4,12 +4,19 @@ import { SITE_CONFIG } from '../../config/site';
 import { ToolFaq } from '../../types';
 import { trackEvent, trackPageView } from '../../lib/analytics/tracker';
 
+export interface GenericFaqItem {
+  question?: string;
+  answer?: string;
+  q?: string;
+  a?: string;
+}
+
 interface SeoHeadProps {
   title: string;
   description: string;
   noIndex?: boolean;
   toolSlug?: string;
-  faqs?: ToolFaq[];
+  faqs?: GenericFaqItem[];
   breadcrumbs?: Array<{ name: string; path: string }>;
 }
 
@@ -77,7 +84,7 @@ export function SeoHead({
     const parsedBreadcrumbs: Array<{ name: string; path: string }> = breadcrumbsKey
       ? (JSON.parse(breadcrumbsKey) as Array<{ name: string; path: string }>)
       : [];
-    const parsedFaqs: ToolFaq[] = faqsKey ? (JSON.parse(faqsKey) as ToolFaq[]) : [];
+    const parsedFaqs: GenericFaqItem[] = faqsKey ? (JSON.parse(faqsKey) as GenericFaqItem[]) : [];
 
     const graph: unknown[] = [
       {
@@ -108,10 +115,10 @@ export function SeoHead({
         '@type': 'FAQPage',
         mainEntity: parsedFaqs.map((faq) => ({
           '@type': 'Question',
-          name: faq.question,
+          name: faq.question || faq.q || '',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: faq.answer,
+            text: faq.answer || faq.a || '',
           },
         })),
       });

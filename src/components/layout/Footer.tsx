@@ -73,6 +73,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/seasonal-tools" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
+                  Seasonal Tools
+                </Link>
+              </li>
+              <li>
                 <Link to="/saved-wheels" className="hover:text-violet-700 dark:hover:text-violet-400 transition-colors">
                   My Saved Wheels
                 </Link>

@@ -177,6 +177,48 @@ export function HomePage() {
             </div>
           </section>
 
+          {/* Seasonal Tools Spotlight: Christmas 2026 & Happy New Year 2027 */}
+          <section
+            aria-label="Seasonal Tools Suite"
+            className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-12"
+          >
+            <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-500/10 via-amber-500/10 to-violet-500/10 dark:from-red-950/30 dark:via-amber-950/20 dark:to-violet-950/30 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>New Seasonal Tools</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                  Celebrate the Holidays: Christmas 2026 &amp; Happy New Year 2027
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Plan holiday gift exchanges with our Secret Santa Generator, create custom photo greeting cards, explore multilingual New Year wishes, spin the 2027 Resolution Wheel, and watch live countdown clocks.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  to="/seasonal-tools"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
+                >
+                  <span>Explore Seasonal Tools</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/secret-santa-generator"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <span>Secret Santa</span>
+                </Link>
+                <Link
+                  to="/happy-new-year-2027"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <span>New Year 2027</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
           {/* Advanced RandomPickFlow Features */}
           <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-16">
             <div className="max-w-2xl mb-7">

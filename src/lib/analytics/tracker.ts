@@ -26,6 +26,22 @@ export type SafeAnalyticsEvent =
   | 'result_exported'
   | 'presentation_started'
   | 'pickflow_completed'
+  // Seasonal analytics events
+  | 'seasonal_tools_view'
+  | 'seasonal_event_view'
+  | 'christmas_tool_open'
+  | 'new_year_tool_open'
+  | 'secret_santa_generated'
+  | 'christmas_wish_generated'
+  | 'new_year_wish_generated'
+  | 'greeting_card_created'
+  | 'greeting_card_downloaded'
+  | 'greeting_shared'
+  | 'personalized_greeting_opened'
+  | 'countdown_viewed'
+  | 'resolution_wheel_spin'
+  | 'party_game_started'
+  | 'related_tool_clicked'
   // Preserved event names for compatibility
   | 'tool_viewed'
   | 'wheel_spun'
@@ -47,6 +63,14 @@ const ALLOWED_PARAM_KEYS = new Set([
   'step_count',
   'team_count',
   'error_code',
+  // Safe seasonal parameters
+  'tool_type',
+  'event_category',
+  'template_category',
+  'share_method',
+  'language',
+  'game_mode',
+  'budget_tier',
 ]);
 
 export interface ConsentState {

@@ -75,6 +75,53 @@ const WheelOfNamesAlternativePage = lazy(() =>
   import('./pages/WheelOfNamesAlternativePage').then((m) => ({ default: m.WheelOfNamesAlternativePage }))
 );
 
+// Route-based code splitting for Seasonal Tools
+const SeasonalToolsHubPage = lazy(() =>
+  import('./pages/seasonal/SeasonalToolsHubPage').then((m) => ({ default: m.SeasonalToolsHubPage }))
+);
+const ChristmasHubPage = lazy(() =>
+  import('./pages/seasonal/ChristmasHubPage').then((m) => ({ default: m.ChristmasHubPage }))
+);
+const SecretSantaPage = lazy(() =>
+  import('./pages/seasonal/SecretSantaPage').then((m) => ({ default: m.SecretSantaPage }))
+);
+const ChristmasWishesPage = lazy(() =>
+  import('./pages/seasonal/ChristmasWishesPage').then((m) => ({ default: m.ChristmasWishesPage }))
+);
+const ChristmasGreetingCardPage = lazy(() =>
+  import('./pages/seasonal/ChristmasGreetingCardPage').then((m) => ({ default: m.ChristmasGreetingCardPage }))
+);
+const ChristmasCountdownPage = lazy(() =>
+  import('./pages/seasonal/ChristmasCountdownPage').then((m) => ({ default: m.ChristmasCountdownPage }))
+);
+const ChristmasGiftPickerPage = lazy(() =>
+  import('./pages/seasonal/ChristmasGiftPickerPage').then((m) => ({ default: m.ChristmasGiftPickerPage }))
+);
+const ChristmasPartyGamesPage = lazy(() =>
+  import('./pages/seasonal/ChristmasPartyGamesPage').then((m) => ({ default: m.ChristmasPartyGamesPage }))
+);
+const NewYearHubPage = lazy(() =>
+  import('./pages/seasonal/NewYearHubPage').then((m) => ({ default: m.NewYearHubPage }))
+);
+const NewYearWishesPage = lazy(() =>
+  import('./pages/seasonal/NewYearWishesPage').then((m) => ({ default: m.NewYearWishesPage }))
+);
+const NewYearWishesWithNamePage = lazy(() =>
+  import('./pages/seasonal/NewYearWishesWithNamePage').then((m) => ({ default: m.NewYearWishesWithNamePage }))
+);
+const NewYearPhotoMakerPage = lazy(() =>
+  import('./pages/seasonal/NewYearPhotoMakerPage').then((m) => ({ default: m.NewYearPhotoMakerPage }))
+);
+const NewYearCountdownPage = lazy(() =>
+  import('./pages/seasonal/NewYearCountdownPage').then((m) => ({ default: m.NewYearCountdownPage }))
+);
+const NewYearResolutionWheelPage = lazy(() =>
+  import('./pages/seasonal/NewYearResolutionWheelPage').then((m) => ({ default: m.NewYearResolutionWheelPage }))
+);
+const NewYearPartyGamesPage = lazy(() =>
+  import('./pages/seasonal/NewYearPartyGamesPage').then((m) => ({ default: m.NewYearPartyGamesPage }))
+);
+
 function ScrollToTop() {
   const { pathname, key } = useLocation();
   useEffect(() => {
@@ -146,6 +193,22 @@ export default function App() {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/wheel-of-names-alternative" element={<WheelOfNamesAlternativePage />} />
+                {/* Seasonal Tools Routes */}
+                <Route path="/seasonal-tools" element={<SeasonalToolsHubPage />} />
+                <Route path="/christmas-2026" element={<ChristmasHubPage />} />
+                <Route path="/secret-santa-generator" element={<SecretSantaPage />} />
+                <Route path="/christmas-wishes-generator" element={<ChristmasWishesPage />} />
+                <Route path="/christmas-greeting-card-maker" element={<ChristmasGreetingCardPage />} />
+                <Route path="/christmas-countdown" element={<ChristmasCountdownPage />} />
+                <Route path="/christmas-gift-picker" element={<ChristmasGiftPickerPage />} />
+                <Route path="/christmas-party-games" element={<ChristmasPartyGamesPage />} />
+                <Route path="/happy-new-year-2027" element={<NewYearHubPage />} />
+                <Route path="/new-year-wishes-generator" element={<NewYearWishesPage />} />
+                <Route path="/new-year-wishes-with-name" element={<NewYearWishesWithNamePage />} />
+                <Route path="/new-year-photo-maker" element={<NewYearPhotoMakerPage />} />
+                <Route path="/new-year-countdown" element={<NewYearCountdownPage />} />
+                <Route path="/new-year-resolution-wheel" element={<NewYearResolutionWheelPage />} />
+                <Route path="/new-year-party-games" element={<NewYearPartyGamesPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

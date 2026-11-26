@@ -810,6 +810,613 @@ const PUBLIC_ROUTES = [
       },
     ],
   },
+  // --- Seasonal Tools (Christmas 2026 & Happy New Year 2027) ---
+  {
+    path: '/seasonal-tools',
+    title: 'Seasonal Tools: Free Holiday, Christmas & New Year Pickers | RandomPickFlow',
+    description:
+      'Discover free seasonal online tools for Christmas 2026 and Happy New Year 2027. Includes Secret Santa generator, holiday wishes, greeting cards, resolution wheels, and live countdown timers.',
+    heading: 'Seasonal Online Tools',
+    summary:
+      'Explore free, privacy-first holiday tools for Christmas 2026 and Happy New Year 2027.',
+    intro:
+      'Celebrate the holiday season with RandomPickFlow’s Seasonal Tools. From organizing private Secret Santa draws and generating multilingual New Year wishes to crafting photo greeting cards and tracking live countdowns, every tool operates 100% in your browser.',
+    howToSteps: [
+      'Select an active event collection: Christmas 2026 or Happy New Year 2027.',
+      'Choose a specialized tool such as the Secret Santa Generator or Countdown Clock.',
+      'Customize names, messages, or rules directly in your browser.',
+      'Export or share your greeting cards, assignments, and party results.',
+    ],
+    useCases: [
+      {
+        title: 'Holiday Family Gatherings',
+        description: 'Organize gift exchanges, draw party dares, and celebrate together with live holiday countdowns.',
+      },
+      {
+        title: 'Office Holiday Celebrations',
+        description: 'Coordinate workplace Secret Santa drawings and professional holiday wishes without collecting email addresses.',
+      },
+      {
+        title: 'Social Media Greetings',
+        description: 'Design custom 2027 photo frames and personalized greeting cards for WhatsApp and Instagram.',
+      },
+    ],
+    highlights: [
+      '100% private in-browser processing with zero account registration',
+      'Two complete event collections: Christmas 2026 and Happy New Year 2027',
+      'Instant digital sharing via WhatsApp, Web Share, and high-res PNG downloads',
+      'Accessible, mobile-optimized tools with responsive countdown clocks',
+    ],
+    relatedSlugs: ['christmas-2026', 'happy-new-year-2027', 'secret-santa-generator', 'new-year-countdown'],
+    faqs: [
+      {
+        q: 'What are Seasonal Tools on RandomPickFlow?',
+        a: 'Seasonal Tools is a permanent category on RandomPickFlow featuring specialized tools for seasonal holidays like Christmas and New Year.',
+      },
+      {
+        q: 'Do I need an account to use seasonal tools?',
+        a: 'No. All seasonal tools are completely free to use with zero registration or accounts required.',
+      },
+      {
+        q: 'Are my uploaded photos or lists stored on your servers?',
+        a: 'No. All photo editing and participant drawing run locally in your web browser. Your data is never transmitted to our servers.',
+      },
+    ],
+  },
+  {
+    path: '/christmas-2026',
+    title: 'Christmas 2026: Secret Santa, Wishes, Card Maker & Countdown | RandomPickFlow',
+    description:
+      'Celebrate Christmas 2026 with free online tools. Includes our Secret Santa generator, personalized Christmas wishes, greeting card maker, gift ideas, games, and live countdown.',
+    heading: 'Christmas 2026 Tools',
+    summary:
+      'Complete suite of Christmas 2026 tools: Secret Santa, wishes generator, card maker, gift picker, party games, and countdown.',
+    intro:
+      'Welcome to the Christmas 2026 celebration hub on RandomPickFlow. Organize Secret Santa gift exchanges with exclusion rules, browse original holiday wishes, design custom photo greeting cards, find curated gift ideas, play festive party games, and watch the live countdown.',
+    howToSteps: [
+      'Select any of our 6 Christmas tools: Secret Santa, Wishes Generator, Card Maker, Countdown, Gift Picker, or Party Games.',
+      'Customize participants, messages, and photos directly in your browser.',
+      'Share personalized greetings with loved ones or download high-res cards.',
+    ],
+    useCases: [
+      { title: 'Family Christmas Celebrations', description: 'Draw Secret Santa names and count down to Santa’s arrival together.' },
+      { title: 'Workplace Holiday Parties', description: 'Play festive trivia, break the ice with holiday dares, and exchange gifts.' },
+      { title: 'Long-Distance Holiday Wishes', description: 'Send personalized digital greeting cards with animated confetti.' },
+    ],
+    highlights: [
+      'Secret Santa Generator with custom exclusion rules and tap-to-reveal mode',
+      'Christmas Greeting Card Maker with local photo upload and high-res export',
+      'Live Christmas Countdown clock with timezone selector and snow animation',
+      'Original holiday wishes across 18 relationships and multiple tones',
+    ],
+    relatedSlugs: ['secret-santa-generator', 'christmas-wishes-generator', 'christmas-greeting-card-maker', 'christmas-countdown'],
+    faqs: [
+      {
+        q: 'What Christmas tools are available on RandomPickFlow?',
+        a: 'We offer Secret Santa Generator, Christmas Wishes Generator, Greeting Card Maker, Christmas Countdown, Gift Picker, and Party Games.',
+      },
+      {
+        q: 'Can I draw Secret Santa names without email addresses?',
+        a: 'Yes. Our Secret Santa tool requires no email addresses and provides private tap-to-reveal cards on your screen.',
+      },
+    ],
+  },
+  {
+    path: '/secret-santa-generator',
+    title: 'Secret Santa Generator: Free Online Secret Santa Picker & Draw | RandomPickFlow',
+    description:
+      'Free online Secret Santa generator with exclusion rules and no email required. Draw names for Christmas gift exchanges with instant private reveal and fair matching.',
+    heading: 'Secret Santa Generator',
+    summary:
+      'Private, fair Secret Santa name drawings with custom exclusions and zero registration.',
+    intro:
+      'Organize your Christmas 2026 gift exchange effortlessly. Add participant names, set optional exclusion rules (like preventing couples from drawing each other), and draw unique Secret Santa matches instantly. Every participant can privately view their assigned recipient on your device or share individually without revealing all assignments.',
+    howToSteps: [
+      'Enter or paste participant names (one per line, comma-separated, or loaded from a list).',
+      'Optionally set exclusion rules to prevent specific participants from drawing each other.',
+      'Set an optional suggested gift budget and exchange date.',
+      'Click "Draw Secret Santa Matches" to run our cryptographically fair matching algorithm.',
+      'Let participants privately reveal their assignment one-by-one, or export the assignment log.',
+    ],
+    useCases: [
+      { title: 'Office & Workplace Teams', description: 'Set up department gift exchanges with budget caps and prevent co-leads from drawing each other.' },
+      { title: 'Family Christmas Gatherings', description: 'Keep holiday gift giving affordable by ensuring each family member buys for exactly one person.' },
+      { title: 'Friend Circles & Communities', description: 'Coordinate holiday gift swaps quickly with local private reveal and zero sign-up required.' },
+    ],
+    highlights: [
+      'Cryptographically fair derangement matching: no participant ever draws themselves',
+      'Custom exclusion rules with automatic validation of impossible matching constraints',
+      'Private individual reveal mode: hide assignments behind tap-to-reveal cards',
+      'Downloadable assignments and clean copy-paste summary',
+    ],
+    relatedSlugs: ['random-name-picker', 'christmas-gift-picker', 'christmas-party-games', 'classroom-picker'],
+    faqs: [
+      {
+        q: 'Can I use this Secret Santa generator without email or account sign-up?',
+        a: 'Yes. RandomPickFlow requires zero registration or email. All matching runs privately in your browser with private tap-to-reveal cards.',
+      },
+      {
+        q: 'How do exclusion rules work?',
+        a: 'Exclusion rules allow you to specify participants who cannot draw one another (for example, spouses or siblings).',
+      },
+    ],
+  },
+  {
+    path: '/christmas-wishes-generator',
+    title: 'Christmas Wishes Generator: Merry Christmas Wishes, Messages & Quotes 2026 | RandomPickFlow',
+    description:
+      'Generate meaningful Merry Christmas wishes for 2026. Browse heartfelt, funny, romantic, and professional Christmas messages, quotes, WhatsApp status, and greetings.',
+    heading: 'Christmas Wishes Generator',
+    summary:
+      'Heartfelt, funny, and professional Christmas wishes and messages for every loved one.',
+    intro:
+      'Find the perfect words for Christmas 2026. Explore hundreds of original Christmas wishes, messages, quotes, and greetings tailored for friends, family, parents, colleagues, clients, and loved ones. Personalize with sender and recipient names, copy with one click, or turn your wish into a beautiful digital greeting card.',
+    howToSteps: [
+      'Select your recipient relationship (Friends, Family, Parents, Partner, Boss, Client, etc.).',
+      'Choose your preferred tone: Heartfelt, Short, Funny, Inspirational, Romantic, or Professional.',
+      'Optionally type the recipient and sender names to personalize the message.',
+      'Browse through curated wishes or click "Random Wish" for instant inspiration.',
+      'Copy to clipboard, share directly via WhatsApp, or click "Create Greeting Card".',
+    ],
+    useCases: [
+      { title: 'Holiday Cards & Gift Tags', description: 'Find short, warm messages to handwrite inside physical cards or attach to gifts.' },
+      { title: 'WhatsApp & Social Status', description: 'Copy festive Instagram captions and WhatsApp greeting messages with holiday emojis.' },
+      { title: 'Professional Corporate Greetings', description: 'Polite, respectful holiday greetings for clients, business partners, and employees.' },
+    ],
+    highlights: [
+      'Over 80 curated original Christmas wishes across 18 relationships and 12 styles',
+      'Live name personalization: instantly see sender and recipient names woven into the wish',
+      'One-click copy to clipboard with festive formatting and WhatsApp share integration',
+    ],
+    relatedSlugs: ['christmas-greeting-card-maker', 'secret-santa-generator', 'christmas-countdown', 'new-year-wishes-generator'],
+    faqs: [
+      {
+        q: 'Can I customize the Christmas wishes with my own name?',
+        a: 'Yes. Type your name and the recipient’s name in the personalization inputs, and the generator dynamically updates the message.',
+      },
+      {
+        q: 'Can I share a Christmas wish directly to WhatsApp?',
+        a: 'Yes. Click the "Share to WhatsApp" button to open WhatsApp with your chosen personalized message pre-filled.',
+      },
+    ],
+  },
+  {
+    path: '/christmas-greeting-card-maker',
+    title: 'Christmas Greeting Card Maker: Free Merry Christmas Card Generator 2026 | RandomPickFlow',
+    description:
+      'Design free Merry Christmas 2026 greeting cards online. Add your photo, custom festive text, choose premium holiday templates, and download high-resolution PNG or JPEG.',
+    heading: 'Christmas Greeting Card Maker',
+    summary:
+      'Create custom Christmas 2026 greeting cards with photo upload, festive fonts, and instant export.',
+    intro:
+      'Design stunning, high-resolution Christmas greeting cards for 2026 in seconds. Choose from elegant festive templates, personalize the greeting text and names, optionally add a family photo, and download your card for free. All photo rendering happens locally in your browser to keep your pictures completely private.',
+    howToSteps: [
+      'Choose a holiday template (Traditional Red & Gold, Snowy Evergreen, Midnight Sparkle, etc.).',
+      'Enter the recipient name, sender name, and your custom Christmas message.',
+      'Optionally upload a photo and adjust zoom and position.',
+      'Customize fonts, colors, and holiday borders in the live card preview.',
+      'Download as a high-resolution PNG or JPEG, or generate a private personalized greeting link.',
+    ],
+    useCases: [
+      { title: 'Personalized Family Cards', description: 'Upload a family portrait, add a warm holiday greeting, and share high-res cards with relatives.' },
+      { title: 'Virtual Holiday Greetings', description: 'Send text-based personalized greeting links that animate beautifully when opened by friends.' },
+      { title: 'Social Media & WhatsApp Stories', description: 'Create perfectly proportioned holiday cards to post on Instagram stories and status updates.' },
+    ],
+    highlights: [
+      '5 handcrafted holiday design templates with festive typography and border ornaments',
+      'Local client-side photo upload and zoom/position canvas controls: your photos never leave your device',
+      'Instant high-resolution PNG and JPEG download',
+      'Shareable personalized greeting link with confetti burst when opened by the recipient',
+    ],
+    relatedSlugs: ['christmas-wishes-generator', 'christmas-countdown', 'new-year-photo-maker', 'new-year-wishes-with-name'],
+    faqs: [
+      {
+        q: 'Do my uploaded photos get saved on a server?',
+        a: 'No. All photo processing and card rendering happen strictly inside your browser using HTML5 Canvas.',
+      },
+      {
+        q: 'Is there a watermark on downloaded Christmas cards?',
+        a: 'No. RandomPickFlow generates clean, professional cards without obtrusive watermarks.',
+      },
+    ],
+  },
+  {
+    path: '/christmas-countdown',
+    title: 'Christmas Countdown 2026: Live Days Till Christmas Clock | RandomPickFlow',
+    description:
+      'Track how many days, hours, minutes, and seconds until Christmas Day 2026. Live interactive Christmas countdown timer with local timezones, fullscreen mode, and holiday snow.',
+    heading: 'Christmas Countdown 2026',
+    summary:
+      'Live countdown clock to Christmas Day 2026 with timezone selection and festive snow animation.',
+    intro:
+      'Watch the excitement build for Christmas 2026. Track the exact days, hours, minutes, and seconds remaining until December 25, 2026. Features automatic local timezone detection, global city selection, gentle holiday snowfall, fullscreen display mode for classrooms and parties, and celebration animations on Christmas Day.',
+    howToSteps: [
+      'View the live ticking clock showing days, hours, minutes, and seconds until Christmas.',
+      'Check your detected local timezone or select any major global timezone from the dropdown.',
+      'Toggle Fullscreen mode for classroom displays, holiday parties, or festive desktop ambiance.',
+      'Adjust or toggle the snowfall effect and reduced-motion settings to your preference.',
+      'Share the live countdown link with family, students, or colleagues.',
+    ],
+    useCases: [
+      { title: 'Classroom & School Displays', description: 'Project the fullscreen countdown on smartboards to build excitement for holiday breaks.' },
+      { title: 'Office Holiday Parties', description: 'Display the live festive clock on party screens as the holiday season approaches.' },
+      { title: 'Family Holiday Anticipation', description: 'Check the countdown daily with kids to track how many sleeps until Santa arrives.' },
+    ],
+    highlights: [
+      'Accurate millisecond countdown to December 25, 2026 at 00:00:00',
+      'Automatic local timezone detection with support for major global timezones',
+      'Immersive fullscreen mode with festive typography',
+      'Subtle animated snowfall with accessible reduced-motion support',
+    ],
+    relatedSlugs: ['new-year-countdown', 'secret-santa-generator', 'christmas-wishes-generator', 'christmas-party-games'],
+    faqs: [
+      {
+        q: 'How many days until Christmas 2026?',
+        a: 'The countdown clock updates live every second based on your local timezone, showing exact days, hours, minutes, and seconds remaining.',
+      },
+      {
+        q: 'Can I change the timezone on the Christmas countdown?',
+        a: 'Yes. Use the timezone dropdown to view the countdown for New York, London, Tokyo, Sydney, Paris, and other cities.',
+      },
+    ],
+  },
+  {
+    path: '/christmas-gift-picker',
+    title: 'Christmas Gift Picker: Free Random Christmas Gift Ideas & Wheel | RandomPickFlow',
+    description:
+      'Find the perfect holiday presents with our free Christmas gift picker and gift wheel. Filter gift ideas by budget, age, and recipient for Secret Santa, family, and colleagues.',
+    heading: 'Christmas Gift Picker',
+    summary:
+      'Discover thoughtful holiday gift ideas by budget, relationship, and interests or spin the gift wheel.',
+    intro:
+      'Take the stress out of holiday shopping with our Christmas Gift Picker. Filter hundreds of creative gift ideas by budget, recipient relationship, and interests, or spin the interactive Christmas Gift Wheel to break decision paralysis and discover unique gifts for Secret Santa, family, friends, and co-workers.',
+    howToSteps: [
+      'Select your recipient (Secret Santa, Mom, Dad, Friend, Co-worker, Partner, or Kids).',
+      'Filter by budget tier (Under $15, $15–$30, $30–$75, or $75+).',
+      'Select interest categories (Tech, Cozy, Gourmet, Creative, Games, etc.).',
+      'Click "Find Gift Ideas" for instant curated suggestions with helpful buying tips.',
+      'Or click "Spin the Gift Wheel" to let chance pick the winning gift idea with festive sound effects!',
+    ],
+    useCases: [
+      { title: 'Secret Santa Budget Matching', description: 'Find thoughtful, budget-compliant gifts under $15 or $25 that anyone will appreciate.' },
+      { title: 'Hard-to-Shop-For Relatives', description: 'Get fresh, practical gift recommendations for parents, in-laws, and teens.' },
+      { title: 'Last-Minute Shopping Ideas', description: 'Quickly generate creative experiential or easily sourced holiday presents.' },
+    ],
+    highlights: [
+      'Database of practical, crowd-pleasing gift suggestions categorized by price and recipient',
+      'Interactive Christmas Gift Wheel: loads filtered ideas into our spinning wheel engine',
+      'Helpful buying tips and budget estimation tags',
+    ],
+    relatedSlugs: ['secret-santa-generator', 'spin-the-wheel', 'christmas-party-games', 'new-year-resolution-wheel'],
+    faqs: [
+      {
+        q: 'Are the gift suggestions tied to specific affiliate sponsors?',
+        a: 'No. All gift suggestions are unbiased, practical recommendations designed to inspire your shopping.',
+      },
+      {
+        q: 'Can I add my own gift ideas into the Christmas Gift Wheel?',
+        a: 'Yes. Once loaded into the wheel, you can freely edit, add, or remove entries to match your exact options.',
+      },
+    ],
+  },
+  {
+    path: '/christmas-party-games',
+    title: 'Christmas Party Games: Holiday Trivia, Charades & Party Wheel | RandomPickFlow',
+    description:
+      'Play free online Christmas party games for family gatherings and office parties. Features Christmas trivia, holiday truth or dare, charades, challenges, and interactive party wheels.',
+    heading: 'Christmas Party Games',
+    summary:
+      'Holiday truth or dare, festive trivia, charades, challenges, and party wheel for holiday gatherings.',
+    intro:
+      'Keep your holiday gathering entertaining and lively. RandomPickFlow’s Christmas Party Games hub brings together festive Truth or Dare, Christmas Trivia with live scoring, Holiday Charades and Pictionary prompts, Minute-to-Win-It challenges, and a dedicated Christmas Party Wheel for turns, toasts, and dares.',
+    howToSteps: [
+      'Choose your game mode: Christmas Trivia, Truth or Dare, Holiday Charades, Challenges, or Party Wheel.',
+      'Select family-friendly or adult/office difficulty settings.',
+      'Click to draw random cards or spin the wheel to select players and activities.',
+      'Track scores in Trivia mode or use the built-in timer for charades and challenges.',
+      'Play smoothly on mobile, tablet, or projected on a TV screen for group fun.',
+    ],
+    useCases: [
+      { title: 'Office Holiday Gatherings', description: 'Break the ice with festive trivia questions, collaborative challenges, and party wheel dares.' },
+      { title: 'Christmas Eve Family Nights', description: 'Entertain multi-generational family groups with clean, hilarious charades and song prompts.' },
+      { title: 'Virtual Holiday Parties', description: 'Share your screen on Zoom or Teams to run trivia rounds and live wheel spins.' },
+    ],
+    highlights: [
+      '5 interactive party game modes in one accessible web application',
+      'Curated holiday trivia bank covering Christmas movies, music, traditions, and geography',
+      'Truth or Dare cards with clean family-friendly and lively party modes',
+      'Charades word generator with 60-second turn timer',
+    ],
+    relatedSlugs: ['dice-roller', 'coin-flip', 'random-team-generator', 'new-year-party-games'],
+    faqs: [
+      {
+        q: 'Are these Christmas party games suitable for kids and families?',
+        a: 'Yes. All game modes include a Family-Friendly toggle that ensures prompts, trivia, and dares are wholesome for all ages.',
+      },
+      {
+        q: 'Do guests need to download an app or register to play?',
+        a: 'No. The party games run entirely in any web browser without downloads, accounts, or fees.',
+      },
+    ],
+  },
+  {
+    path: '/happy-new-year-2027',
+    title: 'Happy New Year 2027: Wishes, Photo Maker, Countdown & Resolution Wheel | RandomPickFlow',
+    description:
+      'Ring in Happy New Year 2027 with free online tools: multilingual New Year wishes, personalized greeting cards with names, 2027 photo frames, live countdown, and resolution wheel.',
+    heading: 'Happy New Year 2027 Tools',
+    summary:
+      'Complete suite of Happy New Year 2027 tools: wishes, photo maker, countdown clock, resolution wheel, and party games.',
+    intro:
+      'Celebrate Happy New Year 2027 with RandomPickFlow. Explore original multilingual New Year wishes, design custom 2027 greeting cards with your name, frame your celebration photos, spin the New Year resolution wheel, play party games, and watch the live midnight countdown with fireworks and confetti.',
+    howToSteps: [
+      'Choose a New Year tool: Wishes Generator, Wishes With Name, Photo Maker, Countdown Clock, Resolution Wheel, or Party Games.',
+      'Customize with your name, photos, or preferred language.',
+      'Download high-res graphics or share directly to WhatsApp and social media.',
+    ],
+    useCases: [
+      { title: 'Midnight WhatsApp Greetings', description: 'Broadcast fresh, heartwarming 2027 messages to friends and family groups.' },
+      { title: 'New Year’s Eve Living Room Parties', description: 'Display the live synchronized midnight countdown clock on your TV.' },
+      { title: 'Personal Goal Setting', description: 'Spin the resolution wheel to lock in achievable ambitions for fitness, career, and habits.' },
+    ],
+    highlights: [
+      'Original multilingual New Year wishes in 9 languages: English, Hindi, Telugu, Tamil, and more',
+      'Personalized 2027 Greeting Cards and Photo Frames with local in-browser processing',
+      'Accurate live New Year Countdown clock with global timezone support and midnight celebration',
+      'Interactive 2027 Resolution Wheel covering fitness, career, savings, and wellness',
+    ],
+    relatedSlugs: ['new-year-wishes-generator', 'new-year-wishes-with-name', 'new-year-countdown', 'new-year-resolution-wheel'],
+    faqs: [
+      {
+        q: 'What New Year 2027 tools are available on RandomPickFlow?',
+        a: 'We provide multilingual New Year Wishes, Wishes With Name card maker, 2027 Photo Maker, Countdown Clock, Resolution Wheel, and NYE Party Games.',
+      },
+      {
+        q: 'Can I generate Happy New Year wishes in regional Indian languages?',
+        a: 'Yes. We provide human-reviewed greetings in Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-wishes-generator',
+    title: 'Happy New Year 2027 Wishes: Messages, Quotes & Status in Multiple Languages | RandomPickFlow',
+    description:
+      'Generate original Happy New Year 2027 wishes, greetings, and quotes. Browse multilingual New Year messages for friends, family, and colleagues in English, Hindi, Telugu, and more.',
+    heading: 'New Year Wishes Generator',
+    summary:
+      'Original Happy New Year 2027 wishes in English, Hindi, Telugu, Tamil, and more languages.',
+    intro:
+      'Welcome 2027 with warm, inspiring, and original New Year wishes. Explore carefully reviewed messages across multiple categories (Inspirational, Short, Funny, Romantic, and Professional) and authentic multilingual greetings in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish. Personalize with names and share instantly.',
+    howToSteps: [
+      'Select your preferred language (English, Hindi, Telugu, Tamil, Spanish, etc.).',
+      'Choose the recipient category (Friends, Family, Parents, Colleagues, Clients, or Loved Ones).',
+      'Select a tone: Inspirational, Funny, Short & Sweet, Professional, or Emotional.',
+      'Optionally type names to personalize the message.',
+      'Copy to clipboard, share directly to WhatsApp, or turn it into a 2027 digital greeting card.',
+    ],
+    useCases: [
+      { title: 'Midnight WhatsApp Broadcasts', description: 'Send fresh, non-cliché Happy New Year 2027 messages to friends and family.' },
+      { title: 'Professional Corporate Greetings', description: 'Warm, respectful New Year wishes for clients, team members, and supervisors.' },
+      { title: 'Authentic Regional Language Greetings', description: 'Send genuine native-script greetings in Hindi, Telugu, Tamil, and other languages.' },
+    ],
+    highlights: [
+      'Over 100 genuine, human-reviewed New Year wishes across 9 languages and 12 tones',
+      'Accurate regional language scripts: Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish',
+      'Dynamic name personalization: weave sender and recipient names into the text',
+      'One-click copy and formatted WhatsApp sharing',
+    ],
+    relatedSlugs: ['new-year-wishes-with-name', 'new-year-countdown', 'new-year-resolution-wheel', 'christmas-wishes-generator'],
+    faqs: [
+      {
+        q: 'Are the multilingual New Year wishes accurate native translations?',
+        a: 'Yes. All regional language greetings have been human-reviewed for cultural authenticity and warmth.',
+      },
+      {
+        q: 'Can I copy and send these wishes to my WhatsApp contacts?',
+        a: 'Yes. Click the WhatsApp icon to open a pre-formatted message or use the Copy button.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-wishes-with-name',
+    title: 'Happy New Year 2027 Wishes With Name: Personalized Card Maker | RandomPickFlow',
+    description:
+      'Create personalized Happy New Year 2027 wishes with your name. Choose premium 2027 card templates, customize messages, download high-res images, and share personalized greeting links.',
+    heading: 'New Year Wishes With Name',
+    summary:
+      'Create personalized Happy New Year 2027 greeting cards with your name and custom messages.',
+    intro:
+      'Send a memorable personal greeting for 2027. Enter your name and your recipient’s name, select a festive template (Midnight Gold, Champagne Fireworks, Neon Celebration), choose or write an inspiring message, and generate a customized greeting card. Download as a high-resolution image or share a private animated greeting link.',
+    howToSteps: [
+      'Enter your name (Sender) and your friend’s or family member’s name (Recipient).',
+      'Choose from premium 2027 design themes (Midnight Gold, Festive Sparkler, Elegant Navy, Fireworks).',
+      'Select a pre-written 2027 message or write your own custom greeting.',
+      'Preview your personalized card in real-time with festive animations.',
+      'Download high-res PNG/JPEG or share a personalized greeting link directly to WhatsApp.',
+    ],
+    useCases: [
+      { title: 'Virtual Greeting Links for Friends', description: 'Send personalized links that open with a confetti celebration and your personal note.' },
+      { title: 'High-Resolution Downloadable Cards', description: 'Export crystal-clear images to post on WhatsApp status or print as cards.' },
+      { title: 'Corporate & Client Appreciation', description: 'Personalize professional 2027 cards from your team for clients and partners.' },
+    ],
+    highlights: [
+      '5 premium 2027 festive card themes with gold foil and fireworks visual styling',
+      'Live dynamic preview with editable typography, fonts, and message text',
+      'Instant high-resolution PNG and JPEG download directly in the browser',
+      'Interactive personalized greeting links with automated celebration animation on open',
+    ],
+    relatedSlugs: ['new-year-wishes-generator', 'new-year-photo-maker', 'new-year-countdown', 'christmas-greeting-card-maker'],
+    faqs: [
+      {
+        q: 'How does the personalized greeting link work for recipients?',
+        a: 'When your recipient opens your shared link, the greeting card displays your names and custom message with a celebratory confetti burst.',
+      },
+      {
+        q: 'Are personalized greeting links indexed by Google?',
+        a: 'No. Parameterized personal links are automatically marked with noindex metadata to protect your privacy.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-countdown',
+    title: 'New Year Countdown 2027: Live Midnight Clock & Fireworks Timer | RandomPickFlow',
+    description:
+      'Countdown to Happy New Year 2027 live. Track days, hours, minutes, and seconds until 2027 with local timezone support, fullscreen party mode, fireworks, and midnight celebration.',
+    heading: 'New Year Countdown 2027',
+    summary:
+      'Live countdown to 2027 with timezone selection, midnight fireworks, and fullscreen party mode.',
+    intro:
+      'Count down every second to 2027. Experience a live, millisecond-accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, optional midnight sound effects, and celebration animations when the clock strikes midnight.',
+    howToSteps: [
+      'Watch the live ticking clock showing days, hours, minutes, and seconds remaining until 2027.',
+      'Check your detected local timezone or choose any global city to follow world midnight celebrations.',
+      'Toggle Fullscreen mode for living room TVs, office celebrations, and party projections.',
+      'Enable optional celebration sound and test confetti with interactive buttons.',
+      'Watch the midnight celebration trigger fireworks, confetti, and festive 2027 greetings.',
+    ],
+    useCases: [
+      { title: 'New Year’s Eve Party Centerpiece', description: 'Connect your laptop to a living room TV or projector for a sleek countdown clock.' },
+      { title: 'Global Midnight Tracking', description: 'Switch timezones from Sydney to Tokyo, London, and New York to celebrate as each region rings in 2027.' },
+      { title: 'Livestream Overlays & Virtual Bashes', description: 'Streamers and remote teams can feature the clock on stream to count down together.' },
+    ],
+    highlights: [
+      'Real-time synchronized countdown to January 1, 2027 at 00:00:00',
+      'Automatic detection of visitor timezone with quick global timezone switcher',
+      'Cinema-grade fullscreen mode with dark midnight aesthetic and gold numerals',
+      'Automated midnight celebration: multi-stage confetti burst and Happy New Year 2027 graphics',
+    ],
+    relatedSlugs: ['christmas-countdown', 'new-year-party-games', 'new-year-resolution-wheel', 'new-year-wishes-generator'],
+    faqs: [
+      {
+        q: 'How many days are left until New Year 2027?',
+        a: 'The countdown clock updates continuously every second to show the exact days, hours, minutes, and seconds remaining until midnight January 1, 2027.',
+      },
+      {
+        q: 'What happens when the countdown reaches zero?',
+        a: 'At midnight, the clock seamlessly shifts into a vibrant celebration screen with digital fireworks, confetti bursts, and festive 2027 greetings.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-resolution-wheel',
+    title: 'New Year Resolution Wheel 2027: Free Resolution Generator & Goals Picker | RandomPickFlow',
+    description:
+      'Spin the 2027 New Year resolution wheel to discover actionable goals for fitness, career, finances, learning, and wellness. Customize entries or let chance pick your 2027 focus.',
+    heading: 'New Year Resolution Wheel 2027',
+    summary:
+      'Spin the wheel to discover inspiring 2027 resolutions across fitness, career, finance, and wellness.',
+    intro:
+      'Make 2027 your most transformative year. Overcome resolution fatigue with our interactive New Year Resolution Wheel. Spin through curated, achievable goals spanning Health & Fitness, Career Growth, Financial Savings, Relationships, Mental Wellness, and New Skills, or customize the wheel with your personal ambitions.',
+    howToSteps: [
+      'Choose a goal category (Health & Fitness, Career, Money & Savings, Personal Growth, etc.) or load All Goals.',
+      'Review the pre-loaded actionable resolutions or add your own custom goals to the list.',
+      'Click Spin or press Spacebar. The wheel calculates an unbiased pick with celebratory sound effects.',
+      'Review your winning resolution, click "Lock In Resolution" to create a shareable goal card, or spin again.',
+      'Export your 2027 resolution list or save it to your browser for tracking throughout the year.',
+    ],
+    useCases: [
+      { title: 'Breaking Decision Overwhelm', description: 'Find a clear, actionable starting focus for 2027 instead of making an unrealistic list of 20 goals.' },
+      { title: 'Fun New Year’s Eve Party Activity', description: 'Pass the wheel around at dinner or parties to let friends discover fun personal challenges.' },
+      { title: 'Team & Workplace Motivation', description: 'Spin in January team retrospectives to select professional development team habits.' },
+    ],
+    highlights: [
+      'Over 60 curated, positive, and realistic resolutions divided into 8 life categories',
+      'Interactive spinning wheel engine with custom weights, sound effects, and confetti reveal',
+      'Full entry customization: edit, delete, or add personal ambitions',
+      'Export resolution cards as clean images or copy text for social status and vision boards',
+    ],
+    relatedSlugs: ['spin-the-wheel', 'yes-or-no-wheel', 'random-name-picker', 'new-year-party-games', 'saved-wheels'],
+    faqs: [
+      {
+        q: 'Can I add my own custom resolutions to the wheel?',
+        a: 'Yes. You can edit any existing slice or type your own custom resolutions into the entries list. The wheel updates in real time.',
+      },
+      {
+        q: 'Is the resolution selection fair and random?',
+        a: 'Yes. Every spin uses your browser’s cryptographically secure random number generator with equal or weighted probability.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-photo-maker',
+    title: 'New Year Photo Maker 2027: Free Happy New Year Photo Frames & Editor | RandomPickFlow',
+    description:
+      'Create Happy New Year 2027 photos online with festive frames, custom text, and local browser processing. Perfect for WhatsApp status, Instagram posts, stories, and wallpapers.',
+    heading: 'New Year Photo Maker 2027',
+    summary:
+      'Add your photo into festive 2027 photo frames for WhatsApp status, Instagram, and wallpaper.',
+    intro:
+      'Transform your favorite photos into celebration memories for 2027. Choose from premium Happy New Year 2027 frames, upload a picture from your device, adjust position and scale with easy touch controls, add custom greeting text, and download your festive image in seconds. All photo processing happens privately in your browser.',
+    howToSteps: [
+      'Select your target format: WhatsApp Status / Story (9:16), Square Post (1:1), or Landscape Banner (16:9).',
+      'Choose a premium 2027 frame design (Golden Sparkler, Midnight Fireworks, Champagne Bokeh, etc.).',
+      'Upload a photo from your device. Use intuitive zoom and pan controls to position your picture perfectly.',
+      'Optionally type your name, year, or a custom celebratory message.',
+      'Download your high-resolution finished photo as PNG or JPEG, or share directly via Web Share.',
+    ],
+    useCases: [
+      { title: 'WhatsApp Status & Instagram Stories', description: 'Create vertical 9:16 celebration images with golden 2027 frames for social status updates.' },
+      { title: 'Profile Pictures & Avatars', description: 'Frame your display photo with elegant 2027 New Year accents for WhatsApp and Discord.' },
+      { title: 'Desktop & Phone Wallpapers', description: 'Design inspiring 2027 wallpapers featuring your favorite memories and personal goals.' },
+    ],
+    highlights: [
+      'Strict local-device processing: your uploaded pictures are never transmitted or stored on any server',
+      'Multiple aspect ratios: 9:16 Story/Status, 1:1 Square, and 16:9 Landscape',
+      'Smooth canvas pan and zoom controls optimized for mobile touchscreens and desktop mice',
+      'Curated 2027 golden typography and festive fireworks frame overlays',
+    ],
+    relatedSlugs: ['new-year-wishes-with-name', 'new-year-countdown', 'christmas-greeting-card-maker', 'image-picker'],
+    faqs: [
+      {
+        q: 'Is my photo uploaded to your servers when using the Photo Maker?',
+        a: 'No. Photo editing is executed entirely within your browser via the HTML5 Canvas API. Your photos never leave your device.',
+      },
+      {
+        q: 'Which image formats are supported?',
+        a: 'You can upload JPEG, PNG, WebP, or camera photos directly from your phone or computer.',
+      },
+    ],
+  },
+  {
+    path: '/new-year-party-games',
+    title: 'New Year Party Games 2027: NYE Trivia, Truth or Dare & Party Wheel | RandomPickFlow',
+    description:
+      'Free New Year’s Eve party games for 2027 celebrations. Features NYE trivia, year-in-review questions, truth or dare, charades, minute-to-win-it challenges, and interactive party wheels.',
+    heading: 'New Year Party Games 2027',
+    summary:
+      'New Year’s Eve truth or dare, 2026 year-in-review trivia, charades, and party wheel challenges.',
+    intro:
+      'Elevate your New Year’s Eve 2027 celebration. Whether hosting friends, ringing in the new year with family, or organizing an office send-off, this party suite provides Year-in-Review Trivia, NYE Truth or Dare, Charades prompts, Minute-to-Win-It challenges, and an interactive Party Wheel for party dares, toasts, and music duties.',
+    howToSteps: [
+      'Select your party game: NYE Trivia, Truth or Dare, Charades, Challenges, or Party Wheel.',
+      'Choose your group style: Family-Friendly or Friends & Party mode.',
+      'Tap to draw random cards, start 60-second turn timers, or spin the wheel.',
+      'Track party trivia scores or use the team generator to divide guests into competing squads.',
+      'Display smoothly on mobile phones or cast to a large living room TV for group engagement.',
+    ],
+    useCases: [
+      { title: 'New Year’s Eve Living Room Parties', description: 'Keep guests laughing and entertained in the hours leading up to the midnight countdown.' },
+      { title: 'Office Year-End Celebrations', description: 'Unwind with colleagues through collaborative year-in-review trivia and lighthearted challenges.' },
+      { title: 'Family Gathering Entertainment', description: 'Clean, inclusive games that keep kids, parents, and grandparents playing together happily.' },
+    ],
+    highlights: [
+      '5 comprehensive New Year’s Eve game modes built into one responsive web interface',
+      'Curated Year-in-Review trivia covering global culture, science, sports, and holiday traditions',
+      'NYE Truth or Dare cards featuring reflective questions and lively party dares',
+      'Interactive Party Wheel for selecting toasts, music choices, and midnight dance-offs',
+    ],
+    relatedSlugs: ['new-year-countdown', 'new-year-resolution-wheel', 'christmas-party-games', 'random-team-generator'],
+    faqs: [
+      {
+        q: 'Do guests need an account or app download to play?',
+        a: 'No. The party games run directly in any web browser without downloads or sign-ups.',
+      },
+      {
+        q: 'Are the New Year party games safe for family gatherings?',
+        a: 'Yes. The Family-Friendly mode filters out mature topics, making every prompt wholesome and enjoyable for all ages.',
+      },
+    ],
+  },
 ];
 
 function escapeHtml(str) {
@@ -847,6 +1454,7 @@ function buildStaticSemanticShell(route) {
     { label: 'Team Generator', path: '/random-team-generator' },
     { label: 'Classroom Picker', path: '/classroom-picker' },
     { label: 'Giveaway Picker', path: '/giveaway-picker' },
+    { label: 'Seasonal Tools', path: '/seasonal-tools' },
     { label: 'Templates', path: '/templates' },
     { label: 'About', path: '/about' },
   ]

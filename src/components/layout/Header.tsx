@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Check, ChevronDown, Home, Menu, Moon, Sun, X } from 'lucide-react';
+import { Check, ChevronDown, Home, Menu, Moon, Sun, X, Sparkles } from 'lucide-react';
 import { Logo } from './Logo';
 import { TOOLS } from '../../config/tools';
+import { ALL_SEASONAL_TOOLS, SEASONAL_EVENTS } from '../../config/seasonal';
 import { useAppStore } from '../../stores/useAppStore';
 
 export function Header() {
@@ -18,6 +19,10 @@ export function Header() {
 
   const isHomeActive = pathname === '/';
   const isTemplatesActive = pathname === '/templates';
+  const isSeasonalActive =
+    pathname === '/seasonal-tools' ||
+    SEASONAL_EVENTS.some((e) => e.path === pathname) ||
+    ALL_SEASONAL_TOOLS.some((t) => t.path === pathname);
   const isPickFlowActive = pathname === '/pickflow';
   const isSavedActive = pathname === '/saved-wheels';
   const isAllToolsActive = TOOLS.some(
@@ -213,6 +218,15 @@ export function Header() {
           </Link>
 
           <Link
+            to="/seasonal-tools"
+            aria-current={isSeasonalActive ? 'page' : undefined}
+            className={navLinkClass(isSeasonalActive)}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <span>Seasonal Tools</span>
+          </Link>
+
+          <Link
             to="/pickflow"
             aria-current={isPickFlowActive ? 'page' : undefined}
             className={navLinkClass(isPickFlowActive)}
@@ -282,6 +296,18 @@ export function Header() {
               }`}
             >
               Templates
+            </Link>
+            <Link
+              to="/seasonal-tools"
+              aria-current={isSeasonalActive ? 'page' : undefined}
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${
+                isSeasonalActive
+                  ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold'
+                  : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>Seasonal Tools</span>
             </Link>
             <Link
               to="/pickflow"
