@@ -1,2 +1,17 @@
 # RandomPickFlow Static Routing Rules
-# All 21 public routes are prerendered into static index.html files by scripts/prerender.mjs.
+# All 22 public routes are prerendered into static index.html files by scripts/prerender.mjs.
+# Canonical 301 redirects for aliases and search shortcuts:
+/wheel-of-names             /                          301
+/wheel-spinner              /                          301
+/spin-wheel                 /                          301
+/spinning-wheel             /                          301
+/picker-wheel               /wheel-of-names-alternative 301
+/name-picker                /random-name-picker        301
+/team-generator             /random-team-generator     301
+/group-generator            /random-team-generator     301
+/classroom                  /classroom-picker          301
+/student-picker             /classroom-picker          301
+/giveaway                   /giveaway-picker           301
+/lucky-draw                 /giveaway-picker           301
+/number-generator           /random-number-generator   301
+/yes-no                     /yes-or-no-wheel           301

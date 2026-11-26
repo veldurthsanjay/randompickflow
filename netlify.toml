@@ -28,6 +28,76 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[redirects]]
+  from = "/wheel-of-names"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wheel-spinner"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/spin-wheel"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/spinning-wheel"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/picker-wheel"
+  to = "/wheel-of-names-alternative"
+  status = 301
+
+[[redirects]]
+  from = "/name-picker"
+  to = "/random-name-picker"
+  status = 301
+
+[[redirects]]
+  from = "/team-generator"
+  to = "/random-team-generator"
+  status = 301
+
+[[redirects]]
+  from = "/group-generator"
+  to = "/random-team-generator"
+  status = 301
+
+[[redirects]]
+  from = "/classroom"
+  to = "/classroom-picker"
+  status = 301
+
+[[redirects]]
+  from = "/student-picker"
+  to = "/classroom-picker"
+  status = 301
+
+[[redirects]]
+  from = "/giveaway"
+  to = "/giveaway-picker"
+  status = 301
+
+[[redirects]]
+  from = "/lucky-draw"
+  to = "/giveaway-picker"
+  status = 301
+
+[[redirects]]
+  from = "/number-generator"
+  to = "/random-number-generator"
+  status = 301
+
+[[redirects]]
+  from = "/yes-no"
+  to = "/yes-or-no-wheel"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404

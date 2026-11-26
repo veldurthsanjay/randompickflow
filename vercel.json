@@ -4,6 +4,22 @@
   "trailingSlash": false,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/wheel-of-names", "destination": "/", "permanent": true },
+    { "source": "/wheel-spinner", "destination": "/", "permanent": true },
+    { "source": "/spin-wheel", "destination": "/", "permanent": true },
+    { "source": "/spinning-wheel", "destination": "/", "permanent": true },
+    { "source": "/picker-wheel", "destination": "/wheel-of-names-alternative", "permanent": true },
+    { "source": "/name-picker", "destination": "/random-name-picker", "permanent": true },
+    { "source": "/team-generator", "destination": "/random-team-generator", "permanent": true },
+    { "source": "/group-generator", "destination": "/random-team-generator", "permanent": true },
+    { "source": "/classroom", "destination": "/classroom-picker", "permanent": true },
+    { "source": "/student-picker", "destination": "/classroom-picker", "permanent": true },
+    { "source": "/giveaway", "destination": "/giveaway-picker", "permanent": true },
+    { "source": "/lucky-draw", "destination": "/giveaway-picker", "permanent": true },
+    { "source": "/number-generator", "destination": "/random-number-generator", "permanent": true },
+    { "source": "/yes-no", "destination": "/yes-or-no-wheel", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

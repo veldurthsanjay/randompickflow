@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   ChevronDown,
   FileSpreadsheet,
@@ -357,6 +358,128 @@ export function WheelOfNamesAlternativePage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Explore Related Decision Tools */}
+        <section aria-labelledby="alternative-related-heading" className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="space-y-1">
+            <h2 id="alternative-related-heading" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              Explore Related Decision Tools
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Choose the exact picker tool tailored for your specific event, classroom, or group activity.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <Link
+              to="/"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Spin the Wheel Online
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Full custom wheel spinner with weighted odds, sound effects, 6 reveal modes, and smart spreadsheet imports.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open Wheel Spinner →</span>
+            </Link>
+
+            <Link
+              to="/random-name-picker"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Random Name Picker
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Draw single or multiple winners with Name Shuffle, Spotlight, or Card Flip reveals and automatic elimination.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open Name Picker →</span>
+            </Link>
+
+            <Link
+              to="/random-team-generator"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Random Team Generator
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Split rosters into balanced teams by role or skill, pick team captains, and set keep-apart rules.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open Team Generator →</span>
+            </Link>
+
+            <Link
+              to="/classroom-picker"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Classroom Random Picker
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Designed for teachers with period rosters, participation fairness tracking, and random question bank prompts.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open Classroom Picker →</span>
+            </Link>
+
+            <Link
+              to="/giveaway-picker"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Giveaway Winner Picker
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Run verified prize draws with primary and backup winners, bonus weights, and downloadable draw receipts.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open Giveaway Picker →</span>
+            </Link>
+
+            <Link
+              to="/pickflow"
+              className="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-violet-500 transition-all hover:shadow-md flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                    Multi-Step PickFlow
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-colors" />
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Chain multi-stage decision pipelines: filter participants, pick finalists, generate teams, and export results.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">Open PickFlow Builder →</span>
+            </Link>
           </div>
         </section>
       </article>

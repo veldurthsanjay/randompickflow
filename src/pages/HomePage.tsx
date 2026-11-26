@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Layers, ShieldCheck, Upload, Workflow } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Layers, ShieldCheck, Sparkles, Upload, Workflow } from 'lucide-react';
 import { SpinWorkspace } from '../components/wheel/SpinWorkspace';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ToolContentSection } from '../components/seo/ToolContentSection';
@@ -26,7 +26,6 @@ export function HomePage() {
   const tool = getToolBySlug('spin-the-wheel')!;
   const loadTemplate = useWheelStore((s) => s.loadTemplate);
   const presentationMode = useAppStore((s) => s.presentationMode);
-  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState<'All' | ToolMeta['category']>('All');
 
   const popularTemplates = WHEEL_TEMPLATES.slice(0, 8);
@@ -145,6 +144,39 @@ export function HomePage() {
             </div>
           </section>
 
+          {/* Wheel of Names & Comparison Section */}
+          <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-14">
+            <div className="rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-r from-violet-50/70 via-white to-purple-50/60 dark:from-violet-950/30 dark:via-slate-900 dark:to-purple-950/20 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Wheel of Names Alternative</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                  Looking for a modern, private Wheel of Names?
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  RandomPickFlow includes all classic Wheel of Names capabilities—plus 6 distinct reveal animations, multi-format file import (PDF, Excel, Word), balanced team generation, and zero required logins.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  to="/wheel-of-names-alternative"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                >
+                  <span>Compare Features & Migration</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/random-name-picker"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <span>Random Name Picker</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
           {/* Advanced RandomPickFlow Features */}
           <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-16">
             <div className="max-w-2xl mb-7">
@@ -197,14 +229,13 @@ export function HomePage() {
                     Chain steps together: import 100 names, pick 20 finalists, build 4 balanced teams, choose captains, and export.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/pickflow')}
+                <Link
+                  to="/pickflow"
                   className="self-start inline-flex items-center gap-1 text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline cursor-pointer"
                 >
                   <span>Try PickFlow Builder</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Link>
               </div>
             </div>
           </section>
