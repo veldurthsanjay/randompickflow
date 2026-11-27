@@ -21,6 +21,3 @@
 /christmas                  /christmas-2026            301
 /new-year                   /happy-new-year-2027       301
 /secret-santa               /secret-santa-generator    301
-
-# Single Page Application fallback for dynamic client routes and deep links:
-/*                          /index.html                200
