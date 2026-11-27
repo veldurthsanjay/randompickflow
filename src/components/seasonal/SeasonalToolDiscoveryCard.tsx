@@ -40,6 +40,12 @@ export function SeasonalToolDiscoveryCard({
           height={200}
           loading="lazy"
           decoding="async"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (!target.src.includes(`${tool.id}.svg`)) {
+              target.src = `/illustrations/${tool.id}.svg`;
+            }
+          }}
           className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
       </div>

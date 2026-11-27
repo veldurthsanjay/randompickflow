@@ -51,7 +51,8 @@ export function SeasonalToolsHubPage() {
         {/* The Two Active Event Collections */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SEASONAL_EVENTS.map((event) => {
-            const illustrationSrc = `/illustrations/${event.id}.svg`;
+            const slug = event.path.replace(/^\/+/, '');
+            const illustrationSrc = `/illustrations/${slug}.svg`;
             return (
               <Link
                 key={event.id}
@@ -67,6 +68,12 @@ export function SeasonalToolsHubPage() {
                     height={200}
                     loading="lazy"
                     decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes(`${event.id}.svg`)) {
+                        target.src = `/illustrations/${event.id}.svg`;
+                      }
+                    }}
                     className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                 </div>

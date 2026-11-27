@@ -154,11 +154,12 @@ describe('Seasonal Tools & SEO Master Suite', () => {
     }).not.toThrow();
   });
 
-  it('confirms all 14 seasonal SVG illustrations exist and are 320x200', () => {
+  it('confirms all seasonal SVG illustrations exist and are 320x200', () => {
     const illustrationsDir = path.resolve(process.cwd(), 'public', 'illustrations');
     const expectedSvgs = [
       'christmas-2026.svg',
       'happy-new-year-2027.svg',
+      'new-year-2027.svg',
       'secret-santa-generator.svg',
       'christmas-wishes-generator.svg',
       'christmas-greeting-card-maker.svg',
@@ -178,6 +179,26 @@ describe('Seasonal Tools & SEO Master Suite', () => {
       expect(fs.existsSync(fullPath)).toBe(true);
       const content = fs.readFileSync(fullPath, 'utf8');
       expect(content).toContain('viewBox="0 0 320 200"');
+    }
+  });
+
+  it('guarantees every seasonal event and tool illustration resolves to an existing file', () => {
+    const illustrationsDir = path.resolve(process.cwd(), 'public', 'illustrations');
+    
+    // Check events
+    for (const event of SEASONAL_EVENTS) {
+      const byId = path.join(illustrationsDir, `${event.id}.svg`);
+      const slug = event.path.replace(/^\/+/, '');
+      const bySlug = path.join(illustrationsDir, `${slug}.svg`);
+      expect(fs.existsSync(byId)).toBe(true);
+      expect(fs.existsSync(bySlug)).toBe(true);
+    }
+
+    // Check tools
+    for (const tool of ALL_SEASONAL_TOOLS) {
+      const slug = tool.path.replace(/^\/+/, '');
+      const bySlug = path.join(illustrationsDir, `${slug}.svg`);
+      expect(fs.existsSync(bySlug)).toBe(true);
     }
   });
 
