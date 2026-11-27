@@ -132,25 +132,64 @@ describe('Seasonal Tools & SEO Master Suite', () => {
     }
   });
 
-  it('verifies soundEngine audio improvements and lifecycle methods', async () => {
+  it('verifies soundEngine audio improvements, volume control, and lifecycle methods', async () => {
     const { soundEngine } = await import('../lib/sound/audio');
     expect(typeof soundEngine.unlock).toBe('function');
     expect(typeof soundEngine.setMuted).toBe('function');
     expect(typeof soundEngine.isMuted).toBe('function');
+    expect(typeof soundEngine.getVolume).toBe('function');
+    expect(typeof soundEngine.setVolume).toBe('function');
     expect(typeof soundEngine.playTick).toBe('function');
     expect(typeof soundEngine.playWin).toBe('function');
     expect(typeof soundEngine.playSuccess).toBe('function');
     expect(typeof soundEngine.playFestiveCelebration).toBe('function');
+    expect(typeof soundEngine.playCoin).toBe('function');
+    expect(typeof soundEngine.playDice).toBe('function');
+    expect(typeof soundEngine.playReelStop).toBe('function');
+    expect(typeof soundEngine.playCardFlip).toBe('function');
+    expect(typeof soundEngine.playBoxOpen).toBe('function');
     expect(typeof soundEngine.stopAll).toBe('function');
 
+    // Default volume must be 80% (0.8)
+    expect(soundEngine.getVolume()).toBe(0.8);
+
+    // Setting volume updates level and clamps between 0.0 and 1.0
+    soundEngine.setVolume(1.0);
+    expect(soundEngine.getVolume()).toBe(1.0);
+    soundEngine.setVolume(1.5);
+    expect(soundEngine.getVolume()).toBe(1.0);
+    soundEngine.setVolume(-0.2);
+    expect(soundEngine.getVolume()).toBe(0.0);
+    soundEngine.setVolume(0.8);
+    expect(soundEngine.getVolume()).toBe(0.8);
+
+    // All sound methods must execute without throwing in both muted and unmuted modes
     expect(() => {
       soundEngine.setMuted(true);
       expect(soundEngine.isMuted()).toBe(true);
-      soundEngine.playTick();
+      soundEngine.playTick(0.5);
+      soundEngine.playWin();
       soundEngine.playSuccess();
+      soundEngine.playFestiveCelebration();
+      soundEngine.playCoin();
+      soundEngine.playDice();
+      soundEngine.playReelStop(0);
+      soundEngine.playCardFlip();
+      soundEngine.playBoxOpen();
       soundEngine.stopAll();
+
       soundEngine.setMuted(false);
       expect(soundEngine.isMuted()).toBe(false);
+      soundEngine.playTick(1.0);
+      soundEngine.playWin();
+      soundEngine.playSuccess();
+      soundEngine.playFestiveCelebration();
+      soundEngine.playCoin();
+      soundEngine.playDice();
+      soundEngine.playReelStop(2);
+      soundEngine.playCardFlip();
+      soundEngine.playBoxOpen();
+      soundEngine.stopAll();
     }).not.toThrow();
   });
 

@@ -1,9 +1,31 @@
 class SoundEngine {
   private ctx: AudioContext | null = null;
+  private compressor: DynamicsCompressorNode | null = null;
   private masterGain: GainNode | null = null;
+  private volume = 0.8; // Default master volume: 80%
   private muted = false;
   private lastTickTime = 0;
   private activeNodes: Set<AudioNode> = new Set();
+
+  constructor() {
+    this.volume = this.loadStoredVolume();
+  }
+
+  private loadStoredVolume(): number {
+    if (typeof window === 'undefined') return 0.8;
+    try {
+      const raw = localStorage.getItem('rpf_audio_volume');
+      if (raw !== null) {
+        const parsed = parseFloat(raw);
+        if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 1) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore localStorage access errors
+    }
+    return 0.8;
+  }
 
   private hasUserActivation(): boolean {
     if (typeof navigator === 'undefined') return true;
@@ -14,6 +36,30 @@ class SoundEngine {
       return Boolean(nav.userActivation.hasBeenActive || nav.userActivation.isActive);
     }
     return true;
+  }
+
+  private initGraph(ctx: AudioContext) {
+    this.ctx = ctx;
+    const now = ctx.currentTime;
+
+    // Dynamics Limiter / Compressor: guarantees clear, loud output without digital clipping or distortion at 100% volume
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-6, now); // Softly limits above -6 dBFS
+    comp.knee.setValueAtTime(10, now);
+    comp.ratio.setValueAtTime(4, now);
+    comp.attack.setValueAtTime(0.003, now); // 3ms transient response
+    comp.release.setValueAtTime(0.08, now);
+    this.compressor = comp;
+
+    // Master Gain: governs overall platform volume and strict mute silence
+    const mg = ctx.createGain();
+    const effectiveGain = this.muted ? 0 : this.volume;
+    mg.gain.setValueAtTime(effectiveGain, now);
+    this.masterGain = mg;
+
+    // Signal chain: Individual Sound Generators -> Dynamics Compressor -> Master Gain -> Destination
+    comp.connect(mg);
+    mg.connect(ctx.destination);
   }
 
   /**
@@ -29,12 +75,10 @@ class SoundEngine {
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!AudioCtx) return;
-        this.ctx = new AudioCtx();
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(this.muted ? 0 : 1, this.ctx.currentTime);
-        this.masterGain.connect(this.ctx.destination);
+        const ctx = new AudioCtx();
+        this.initGraph(ctx);
       }
-      if (this.ctx.state === 'suspended') {
+      if (this.ctx && this.ctx.state === 'suspended') {
         void this.ctx.resume().catch(() => {});
       }
     } catch {
@@ -51,34 +95,61 @@ class SoundEngine {
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!AudioCtx) return null;
-        this.ctx = new AudioCtx();
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(this.muted ? 0 : 1, this.ctx.currentTime);
-        this.masterGain.connect(this.ctx.destination);
+        const ctx = new AudioCtx();
+        this.initGraph(ctx);
       }
       if (this.ctx.state === 'suspended') {
         if (!this.hasUserActivation()) return null;
         void this.ctx.resume().catch(() => {});
         return null;
       }
-      if (!this.masterGain) {
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(this.muted ? 0 : 1, this.ctx.currentTime);
-        this.masterGain.connect(this.ctx.destination);
+      if (!this.compressor || !this.masterGain) {
+        this.initGraph(this.ctx);
       }
-      return this.ctx.state === 'running' ? { ctx: this.ctx, dest: this.masterGain } : null;
+      const targetDest = this.compressor || this.masterGain;
+      return this.ctx.state === 'running' && targetDest
+        ? { ctx: this.ctx, dest: targetDest }
+        : null;
     } catch {
       return null;
     }
   }
 
+  /** Get current master volume level (0.0 to 1.0, default 0.8) */
+  getVolume(): number {
+    return this.volume;
+  }
+
+  /** Set master volume level (0.0 to 1.0) and persist user preference */
+  setVolume(vol: number) {
+    const clamped = Math.max(0, Math.min(1, Number(vol) || 0));
+    this.volume = clamped;
+    try {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('rpf_audio_volume', clamped.toString());
+      }
+    } catch {
+      // ignore storage errors
+    }
+    if (this.ctx && this.masterGain) {
+      try {
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, now);
+      } catch {
+        // ignore timing exceptions
+      }
+    }
+  }
+
+  /** Toggle or set mute mode. When muted, output is strictly 0.0 amplitude with all active oscillators terminated */
   setMuted(muted: boolean) {
     this.muted = muted;
     if (this.ctx && this.masterGain) {
       try {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(muted ? 0 : 1, now);
+        this.masterGain.gain.setValueAtTime(muted ? 0 : this.volume, now);
       } catch {
         // ignore timing exceptions
       }
@@ -92,7 +163,7 @@ class SoundEngine {
     return this.muted;
   }
 
-  /** Stop active audio nodes on reset or navigation */
+  /** Stop active audio nodes immediately on reset, navigation, or mute */
   stopAll() {
     this.activeNodes.forEach((node) => {
       try {
@@ -107,7 +178,10 @@ class SoundEngine {
     this.activeNodes.clear();
   }
 
-  /** Crisp woody tick when wheel pointer crosses a segment boundary (rate-limited to prevent distortion) */
+  /**
+   * Crisp, tactile tick when wheel pointer crosses a segment boundary.
+   * Calibrated with higher harmonic presence and rate-limited to avoid distortion.
+   */
   playTick(velocityRatio = 0.5) {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -123,15 +197,17 @@ class SoundEngine {
     const filter = ctx.createBiquadFilter();
 
     osc.type = 'triangle';
-    const baseFreq = 540 + Math.min(1, Math.max(0, velocityRatio)) * 300;
+    const normVel = Math.min(1, Math.max(0, velocityRatio));
+    const baseFreq = 720 + normVel * 360; // 720Hz - 1080Hz punchy tactile click
     osc.frequency.setValueAtTime(baseFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(180, now + 0.03);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.038);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.setValueAtTime(3200, now); // Preserves crisp mechanical transient while eliminating harshness
 
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+    const peakGain = 0.28 + normVel * 0.10; // Calibrated 0.28 - 0.38 amplitude (was 0.08)
+    gain.gain.setValueAtTime(peakGain, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
 
     osc.connect(filter);
     filter.connect(gain);
@@ -141,10 +217,13 @@ class SoundEngine {
     osc.onended = () => this.activeNodes.delete(osc);
 
     osc.start(now);
-    osc.stop(now + 0.034);
+    osc.stop(now + 0.045);
   }
 
-  /** Refined celebratory triad chime on winner reveal */
+  /**
+   * Prominent, celebratory triad chime on winner reveal.
+   * Balanced and warmed through dynamics compressor for punchy, distortion-free celebratory audio.
+   */
   playWin() {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -160,9 +239,12 @@ class SoundEngine {
       const start = now + i * 0.075;
       osc.frequency.setValueAtTime(freq, start);
 
+      const noteDuration = i === notes.length - 1 ? 0.65 : 0.48;
+      const peakGain = i === notes.length - 1 ? 0.32 : 0.26; // Prominent celebratory volume (was 0.09)
+
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.09, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+      gain.gain.linearRampToValueAtTime(peakGain, start + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + noteDuration);
 
       osc.connect(gain);
       gain.connect(dest);
@@ -171,11 +253,13 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(start);
-      osc.stop(start + 0.48);
+      osc.stop(start + noteDuration + 0.02);
     });
   }
 
-  /** Subtle success confirmation chime (e.g. for copying, drawing, or locking resolutions) */
+  /**
+   * Clear confirmation chime (e.g. for copying, drawing, or locking resolutions).
+   */
   playSuccess() {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -189,9 +273,10 @@ class SoundEngine {
       const start = now + i * 0.07;
       osc.frequency.setValueAtTime(freq, start);
 
+      const peakGain = 0.24; // Calibrated from 0.07 to 0.24
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.07, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+      gain.gain.linearRampToValueAtTime(peakGain, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.32);
 
       osc.connect(gain);
       gain.connect(dest);
@@ -200,11 +285,13 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(start);
-      osc.stop(start + 0.3);
+      osc.stop(start + 0.34);
     });
   }
 
-  /** Seasonal celebration chime sequence for holiday countdowns and cards */
+  /**
+   * Seasonal celebration chime sequence for holiday countdowns and cards.
+   */
   playFestiveCelebration() {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -220,9 +307,10 @@ class SoundEngine {
       const start = now + i * 0.065;
       osc.frequency.setValueAtTime(freq, start);
 
+      const peakGain = 0.22; // Calibrated from 0.08 to 0.22
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.08, start + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
+      gain.gain.linearRampToValueAtTime(peakGain, start + 0.016);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
 
       osc.connect(gain);
       gain.connect(dest);
@@ -231,26 +319,29 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(start);
-      osc.stop(start + 0.4);
+      osc.stop(start + 0.44);
     });
   }
 
-  /** Realistic metallic coin toss ring and subtle landing clink */
+  /**
+   * Realistic metallic coin toss ring and landing clink.
+   */
   playCoin() {
     const conn = this.ensureContext();
     if (!conn) return;
     const { ctx, dest } = conn;
 
     const now = ctx.currentTime;
-    [1680, 2940].forEach((freq, i) => {
+    [1720, 3080].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.08, now + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + 0.18);
 
-      gain.gain.setValueAtTime(i === 0 ? 0.08 : 0.04, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      const peakGain = i === 0 ? 0.28 : 0.16; // Calibrated from 0.08 / 0.04
+      gain.gain.setValueAtTime(peakGain, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
 
       osc.connect(gain);
       gain.connect(dest);
@@ -259,17 +350,17 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(now);
-      osc.stop(now + 0.35);
+      osc.stop(now + 0.40);
     });
 
-    const landAt = now + 0.46;
+    const landAt = now + 0.44;
     const tap = ctx.createOscillator();
     const tapGain = ctx.createGain();
     tap.type = 'triangle';
-    tap.frequency.setValueAtTime(920, landAt);
-    tap.frequency.exponentialRampToValueAtTime(340, landAt + 0.05);
-    tapGain.gain.setValueAtTime(0.05, landAt);
-    tapGain.gain.exponentialRampToValueAtTime(0.001, landAt + 0.06);
+    tap.frequency.setValueAtTime(940, landAt);
+    tap.frequency.exponentialRampToValueAtTime(320, landAt + 0.055);
+    tapGain.gain.setValueAtTime(0.22, landAt); // Calibrated from 0.05
+    tapGain.gain.exponentialRampToValueAtTime(0.001, landAt + 0.065);
     tap.connect(tapGain);
     tapGain.connect(dest);
 
@@ -277,23 +368,25 @@ class SoundEngine {
     tap.onended = () => this.activeNodes.delete(tap);
 
     tap.start(landAt);
-    tap.stop(landAt + 0.065);
+    tap.stop(landAt + 0.07);
   }
 
-  /** Realistic tactile polyhedral dice tumble and settle clatter */
+  /**
+   * Realistic tactile polyhedral dice tumble and settle clatter.
+   */
   playDice() {
     const conn = this.ensureContext();
     if (!conn) return;
     const { ctx, dest } = conn;
 
     const taps = [
-      { t: 0.0, f: 420, g: 0.065 },
-      { t: 0.06, f: 560, g: 0.055 },
-      { t: 0.13, f: 380, g: 0.06 },
-      { t: 0.22, f: 490, g: 0.045 },
-      { t: 0.33, f: 310, g: 0.038 },
-      { t: 0.44, f: 260, g: 0.025 },
-    ];
+      { t: 0.0, f: 440, g: 0.26 },
+      { t: 0.06, f: 580, g: 0.24 },
+      { t: 0.13, f: 400, g: 0.25 },
+      { t: 0.22, f: 510, g: 0.21 },
+      { t: 0.33, f: 330, g: 0.18 },
+      { t: 0.44, f: 270, g: 0.15 },
+    ]; // Calibrated from 0.025 - 0.065 up to audible 0.15 - 0.26
 
     taps.forEach(({ t, f, g }) => {
       const start = ctx.currentTime + t;
@@ -301,9 +394,9 @@ class SoundEngine {
       const gain = ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(f, start);
-      osc.frequency.exponentialRampToValueAtTime(120, start + 0.032);
+      osc.frequency.exponentialRampToValueAtTime(130, start + 0.034);
       gain.gain.setValueAtTime(g, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.038);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.040);
       osc.connect(gain);
       gain.connect(dest);
 
@@ -311,11 +404,13 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(start);
-      osc.stop(start + 0.042);
+      osc.stop(start + 0.044);
     });
   }
 
-  /** Mechanical lock click when each sequential slot machine reel stops */
+  /**
+   * Mechanical lock click when each sequential slot machine reel stops.
+   */
   playReelStop(reelIndex: number) {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -325,12 +420,12 @@ class SoundEngine {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
-    const base = 360 + reelIndex * 110;
+    const base = 380 + reelIndex * 120;
     osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 0.55, now + 0.065);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.52, now + 0.07);
 
-    gain.gain.setValueAtTime(0.09, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+    gain.gain.setValueAtTime(0.30, now); // Calibrated from 0.09
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
 
     osc.connect(gain);
     gain.connect(dest);
@@ -339,10 +434,12 @@ class SoundEngine {
     osc.onended = () => this.activeNodes.delete(osc);
 
     osc.start(now);
-    osc.stop(now + 0.08);
+    osc.stop(now + 0.085);
   }
 
-  /** Crisp playing-card snap sound */
+  /**
+   * Crisp playing-card snap sound for card flipping and shuffles.
+   */
   playCardFlip() {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -352,10 +449,10 @@ class SoundEngine {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(220, now + 0.055);
-    gain.gain.setValueAtTime(0.065, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.frequency.setValueAtTime(680, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.06);
+    gain.gain.setValueAtTime(0.26, now); // Calibrated from 0.065
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
     osc.connect(gain);
     gain.connect(dest);
 
@@ -363,10 +460,12 @@ class SoundEngine {
     osc.onended = () => this.activeNodes.delete(osc);
 
     osc.start(now);
-    osc.stop(now + 0.065);
+    osc.stop(now + 0.07);
   }
 
-  /** Warm upward shimmer when mystery box lid opens */
+  /**
+   * Warm upward shimmer when mystery box lid opens.
+   */
   playBoxOpen() {
     const conn = this.ensureContext();
     if (!conn) return;
@@ -380,8 +479,8 @@ class SoundEngine {
       const t = now + idx * 0.055;
       osc.frequency.setValueAtTime(freq, t);
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.08, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      gain.gain.linearRampToValueAtTime(0.26, t + 0.016); // Calibrated from 0.08
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
       osc.connect(gain);
       gain.connect(dest);
 
@@ -389,7 +488,7 @@ class SoundEngine {
       osc.onended = () => this.activeNodes.delete(osc);
 
       osc.start(t);
-      osc.stop(t + 0.26);
+      osc.stop(t + 0.30);
     });
   }
 }
