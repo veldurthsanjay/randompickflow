@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { CHRISTMAS_GIFTS, GiftIdea } from '../../config/seasonalContent';
 import { useWheelStore } from '../../stores/useWheelStore';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Gift,
   DollarSign,
@@ -40,6 +42,7 @@ const RECIPIENT_FILTERS = [
 
 export function ChristmasGiftPickerPage() {
   const tool = getSeasonalToolByPath('/christmas-gift-picker')!;
+  const navigate = useNavigate();
   const [selectedBudget, setSelectedBudget] = useState('all');
   const [selectedRecipient, setSelectedRecipient] = useState('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -60,6 +63,8 @@ export function ChristmasGiftPickerPage() {
     if (filteredGifts.length === 0) return;
     const item = filteredGifts[Math.floor(Math.random() * filteredGifts.length)];
     setRandomPick(item);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     confetti({
       particleCount: 30,
       spread: 60,
@@ -76,13 +81,17 @@ export function ChristmasGiftPickerPage() {
     const entries = filteredGifts.map((g) => g.title);
     if (entries.length === 0) return;
     loadTemplate('Christmas Gift Ideas', entries, 'celebration');
-    window.location.href = '/';
+    soundEngine.unlock();
+    soundEngine.playSuccess();
+    navigate('/');
   };
 
   const handleCopy = (gift: GiftIdea) => {
     const text = `🎁 Gift Idea: ${gift.title} (${gift.priceRange})\n${gift.description}`;
     navigator.clipboard.writeText(text);
     setCopiedId(gift.id);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedId(null), 2000);
   };
 
@@ -100,19 +109,15 @@ export function ChristmasGiftPickerPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Gift className="w-3.5 h-3.5" />
-              Christmas 2026 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Christmas Gift Picker
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Find thoughtful, crowd-pleasing gift ideas for Secret Santa, family, co-workers, and friends. Filter by budget or spin the Christmas gift wheel!
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Find holiday gift ideas for Secret Santa, family, co-workers, and friends. Filter by budget or spin the gift wheel.
             </p>
           </div>
         </div>

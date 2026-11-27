@@ -9,6 +9,7 @@ import {
   PartyPrompt,
 } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Sparkles,
   HelpCircle,
@@ -87,20 +88,26 @@ export function NewYearPartyGamesPage() {
     if (selectedOpt !== null) return;
     setSelectedOpt(index);
     setTriviaAnswered((prev) => prev + 1);
+    soundEngine.unlock();
     if (index === currentTrivia.correctIndex) {
       setTriviaScore((prev) => prev + 1);
+      soundEngine.playWin();
       confetti({
         particleCount: 35,
         spread: 60,
         origin: { y: 0.6 },
         colors: ['#F59E0B', '#8B5CF6', '#FFFFFF'],
       });
+    } else {
+      soundEngine.playTick(0.2);
     }
   };
 
   const handleNextTrivia = () => {
     setSelectedOpt(null);
     setTriviaIdx((prev) => (prev + 1) % NEW_YEAR_TRIVIA.length);
+    soundEngine.unlock();
+    soundEngine.playTick(0.5);
   };
 
   const handleDrawPrompt = () => {
@@ -109,6 +116,8 @@ export function NewYearPartyGamesPage() {
     );
     const item = pool[Math.floor(Math.random() * pool.length)];
     setCurrentPrompt(item);
+    soundEngine.unlock();
+    soundEngine.playCardFlip();
   };
 
   const handleNextChallenge = () => {
@@ -116,17 +125,21 @@ export function NewYearPartyGamesPage() {
     setCurrentChallenge(next);
     setTimerSeconds(45);
     setTimerRunning(false);
+    soundEngine.unlock();
+    soundEngine.playCardFlip();
   };
 
   const handleSpinWheel = () => {
     if (isSpinning) return;
     setIsSpinning(true);
     setWheelSelection(null);
+    soundEngine.unlock();
 
     let counter = 0;
     const interval = setInterval(() => {
       const temp = NYE_WHEEL_OPTIONS[Math.floor(Math.random() * NYE_WHEEL_OPTIONS.length)];
       setWheelSelection(temp);
+      soundEngine.playTick(0.7);
       counter++;
       if (counter > 15) {
         clearInterval(interval);
@@ -134,6 +147,7 @@ export function NewYearPartyGamesPage() {
           NYE_WHEEL_OPTIONS[Math.floor(Math.random() * NYE_WHEEL_OPTIONS.length)];
         setWheelSelection(finalPick);
         setIsSpinning(false);
+        soundEngine.playSuccess();
         confetti({
           particleCount: 50,
           spread: 80,
@@ -146,6 +160,18 @@ export function NewYearPartyGamesPage() {
         });
       }
     }, 100);
+  };
+
+  const handleResetGame = () => {
+    setTriviaIdx(0);
+    setSelectedOpt(null);
+    setTriviaScore(0);
+    setTriviaAnswered(0);
+    setTimerSeconds(45);
+    setTimerRunning(false);
+    setWheelSelection(null);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -162,21 +188,25 @@ export function NewYearPartyGamesPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <PartyPopper className="w-3.5 h-3.5" />
-              Happy New Year 2027 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              New Year Party Games 2027
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Ring in 2027 with Year-in-Review trivia, NYE truth or dare, minute challenges, and an interactive New Year's Eve party wheel!
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Ring in 2027 with Year-in-Review trivia, NYE truth or dare, minute challenges, and party dare wheel.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetGame}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Mode Selector Tabs */}

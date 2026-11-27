@@ -4,6 +4,7 @@ import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Download,
   Share2,
@@ -202,6 +203,8 @@ export function NewYearWishesWithNamePage() {
     link.href = dataUrl;
     link.download = `new-year-2027-${recipient.toLowerCase().replace(/\s+/g, '-')}.${format}`;
     link.click();
+    soundEngine.unlock();
+    soundEngine.playSuccess();
 
     trackEvent('greeting_card_downloaded', {
       export_format: format,
@@ -223,6 +226,8 @@ export function NewYearWishesWithNamePage() {
           text: `${recipient}, here is a customized Happy New Year 2027 card for you!`,
           url: shareUrl,
         });
+        soundEngine.unlock();
+        soundEngine.playSuccess();
         trackEvent('greeting_shared', { share_method: 'web_share' });
         return;
       } catch (e) {
@@ -232,11 +237,15 @@ export function NewYearWishesWithNamePage() {
 
     navigator.clipboard.writeText(shareUrl);
     setCopiedLink(true);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedLink(false), 2500);
     trackEvent('greeting_shared', { share_method: 'clipboard' });
   };
 
   const handleWhatsAppShare = () => {
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     const shareUrl = `${window.location.origin}/new-year-wishes-with-name?to=${encodeURIComponent(
       recipient
     )}&from=${encodeURIComponent(sender)}&msg=${encodeURIComponent(
@@ -245,6 +254,15 @@ export function NewYearWishesWithNamePage() {
     const text = `🎉 Happy New Year 2027, ${recipient}! I made a personalized greeting card for you: ${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     trackEvent('greeting_shared', { share_method: 'whatsapp' });
+  };
+
+  const handleResetCard = () => {
+    setRecipient('My Dear Friend');
+    setSender('Me');
+    setMessage('May 2027 bring you immense happiness, new achievements, excellent health, and the courage to make every day count!');
+    setSelectedTemplateId('midnight-gold');
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -262,9 +280,9 @@ export function NewYearWishesWithNamePage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
         {isSharedView && (
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
             <div className="flex items-center gap-2">
               <PartyPopper className="w-5 h-5 text-amber-300 shrink-0" />
               <p className="text-sm font-semibold">
@@ -280,20 +298,24 @@ export function NewYearWishesWithNamePage() {
           </div>
         )}
 
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Happy New Year 2027 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Happy New Year 2027 Wishes With Name
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Create personalized New Year greeting cards with your name and custom messages. Free high-resolution PNG download and shareable animated links.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Personalized Happy New Year 2027 card maker with custom sender and recipient names.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetCard}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Editor Grid */}

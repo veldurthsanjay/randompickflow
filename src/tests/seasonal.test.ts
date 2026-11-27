@@ -131,4 +131,66 @@ describe('Seasonal Tools & SEO Master Suite', () => {
       expect(sitemapContent).toContain(`<loc>${url}</loc>`);
     }
   });
+
+  it('verifies soundEngine audio improvements and lifecycle methods', async () => {
+    const { soundEngine } = await import('../lib/sound/audio');
+    expect(typeof soundEngine.unlock).toBe('function');
+    expect(typeof soundEngine.setMuted).toBe('function');
+    expect(typeof soundEngine.isMuted).toBe('function');
+    expect(typeof soundEngine.playTick).toBe('function');
+    expect(typeof soundEngine.playWin).toBe('function');
+    expect(typeof soundEngine.playSuccess).toBe('function');
+    expect(typeof soundEngine.playFestiveCelebration).toBe('function');
+    expect(typeof soundEngine.stopAll).toBe('function');
+
+    expect(() => {
+      soundEngine.setMuted(true);
+      expect(soundEngine.isMuted()).toBe(true);
+      soundEngine.playTick();
+      soundEngine.playSuccess();
+      soundEngine.stopAll();
+      soundEngine.setMuted(false);
+      expect(soundEngine.isMuted()).toBe(false);
+    }).not.toThrow();
+  });
+
+  it('confirms all 14 seasonal SVG illustrations exist and are 320x200', () => {
+    const illustrationsDir = path.resolve(process.cwd(), 'public', 'illustrations');
+    const expectedSvgs = [
+      'christmas-2026.svg',
+      'happy-new-year-2027.svg',
+      'secret-santa-generator.svg',
+      'christmas-wishes-generator.svg',
+      'christmas-greeting-card-maker.svg',
+      'christmas-countdown.svg',
+      'christmas-gift-picker.svg',
+      'christmas-party-games.svg',
+      'new-year-wishes-generator.svg',
+      'new-year-wishes-with-name.svg',
+      'new-year-photo-maker.svg',
+      'new-year-countdown.svg',
+      'new-year-resolution-wheel.svg',
+      'new-year-party-games.svg',
+    ];
+
+    for (const svg of expectedSvgs) {
+      const fullPath = path.join(illustrationsDir, svg);
+      expect(fs.existsSync(fullPath)).toBe(true);
+      const content = fs.readFileSync(fullPath, 'utf8');
+      expect(content).toContain('viewBox="0 0 320 200"');
+    }
+  });
+
+  it('verifies SeasonalToolsHubPage UI minimalism and heading correctness', () => {
+    const hubPagePath = path.resolve(process.cwd(), 'src', 'pages', 'seasonal', 'SeasonalToolsHubPage.tsx');
+    const content = fs.readFileSync(hubPagePath, 'utf8');
+
+    // Must NOT contain removed promotional fluff or eyebrow
+    expect(content).not.toContain('Holiday & Event Collections');
+    expect(content).not.toContain('Seasonal Online Tools');
+    expect(content).not.toContain('Celebrate the holidays with fast, fair, and free seasonal pickers');
+
+    // Must contain minimal heading
+    expect(content).toContain('Seasonal Tools');
+  });
 });

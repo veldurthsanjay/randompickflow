@@ -1,6 +1,7 @@
-# RandomPickFlow Static Routing Rules
-# All 22 public routes are prerendered into static index.html files by scripts/prerender.mjs.
-# Canonical 301 redirects for aliases and search shortcuts:
+# RandomPickFlow Cloudflare Pages Static Routing & Canonical Redirect Rules
+# All indexable routes are statically prerendered into HTML files by scripts/prerender.mjs.
+
+# Canonical 301 redirects for legacy aliases and search shortcuts:
 /wheel-of-names             /                          301
 /wheel-spinner              /                          301
 /spin-wheel                 /                          301
@@ -15,3 +16,11 @@
 /lucky-draw                 /giveaway-picker           301
 /number-generator           /random-number-generator   301
 /yes-no                     /yes-or-no-wheel           301
+
+# Seasonal search shortcut redirects:
+/christmas                  /christmas-2026            301
+/new-year                   /happy-new-year-2027       301
+/secret-santa               /secret-santa-generator    301
+
+# Single Page Application fallback for dynamic client routes and deep links:
+/*                          /index.html                200

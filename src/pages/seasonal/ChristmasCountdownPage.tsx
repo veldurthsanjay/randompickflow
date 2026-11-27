@@ -143,12 +143,25 @@ export function ChristmasCountdownPage() {
 
       {/* Main Countdown Canvas / Container */}
       <div
-        className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 ${
+        className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6 ${
           isFullscreen
             ? 'fixed inset-0 z-50 bg-[#0F172A] flex flex-col justify-center items-center p-8 max-w-none'
             : ''
         }`}
       >
+        {!isFullscreen && (
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                {tool.name}
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Live countdown timer to December 25, 2026 with worldwide timezones and party mode.
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Main Countdown Display Card */}
         <div className="rounded-3xl bg-gradient-to-br from-red-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-12 shadow-2xl relative overflow-hidden border border-red-500/30">
           {/* Subtle animated snowflake styling */}

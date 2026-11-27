@@ -9,6 +9,7 @@ import {
   PartyPrompt,
 } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Sparkles,
   HelpCircle,
@@ -87,20 +88,26 @@ export function ChristmasPartyGamesPage() {
     if (selectedOpt !== null) return;
     setSelectedOpt(index);
     setTriviaAnswered((prev) => prev + 1);
+    soundEngine.unlock();
     if (index === currentTrivia.correctIndex) {
       setTriviaScore((prev) => prev + 1);
+      soundEngine.playWin();
       confetti({
         particleCount: 35,
         spread: 60,
         origin: { y: 0.6 },
         colors: ['#16A34A', '#F59E0B', '#FFFFFF'],
       });
+    } else {
+      soundEngine.playTick(0.2);
     }
   };
 
   const handleNextTrivia = () => {
     setSelectedOpt(null);
     setTriviaIdx((prev) => (prev + 1) % CHRISTMAS_TRIVIA.length);
+    soundEngine.unlock();
+    soundEngine.playTick(0.5);
   };
 
   const handleDrawPrompt = () => {
@@ -109,6 +116,8 @@ export function ChristmasPartyGamesPage() {
     );
     const item = pool[Math.floor(Math.random() * pool.length)];
     setCurrentPrompt(item);
+    soundEngine.unlock();
+    soundEngine.playCardFlip();
   };
 
   const handleNextCharade = () => {
@@ -116,23 +125,28 @@ export function ChristmasPartyGamesPage() {
     setCurrentCharade(next);
     setTimerSeconds(60);
     setTimerRunning(false);
+    soundEngine.unlock();
+    soundEngine.playCardFlip();
   };
 
   const handleSpinWheel = () => {
     if (isSpinning) return;
     setIsSpinning(true);
     setWheelSelection(null);
+    soundEngine.unlock();
 
     let counter = 0;
     const interval = setInterval(() => {
       const temp = WHEEL_OPTIONS[Math.floor(Math.random() * WHEEL_OPTIONS.length)];
       setWheelSelection(temp);
+      soundEngine.playTick(0.7);
       counter++;
       if (counter > 15) {
         clearInterval(interval);
         const finalPick = WHEEL_OPTIONS[Math.floor(Math.random() * WHEEL_OPTIONS.length)];
         setWheelSelection(finalPick);
         setIsSpinning(false);
+        soundEngine.playSuccess();
         confetti({
           particleCount: 45,
           spread: 70,
@@ -145,6 +159,18 @@ export function ChristmasPartyGamesPage() {
         });
       }
     }, 100);
+  };
+
+  const handleResetGame = () => {
+    setTriviaIdx(0);
+    setSelectedOpt(null);
+    setTriviaScore(0);
+    setTriviaAnswered(0);
+    setTimerSeconds(60);
+    setTimerRunning(false);
+    setWheelSelection(null);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -161,21 +187,25 @@ export function ChristmasPartyGamesPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <PartyPopper className="w-3.5 h-3.5" />
-              Christmas 2026 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Christmas Party Games
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Holiday trivia with live scoring, festive truth or dare, charades with a timer, and an interactive Christmas party wheel.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Holiday trivia with live scoring, festive truth or dare, charades with a timer, and party dare wheel.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetGame}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Game Mode Tabs */}

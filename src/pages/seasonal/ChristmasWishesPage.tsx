@@ -5,6 +5,7 @@ import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalTo
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { CHRISTMAS_WISHES, SeasonalWish } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Sparkles,
   Shuffle,
@@ -19,6 +20,7 @@ import {
   Instagram,
   ArrowRight,
   Filter,
+  RotateCcw,
 } from 'lucide-react';
 
 const CATEGORIES: Array<{ key: SeasonalWish['category']; label: string; icon: typeof Heart }> = [
@@ -75,6 +77,8 @@ export function ChristmasWishesPage() {
       if (next === activeWishIndex) next = (next + 1) % filteredWishes.length;
       setActiveWishIndex(next);
     }
+    soundEngine.unlock();
+    soundEngine.playTick(0.6);
     trackEvent('christmas_wish_generated', {
       tool_type: 'wishes_generator',
       template_category: selectedCategory,
@@ -84,14 +88,28 @@ export function ChristmasWishesPage() {
   const handleCopy = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedId(null), 2000);
     trackEvent('greeting_shared', { share_method: 'clipboard' });
   };
 
   const handleWhatsApp = (text: string) => {
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     trackEvent('greeting_shared', { share_method: 'whatsapp' });
+  };
+
+  const handleReset = () => {
+    setSelectedCategory('heartfelt');
+    setSelectedRel('all');
+    setRecipientName('Alex');
+    setSenderName('Jordan');
+    setActiveWishIndex(0);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -109,21 +127,25 @@ export function ChristmasWishesPage() {
       />
 
       {/* Main Interactive Tool Workspace */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Christmas 2026 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Christmas Wishes Generator
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Generate heartfelt, funny, romantic, and professional Merry Christmas 2026 wishes. Personalize with your name and share via WhatsApp or digital cards.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Personalized holiday wishes and quotes for family, friends, colleagues, and clients.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Workspace Layout */}

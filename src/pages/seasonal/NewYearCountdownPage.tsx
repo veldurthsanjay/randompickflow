@@ -135,12 +135,25 @@ export function NewYearCountdownPage() {
       />
 
       <div
-        className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 ${
+        className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6 ${
           isFullscreen
             ? 'fixed inset-0 z-50 bg-[#0B0F19] flex flex-col justify-center items-center p-8 max-w-none'
             : ''
         }`}
       >
+        {!isFullscreen && (
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                {tool.name}
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Live countdown clock ticking down to midnight January 1, 2027 with celebration mode.
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 text-white p-6 sm:p-12 shadow-2xl relative overflow-hidden border border-amber-500/30">
           {/* Background Ambient Glow */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />

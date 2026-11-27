@@ -5,6 +5,7 @@ import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalTo
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { MULTILINGUAL_NEW_YEAR_WISHES, SeasonalWish } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Sparkles,
   Shuffle,
@@ -18,6 +19,7 @@ import {
   Briefcase,
   ArrowRight,
   Filter,
+  RotateCcw,
 } from 'lucide-react';
 
 const LANGUAGES = [
@@ -78,6 +80,8 @@ export function NewYearWishesPage() {
       if (next === activeIndex) next = (next + 1) % filteredWishes.length;
       setActiveIndex(next);
     }
+    soundEngine.unlock();
+    soundEngine.playTick(0.6);
     trackEvent('new_year_wish_generated', {
       tool_type: 'wishes_generator',
       language: selectedLang,
@@ -87,14 +91,28 @@ export function NewYearWishesPage() {
   const handleCopy = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedId(null), 2000);
     trackEvent('greeting_shared', { share_method: 'clipboard' });
   };
 
   const handleWhatsApp = (text: string) => {
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     trackEvent('greeting_shared', { share_method: 'whatsapp' });
+  };
+
+  const handleReset = () => {
+    setSelectedLang('all');
+    setSelectedCategory('all');
+    setRecipient('Alex');
+    setSender('Jordan');
+    setActiveIndex(0);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -111,21 +129,25 @@ export function NewYearWishesPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Happy New Year 2027 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Happy New Year 2027 Wishes Generator
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Explore authentic, heartwarming New Year 2027 messages in English, Hindi, Telugu, Tamil, Spanish, and more. Personalize with your name and share!
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Multilingual Happy New Year 2027 greetings and messages across 9 languages.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Workspace */}

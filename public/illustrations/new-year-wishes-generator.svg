@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-ny-wishes" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-ny-wishes)"/>
+  <!-- Globe with multi-language greetings -->
+  <circle cx="160" cy="100" r="56" fill="#1E1B4B" stroke="#6366F1" stroke-width="2"/>
+  <ellipse cx="160" cy="100" rx="30" ry="56" fill="none" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="104" y1="100" x2="216" y2="100" stroke="#6366F1" stroke-width="1.5"/>
+  <!-- Floating speech tags -->
+  <rect x="35" y="45" width="60" height="26" rx="6" fill="#F59E0B"/>
+  <text x="65" y="62" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#0F172A">Happy 2027</text>
+  <rect x="220" y="45" width="65" height="26" rx="6" fill="#10B981"/>
+  <text x="252" y="62" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">शुभकामनाएं</text>
+  <rect x="40" y="130" width="60" height="26" rx="6" fill="#38BDF8"/>
+  <text x="70" y="147" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#0F172A">¡Feliz Año!</text>
+  <rect x="220" y="130" width="60" height="26" rx="6" fill="#EC4899"/>
+  <text x="250" y="147" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#FFFFFF">శుభాకాంక్షలు</text>
+</svg>

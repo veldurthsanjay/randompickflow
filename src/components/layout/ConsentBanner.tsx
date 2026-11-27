@@ -3,14 +3,6 @@ import { useAppStore } from '../../stores/useAppStore';
 import { useAds } from '../ads/AdProvider';
 import { getAnalyticsConfig, shouldDisplayConsentBanner } from '../../lib/analytics/tracker';
 
-/**
- * Clean, compact first-visit privacy & cookie consent popup.
- * - Exact Title: "Your Privacy Choices"
- * - Exact Message: "We use cookies to improve your experience. You can choose what to allow."
- * - Two equally prominent buttons: "Reject All" and "Accept All"
- * - Accessible Privacy link without cluttering the popup.
- * - Shows strictly when consent is required.
- */
 export function ConsentBanner() {
   const { consent, presentationMode, consentModalOpen, updateConsent } = useAppStore();
   const { config: adConfig, cmpVerified } = useAds();

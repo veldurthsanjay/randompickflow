@@ -816,7 +816,7 @@ const PUBLIC_ROUTES = [
     title: 'Seasonal Tools: Free Holiday, Christmas & New Year Pickers | RandomPickFlow',
     description:
       'Discover free seasonal online tools for Christmas 2026 and Happy New Year 2027. Includes Secret Santa generator, holiday wishes, greeting cards, resolution wheels, and live countdown timers.',
-    heading: 'Seasonal Online Tools',
+    heading: 'Seasonal Tools',
     summary:
       'Explore free, privacy-first holiday tools for Christmas 2026 and Happy New Year 2027.',
     intro:

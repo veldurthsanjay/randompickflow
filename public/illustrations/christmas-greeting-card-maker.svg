@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none">
+  <defs>
+    <linearGradient id="bg-card-maker" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#bg-card-maker)"/>
+  <!-- Framed Greeting Card -->
+  <g transform="translate(90, 24)">
+    <rect x="0" y="0" width="140" height="152" rx="10" fill="#991B1B" stroke="#F59E0B" stroke-width="3"/>
+    <rect x="8" y="8" width="124" height="136" rx="6" fill="#881337"/>
+    <!-- Photo slot -->
+    <rect x="25" y="24" width="90" height="65" rx="6" fill="#FFFFFF" fill-opacity="0.15" stroke="#F59E0B" stroke-width="1.5"/>
+    <circle cx="70" cy="50" r="14" fill="#F59E0B" fill-opacity="0.4"/>
+    <!-- Card Greeting Lines -->
+    <rect x="30" y="100" width="80" height="6" rx="3" fill="#FDE047"/>
+    <rect x="42" y="114" width="56" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+  </g>
+  <text x="50" y="110" font-size="22">✨</text>
+  <text x="250" y="110" font-size="22">🎁</text>
+</svg>

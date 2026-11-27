@@ -4,6 +4,7 @@ import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Download,
   Share2,
@@ -98,6 +99,7 @@ export function ChristmasGreetingCardPage() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const photoImgRef = useRef<HTMLImageElement | null>(null);
 
   const isSharedView = searchParams.has('to') || searchParams.has('msg');
 
@@ -127,7 +129,14 @@ export function ChristmasGreetingCardPage() {
     }
     const reader = new FileReader();
     reader.onload = (event) => {
-      setPhotoUrl(event.target?.result as string);
+      const dataUrl = event.target?.result as string;
+      setPhotoUrl(dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        photoImgRef.current = img;
+        renderCanvas();
+      };
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -180,47 +189,43 @@ export function ChristmasGreetingCardPage() {
     ctx.font = 'bold 52px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.fillText(`Dearest ${recipient || 'Friend'},`, width / 2, 210);
 
-    let contentStartY = 270;
+    const contentStartY = 270;
 
     // Render uploaded photo if available
-    if (photoUrl) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const frameW = 520;
-        const frameH = 400;
-        const frameX = (width - frameW) / 2;
-        const frameY = contentStartY;
+    if (photoImgRef.current) {
+      const img = photoImgRef.current;
+      const frameW = 520;
+      const frameH = 400;
+      const frameX = (width - frameW) / 2;
+      const frameY = contentStartY;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(frameX, frameY, frameW, frameH, 20);
-        ctx.clip();
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(frameX, frameY, frameW, frameH, 20);
+      ctx.clip();
 
-        // Draw scaled image centered
-        const aspect = img.width / img.height;
-        let drawW = frameW * photoZoom;
-        let drawH = drawW / aspect;
-        if (drawH < frameH * photoZoom) {
-          drawH = frameH * photoZoom;
-          drawW = drawH * aspect;
-        }
-        const drawX = frameX + (frameW - drawW) / 2;
-        const drawY = frameY + (frameH - drawH) / 2;
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        ctx.restore();
+      // Draw scaled image centered
+      const aspect = img.width / img.height;
+      let drawW = frameW * photoZoom;
+      let drawH = drawW / aspect;
+      if (drawH < frameH * photoZoom) {
+        drawH = frameH * photoZoom;
+        drawW = drawH * aspect;
+      }
+      const drawX = frameX + (frameW - drawW) / 2;
+      const drawY = frameY + (frameH - drawH) / 2;
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
 
-        // Photo border
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = currentTemplate.borderColor;
-        ctx.beginPath();
-        ctx.roundRect(frameX, frameY, frameW, frameH, 20);
-        ctx.stroke();
+      // Photo border
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = currentTemplate.borderColor;
+      ctx.beginPath();
+      ctx.roundRect(frameX, frameY, frameW, frameH, 20);
+      ctx.stroke();
 
-        // Continue rendering text below photo
-        renderTextAndFooter(frameY + frameH + 70);
-      };
-      img.src = photoUrl;
+      // Continue rendering text below photo
+      renderTextAndFooter(frameY + frameH + 70);
     } else {
       // No photo: decorative holiday illustration / ornament
       ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
@@ -287,6 +292,8 @@ export function ChristmasGreetingCardPage() {
     link.href = dataUrl;
     link.download = `christmas-card-2026-${recipient.toLowerCase().replace(/\s+/g, '-')}.${format}`;
     link.click();
+    soundEngine.unlock();
+    soundEngine.playSuccess();
 
     trackEvent('greeting_card_downloaded', {
       export_format: format,
@@ -308,6 +315,8 @@ export function ChristmasGreetingCardPage() {
           text: `${recipient}, here is a Christmas greeting card created especially for you!`,
           url: shareUrl,
         });
+        soundEngine.unlock();
+        soundEngine.playSuccess();
         trackEvent('greeting_shared', { share_method: 'web_share' });
         return;
       } catch (e) {
@@ -317,11 +326,15 @@ export function ChristmasGreetingCardPage() {
 
     navigator.clipboard.writeText(shareUrl);
     setCopiedLink(true);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedLink(false), 2500);
     trackEvent('greeting_shared', { share_method: 'clipboard' });
   };
 
   const handleWhatsAppShare = () => {
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     const shareUrl = `${window.location.origin}/christmas-greeting-card-maker?to=${encodeURIComponent(
       recipient
     )}&from=${encodeURIComponent(sender)}&msg=${encodeURIComponent(
@@ -330,6 +343,18 @@ export function ChristmasGreetingCardPage() {
     const text = `🎄 Merry Christmas, ${recipient}! I created a Christmas greeting card for you: ${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
     trackEvent('greeting_shared', { share_method: 'whatsapp' });
+  };
+
+  const handleResetCard = () => {
+    setRecipient('My Friend');
+    setSender('Me');
+    setMessage('Wishing you a Merry Christmas and a joyful holiday season!');
+    setSelectedTemplateId('traditional');
+    setPhotoUrl(null);
+    setPhotoZoom(1);
+    photoImgRef.current = null;
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -347,10 +372,10 @@ export function ChristmasGreetingCardPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
         {/* Recipient Welcome Alert if opened from shared link */}
         {isSharedView && (
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-red-600 to-emerald-600 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-red-600 to-emerald-600 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
             <div className="flex items-center gap-2">
               <Gift className="w-5 h-5 text-amber-300 shrink-0" />
               <p className="text-sm font-semibold">
@@ -366,20 +391,24 @@ export function ChristmasGreetingCardPage() {
           </div>
         )}
 
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Christmas 2026 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Christmas Greeting Card Maker
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Design custom Christmas cards online with photos, personalized names, and instant high-resolution download. Private in-browser processing.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Design custom Christmas cards online with photos, personalized names, and instant high-resolution download.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetCard}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Editor Grid */}

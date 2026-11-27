@@ -3,6 +3,7 @@ import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Download,
   Share2,
@@ -71,6 +72,7 @@ export function NewYearPhotoMakerPage() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const photoImgRef = useRef<HTMLImageElement | null>(null);
 
   const currentFrame =
     FRAMES.find((f) => f.id === selectedFrameId) || FRAMES[0];
@@ -84,10 +86,17 @@ export function NewYearPhotoMakerPage() {
     }
     const reader = new FileReader();
     reader.onload = (event) => {
-      setPhotoUrl(event.target?.result as string);
+      const dataUrl = event.target?.result as string;
+      setPhotoUrl(dataUrl);
       setZoom(1);
       setPanX(0);
       setPanY(0);
+      const img = new Image();
+      img.onload = () => {
+        photoImgRef.current = img;
+        renderCanvas();
+      };
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -125,34 +134,29 @@ export function NewYearPhotoMakerPage() {
     const photoAreaH = height - photoAreaY - (borderPadding + footerHeight);
 
     // Draw uploaded photo or placeholder inside photo area
-    if (photoUrl) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(photoAreaX, photoAreaY, photoAreaW, photoAreaH, 24);
-        ctx.clip();
+    if (photoImgRef.current) {
+      const img = photoImgRef.current;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(photoAreaX, photoAreaY, photoAreaW, photoAreaH, 24);
+      ctx.clip();
 
-        // Calculate aspect fit
-        const imgAspect = img.width / img.height;
-        const areaAspect = photoAreaW / photoAreaH;
-        let drawW = photoAreaW * zoom;
-        let drawH = drawW / imgAspect;
-        if (drawH < photoAreaH * zoom) {
-          drawH = photoAreaH * zoom;
-          drawW = drawH * imgAspect;
-        }
+      // Calculate aspect fit
+      const imgAspect = img.width / img.height;
+      let drawW = photoAreaW * zoom;
+      let drawH = drawW / imgAspect;
+      if (drawH < photoAreaH * zoom) {
+        drawH = photoAreaH * zoom;
+        drawW = drawH * imgAspect;
+      }
 
-        const drawX = photoAreaX + (photoAreaW - drawW) / 2 + panX;
-        const drawY = photoAreaY + (photoAreaH - drawH) / 2 + panY;
+      const drawX = photoAreaX + (photoAreaW - drawW) / 2 + panX;
+      const drawY = photoAreaY + (photoAreaH - drawH) / 2 + panY;
 
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        ctx.restore();
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
 
-        drawFrameDecorations();
-      };
-      img.src = photoUrl;
+      drawFrameDecorations();
     } else {
       // Placeholder photo area
       ctx.fillStyle = '#1E293B';
@@ -226,6 +230,8 @@ export function NewYearPhotoMakerPage() {
     link.href = dataUrl;
     link.download = `happy-new-year-2027-${authorName.toLowerCase().replace(/\s+/g, '-')}.${format}`;
     link.click();
+    soundEngine.unlock();
+    soundEngine.playSuccess();
 
     trackEvent('greeting_card_downloaded', {
       export_format: format,
@@ -241,6 +247,8 @@ export function NewYearPhotoMakerPage() {
           text: `${caption} — created on RandomPickFlow`,
           url: window.location.href,
         });
+        soundEngine.unlock();
+        soundEngine.playSuccess();
         trackEvent('greeting_shared', { share_method: 'web_share' });
         return;
       } catch (e) {
@@ -250,7 +258,23 @@ export function NewYearPhotoMakerPage() {
 
     navigator.clipboard.writeText(window.location.href);
     setCopiedLink(true);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  const handleResetPhoto = () => {
+    setPhotoUrl(null);
+    photoImgRef.current = null;
+    setAspectRatio('9:16');
+    setSelectedFrameId('gold-sparkler');
+    setZoom(1);
+    setPanX(0);
+    setPanY(0);
+    setCaption('Happy New Year 2027!');
+    setAuthorName('Alex');
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -267,21 +291,25 @@ export function NewYearPhotoMakerPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Happy New Year 2027 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              New Year Photo Maker 2027
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Add your photo into festive Happy New Year 2027 frames. Crop, position, personalize with your name, and download free for WhatsApp status and Instagram.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Add your photo into festive Happy New Year 2027 frames with custom captions and instant exports.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetPhoto}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Workspace Grid */}

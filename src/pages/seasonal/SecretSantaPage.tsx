@@ -3,6 +3,7 @@ import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Gift,
   Shuffle,
@@ -131,6 +132,8 @@ export function SecretSantaPage() {
     }
 
     setAssignments(finalMatches);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     trackEvent('secret_santa_generated', {
       entry_count: participants.length,
       tool_type: 'secret_santa',
@@ -159,6 +162,8 @@ export function SecretSantaPage() {
 
     navigator.clipboard.writeText(text);
     setCopied(true);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -182,6 +187,8 @@ export function SecretSantaPage() {
     link.href = url;
     link.download = `secret-santa-assignments-${new Date().toISOString().slice(0, 10)}.txt`;
     link.click();
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     URL.revokeObjectURL(url);
   };
 
@@ -200,22 +207,32 @@ export function SecretSantaPage() {
       />
 
       {/* Main Interactive Tool Workspace */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Header Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-          <div className="relative z-10 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Gift className="w-3.5 h-3.5" />
-              Christmas 2026 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Secret Santa Generator
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Header Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
               Fair, private Secret Santa matching with no registration, no email required, and custom exclusion rules.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setNamesText('Alice\nBob\nCharlie\nDiana\nEthan\nFiona');
+              setBudget('$25');
+              setExclusions([]);
+              setAssignments(null);
+              setRevealedIdx(null);
+              setErrorMsg(null);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Setup and Output Grid */}
@@ -429,7 +446,11 @@ export function SecretSantaPage() {
                             </span>
                             <button
                               type="button"
-                              onClick={() => setRevealedIdx(isRevealed ? null : idx)}
+                              onClick={() => {
+                                soundEngine.unlock();
+                                soundEngine.playCardFlip();
+                                setRevealedIdx(isRevealed ? null : idx);
+                              }}
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-red-600 transition-colors cursor-pointer"
                             >
                               {isRevealed ? (

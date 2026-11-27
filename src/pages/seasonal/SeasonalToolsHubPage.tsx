@@ -1,16 +1,7 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SEASONAL_EVENTS } from '../../config/seasonal';
-import {
-  Calendar,
-  Sparkles,
-  Gift,
-  PartyPopper,
-  ArrowRight,
-  ShieldCheck,
-  Check,
-  Globe,
-} from 'lucide-react';
 
 export function SeasonalToolsHubPage() {
   const seoTitle = 'Seasonal Tools: Free Holiday, Christmas & New Year Pickers | RandomPickFlow';
@@ -44,165 +35,103 @@ export function SeasonalToolsHubPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-12">
-        {/* Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-violet-900 via-purple-900 to-indigo-950 text-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-80 h-80 bg-violet-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="max-w-3xl relative z-10 space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-semibold text-violet-200">
-              <Calendar className="w-3.5 h-3.5 text-violet-300" />
-              Holiday &amp; Event Collections
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-balance">
-              Seasonal Online Tools
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
+        {/* Minimal Standard Header Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              Seasonal Tools
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-              Celebrate the holidays with fast, fair, and free seasonal pickers, generators, and countdowns. No sign-up required, 100% private in your browser.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Select a seasonal collection below to explore its tools.
             </p>
           </div>
         </div>
 
         {/* The Two Active Event Collections */}
-        <div className="space-y-6">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-50">
-              Active Festive Collections
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Select an upcoming holiday event below to explore its complete collection of specialized tools.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SEASONAL_EVENTS.map((event) => {
+            const illustrationSrc = `/illustrations/${event.id}.svg`;
+            return (
+              <Link
+                key={event.id}
+                to={event.path}
+                className="group flex flex-col h-full rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/75 overflow-hidden transition-all duration-200 hover:border-violet-400/90 dark:hover:border-violet-500/70 hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+              >
+                {/* 16:10 Ratio Illustration */}
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-50 dark:bg-slate-950/70 border-b border-slate-100 dark:border-slate-800/80">
+                  <img
+                    src={illustrationSrc}
+                    alt={`${event.name} collection preview`}
+                    width={320}
+                    height={200}
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {SEASONAL_EVENTS.map((event) => {
-              const isChristmas = event.id === 'christmas-2026';
-              return (
-                <div
-                  key={event.id}
-                  className={`rounded-3xl border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all hover:shadow-md ${
-                    isChristmas
-                      ? 'border-red-500/30 bg-gradient-to-br from-red-50/60 via-white to-emerald-50/40 dark:from-red-950/20 dark:via-slate-900 dark:to-emerald-950/20'
-                      : 'border-amber-500/30 bg-gradient-to-br from-amber-50/60 via-white to-violet-50/40 dark:from-amber-950/20 dark:via-slate-900 dark:to-violet-950/20'
-                  }`}
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
-                          isChristmas
-                            ? 'bg-red-100 dark:bg-red-950/80 text-red-700 dark:text-red-300'
-                            : 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300'
-                        }`}
-                      >
-                        {isChristmas ? <Gift className="w-3.5 h-3.5" /> : <PartyPopper className="w-3.5 h-3.5" />}
-                        {event.name}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-400">
-                        {event.tools.length} Tools Available
+                {/* Card Content */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                      <span>Upcoming Event</span>
+                      <span className="tabular-nums font-semibold text-violet-700 dark:text-violet-400">
+                        {event.tools.length} Tools
                       </span>
                     </div>
-
-                    <div>
-                      <h3 className="text-2xl font-black text-slate-900 dark:text-slate-100">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-violet-700 dark:group-hover:text-violet-400 transition-colors">
                         {event.name}
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                        {event.intro}
-                      </p>
+                      </h2>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 mt-0.5"
+                      />
                     </div>
-
-                    {/* Tools quick list */}
-                    <div className="space-y-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Included Tools:
-                      </h4>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        {event.tools.map((t) => (
-                          <li key={t.id}>
-                            <Link
-                              to={t.path}
-                              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 font-medium transition-colors"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-violet-600 dark:bg-violet-400 shrink-0" />
-                              <span className="truncate">{t.name}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800">
-                    <Link
-                      to={event.path}
-                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow transition-all ${
-                        isChristmas
-                          ? 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700'
-                          : 'bg-gradient-to-r from-amber-500 to-violet-600 hover:opacity-95'
-                      }`}
-                    >
-                      <span>Explore {event.name} Collection</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                      {event.intro}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Platform Guarantees */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-600" />
-            <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Local Browser Privacy
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Secret Santa rosters, family photos, and greeting messages stay private on your device.
+        {/* Visible, Meaningful Semantic SEO Content Below Workspace */}
+        <section className="pt-8 border-t border-slate-200/80 dark:border-slate-800/80 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              Free Holiday Random Pickers &amp; Party Generators
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              RandomPickFlow provides free seasonal generators and decision tools designed for festive celebrations. Whether you are coordinating a holiday gift exchange, writing multilingual greetings, customizing greeting cards, or hosting virtual party games, all calculations run in your web browser with zero registration required.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-2">
-            <Check className="w-5 h-5 text-violet-600" />
-            <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              No Accounts Required
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Zero registration or passwords. Access every tool instantly from phone, tablet, or desktop.
-            </p>
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              Frequently Asked Questions
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 p-4 space-y-1.5"
+                >
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    {faq.q}
+                  </h4>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-2">
-            <Globe className="w-5 h-5 text-amber-500" />
-            <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Fast Digital Sharing
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              One-click WhatsApp sharing, Web Share API, and high-resolution PNG downloads.
-            </p>
-          </div>
-        </div>
-
-        {/* FAQs */}
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-4">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Frequently Asked Questions
-          </h2>
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {faqs.map((f, i) => (
-              <div key={i} className="space-y-1.5">
-                <dt className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  {f.q}
-                </dt>
-                <dd className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {f.a}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
+        </section>
+      </section>
     </>
   );
 }

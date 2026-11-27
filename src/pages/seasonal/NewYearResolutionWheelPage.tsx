@@ -6,6 +6,7 @@ import { getSeasonalToolByPath } from '../../config/seasonal';
 import { NEW_YEAR_RESOLUTIONS } from '../../config/seasonalContent';
 import { useWheelStore } from '../../stores/useWheelStore';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { soundEngine } from '../../lib/sound/audio';
 import {
   Sparkles,
   Target,
@@ -16,6 +17,7 @@ import {
   Heart,
   TrendingUp,
   Brain,
+  RotateCcw,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -38,6 +40,8 @@ export function NewYearResolutionWheelPage() {
     }
 
     loadTemplate(`2027 Goals: ${category}`, goals, 'golden-luxury');
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     trackEvent('resolution_wheel_spin', {
       template_category: category,
       tool_type: 'resolution_wheel',
@@ -52,6 +56,8 @@ export function NewYearResolutionWheelPage() {
 
   const handleLockGoal = (goal: string) => {
     setLockedGoal(goal);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     confetti({
       particleCount: 40,
       spread: 70,
@@ -65,7 +71,18 @@ export function NewYearResolutionWheelPage() {
     const text = `🎯 My Official 2027 New Year Resolution:\n"${lockedGoal}"\n\nChosen on RandomPickFlow: https://randompickflow.online/new-year-resolution-wheel`;
     navigator.clipboard.writeText(text);
     setCopied(true);
+    soundEngine.unlock();
+    soundEngine.playSuccess();
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleResetResolutions = () => {
+    setSelectedCategory('All');
+    setLockedGoal(null);
+    const initialGoals = NEW_YEAR_RESOLUTIONS.flatMap((c) => c.goals.slice(0, 3));
+    loadTemplate('2027 Resolutions Wheel', initialGoals, 'golden-luxury');
+    soundEngine.unlock();
+    soundEngine.playSuccess();
   };
 
   return (
@@ -82,21 +99,25 @@ export function NewYearResolutionWheelPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white p-6 sm:p-8 shadow-lg mb-8 relative overflow-hidden">
-          <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Happy New Year 2027 Seasonal Tool
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              New Year Resolution Wheel 2027
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        {/* Minimal Standard Page Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              {tool.name}
             </h1>
-            <p className="mt-2 text-white/90 text-sm sm:text-base leading-relaxed">
-              Break resolution paralysis! Spin through curated goals across fitness, career, financial growth, and daily habits. Edit entries or lock in your 2027 ambition.
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Spin through curated goals across fitness, career, financial growth, and daily habits for 2027.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleResetResolutions}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
         </div>
 
         {/* Goal Category Fast Switcher */}
