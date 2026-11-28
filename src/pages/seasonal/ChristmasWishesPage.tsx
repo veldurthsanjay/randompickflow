@@ -6,6 +6,7 @@ import { getSeasonalToolByPath } from '../../config/seasonal';
 import { CHRISTMAS_WISHES, CHRISTMAS_WISH_LANGUAGES, SeasonalWish } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Sparkles,
   Shuffle,
@@ -89,12 +90,15 @@ export function ChristmasWishesPage() {
   };
 
   const handleCopy = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopiedId(null), 2000);
-    trackEvent('greeting_shared', { share_method: 'clipboard' });
+    copyToClipboard(text).then((ok) => {
+      if (ok) {
+        setCopiedId(id);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopiedId(null), 2000);
+        trackEvent('greeting_shared', { share_method: 'clipboard' });
+      }
+    });
   };
 
   const handleWhatsApp = (text: string) => {

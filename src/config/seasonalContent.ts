@@ -370,6 +370,19 @@ export const CHRISTMAS_WISH_LANGUAGES = [
   { code: 'de', name: 'Deutsch (German)' },
 ];
 
+export const NEW_YEAR_WISH_LANGUAGES = [
+  { code: 'all', name: 'All Languages' },
+  { code: 'en', name: 'English' },
+  { code: 'hi', name: 'हिन्दी (Hindi)' },
+  { code: 'te', name: 'తెలుగు (Telugu)' },
+  { code: 'ta', name: 'தமிழ் (Tamil)' },
+  { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'ml', name: 'മലയാളം (Malayalam)' },
+  { code: 'mr', name: 'मराठी (Marathi)' },
+  { code: 'bn', name: 'বাংলা (Bengali)' },
+  { code: 'es', name: 'Español (Spanish)' },
+];
+
 export const MULTILINGUAL_NEW_YEAR_WISHES: SeasonalWish[] = [
   // English
   {
@@ -749,6 +762,41 @@ export const CHRISTMAS_TRIVIA: PartyTriviaQuestion[] = [
     correctIndex: 0,
     explanation: 'Eggnog historically evolved from medieval British posset made with hot milk and eggs.',
   },
+  {
+    id: 'ct-6',
+    question: 'Which beverage company popularized the modern red-and-white look of Santa Claus in its 1930s advertisements?',
+    options: ['Pepsi', 'Coca-Cola', 'Dr Pepper', 'Schweppes'],
+    correctIndex: 1,
+    explanation: 'Artist Haddon Sundblom created the iconic, warm-hearted Santa in red for Coca-Cola starting in 1931.',
+  },
+  {
+    id: 'ct-7',
+    question: 'Which renowned scientist was born on Christmas Day in 1642 (Julian calendar)?',
+    options: ['Sir Isaac Newton', 'Galileo Galilei', 'Albert Einstein', 'Johannes Kepler'],
+    correctIndex: 0,
+    explanation: 'Sir Isaac Newton was born on December 25, 1642, in Woolsthorpe, England.',
+  },
+  {
+    id: 'ct-8',
+    question: 'In the classic 1983 movie "A Christmas Story", what gift does 9-year-old Ralphie Parker want most?',
+    options: ['A Red Ryder BB gun', 'A Schwinn bicycle', 'An electric Lionel train', 'A walkie-talkie set'],
+    correctIndex: 0,
+    explanation: 'Ralphie desperately wants a Red Ryder Carbine Action 200-shot Range Model air rifle.',
+  },
+  {
+    id: 'ct-9',
+    question: 'What are the three most traditional colors associated with Christmas?',
+    options: ['Red, Green & Gold', 'Silver, Blue & White', 'Purple, Orange & Black', 'Pink, Teal & Bronze'],
+    correctIndex: 0,
+    explanation: 'Red symbolizes the blood of Christ, green represents everlasting life, and gold represents royalty.',
+  },
+  {
+    id: 'ct-10',
+    question: 'Including Rudolph, how many reindeer pull Santa Claus’s sleigh in traditional holiday lore?',
+    options: ['7', '8', '9', '12'],
+    correctIndex: 2,
+    explanation: 'There are 8 original reindeer (Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen) plus Rudolph (total 9).',
+  },
 ];
 
 export const CHRISTMAS_PARTY_PROMPTS: PartyPrompt[] = [
@@ -904,6 +952,41 @@ export const NEW_YEAR_TRIVIA: PartyTriviaQuestion[] = [
     options: ['Exercising more & improving fitness', 'Learning a language', 'Quitting video games', 'Changing jobs'],
     correctIndex: 0,
     explanation: 'Surveys consistently show physical fitness and healthy eating are the world’s top New Year resolutions.',
+  },
+  {
+    id: 'nyt-6',
+    question: 'In Italy, what color clothing or undergarment is traditionally worn on New Year’s Eve for good luck and prosperity?',
+    options: ['Red', 'Yellow / Gold', 'Green', 'Pure White'],
+    correctIndex: 0,
+    explanation: 'Wearing red underwear on San Silvestro (New Year’s Eve) is a cherished Italian tradition to invite love and fortune.',
+  },
+  {
+    id: 'nyt-7',
+    question: 'In Japanese Buddhist temples, how many times does the temple bell ring on New Year’s Eve (Joya no Kane)?',
+    options: ['12 times', '108 times', '100 times', '365 times'],
+    correctIndex: 1,
+    explanation: 'The bell strikes 108 times, symbolizing cleansing the 108 earthly temptations and worldly desires (bonnō).',
+  },
+  {
+    id: 'nyt-8',
+    question: 'Which Roman deity with two faces (one looking backward, one forward) is the month of January named after?',
+    options: ['Janus', 'Jupiter', 'Mercury', 'Apollo'],
+    correctIndex: 0,
+    explanation: 'Janus is the ancient Roman god of beginnings, gates, transitions, time, duality, and doorways.',
+  },
+  {
+    id: 'nyt-9',
+    question: 'In Denmark, what peculiar friendly tradition is practiced on front doors on New Year’s Eve to symbolize affection and luck?',
+    options: ['Smashing old dishes and plates', 'Sprinkling salt', 'Tying red ribbons', 'Leaving warm bread'],
+    correctIndex: 0,
+    explanation: 'Danes save old crockery throughout the year to shatter them on neighbors’ and friends’ doorsteps for good fortune.',
+  },
+  {
+    id: 'nyt-10',
+    question: 'What spherical object drops at midnight in Times Square, New York City, covered in Waterford Crystal panels?',
+    options: ['The Times Square New Year’s Eve Ball', 'The Golden Apple', 'The Liberty Bell', 'The Midnight Compass'],
+    correctIndex: 0,
+    explanation: 'The 12-foot geodesic sphere weighing nearly 12,000 pounds descends 77 feet atop One Times Square at midnight.',
   },
 ];
 

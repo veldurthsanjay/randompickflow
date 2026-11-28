@@ -4,6 +4,7 @@ import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalTo
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Gift,
   Shuffle,
@@ -160,11 +161,14 @@ export function SecretSantaPage() {
       .filter(Boolean)
       .join('\n');
 
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopied(false), 2000);
+    copyToClipboard(text).then((ok) => {
+      if (ok) {
+        setCopied(true);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopied(false), 2000);
+      }
+    });
   };
 
   const downloadSummary = () => {

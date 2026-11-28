@@ -7,6 +7,7 @@ import { CHRISTMAS_GIFTS, GiftIdea } from '../../config/seasonalContent';
 import { useWheelStore } from '../../stores/useWheelStore';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Gift,
   DollarSign,
@@ -117,11 +118,14 @@ export function ChristmasGiftPickerPage() {
 
   const handleCopy = (gift: GiftIdea) => {
     const text = `🎁 Gift Idea: ${gift.title} (${formatPrice(gift.priceRange)})\n${gift.description}`;
-    navigator.clipboard.writeText(text);
-    setCopiedId(gift.id);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopiedId(null), 2000);
+    copyToClipboard(text).then((ok) => {
+      if (ok) {
+        setCopiedId(gift.id);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopiedId(null), 2000);
+      }
+    });
   };
 
   return (
@@ -305,51 +309,73 @@ export function ChristmasGiftPickerPage() {
             <span className="text-xs text-slate-500">Unbiased, non-sponsored recommendations</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredGifts.map((gift) => (
-              <div
-                key={gift.id}
-                className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-violet-400/90 dark:hover:border-violet-500/70 transition-all flex flex-col justify-between shadow-sm space-y-3"
+          {filteredGifts.length === 0 ? (
+            <div className="text-center py-12 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 p-8 space-y-3">
+              <Gift className="w-10 h-10 text-slate-400 mx-auto" />
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                No gift ideas found for this filter combination
+              </h4>
+              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                Try switching your budget tier or recipient to explore more curated gift recommendations.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedBudget('all');
+                  setSelectedRecipient('All');
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition-colors"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                      {gift.title}
-                    </h4>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 shrink-0">
-                      {formatPrice(gift.priceRange)}
-                    </span>
+                <span>Reset Filters</span>
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredGifts.map((gift) => (
+                <div
+                  key={gift.id}
+                  className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-violet-400/90 dark:hover:border-violet-500/70 transition-all flex flex-col justify-between shadow-sm space-y-3"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                        {gift.title}
+                      </h4>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 shrink-0">
+                        {formatPrice(gift.priceRange)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                      {gift.description}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                    {gift.description}
-                  </p>
-                </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-400 truncate max-w-[150px]">
-                    {gift.recipients.join(', ')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(gift)}
-                    className="inline-flex items-center gap-1 font-semibold text-violet-700 dark:text-violet-400 hover:underline cursor-pointer"
-                  >
-                    {copiedId === gift.id ? (
-                      <>
-                        <Check className="w-3 h-3 text-emerald-600" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="text-slate-400 truncate max-w-[150px]">
+                      {gift.recipients.join(', ')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(gift)}
+                      className="inline-flex items-center gap-1 font-semibold text-violet-700 dark:text-violet-400 hover:underline cursor-pointer"
+                    >
+                      {copiedId === gift.id ? (
+                        <>
+                          <Check className="w-3 h-3 text-emerald-600" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

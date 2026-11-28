@@ -4,6 +4,7 @@ import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalTo
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Download,
   Share2,
@@ -228,7 +229,12 @@ export function NewYearPhotoMakerPage() {
     const dataUrl = canvas.toDataURL(mime, 0.95);
     const link = document.createElement('a');
     link.href = dataUrl;
-    link.download = `happy-new-year-2027-${authorName.toLowerCase().replace(/\s+/g, '-')}.${format}`;
+    const safeName =
+      (authorName.trim() || 'greeting')
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/gi, '-')
+        .replace(/^-|-$/g, '') || 'photo';
+    link.download = `happy-new-year-2027-${safeName}.${format}`;
     link.click();
     soundEngine.unlock();
     soundEngine.playSuccess();
@@ -251,16 +257,22 @@ export function NewYearPhotoMakerPage() {
         soundEngine.playSuccess();
         trackEvent('greeting_shared', { share_method: 'web_share' });
         return;
-      } catch (e) {
+      } catch (e: unknown) {
+        if ((e as Error)?.name === 'AbortError') {
+          return;
+        }
         // Fallback
       }
     }
 
-    navigator.clipboard.writeText(window.location.href);
-    setCopiedLink(true);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopiedLink(false), 2000);
+    copyToClipboard(window.location.href).then((ok) => {
+      if (ok) {
+        setCopiedLink(true);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopiedLink(false), 2000);
+      }
+    });
   };
 
   const handleResetPhoto = () => {

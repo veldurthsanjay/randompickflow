@@ -7,6 +7,7 @@ import { NEW_YEAR_RESOLUTIONS } from '../../config/seasonalContent';
 import { useWheelStore } from '../../stores/useWheelStore';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Sparkles,
   Target,
@@ -69,11 +70,14 @@ export function NewYearResolutionWheelPage() {
   const copyGoalCard = () => {
     if (!lockedGoal) return;
     const text = `🎯 My Official 2027 New Year Resolution:\n"${lockedGoal}"\n\nChosen on RandomPickFlow: https://randompickflow.online/new-year-resolution-wheel`;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopied(false), 2000);
+    copyToClipboard(text).then((ok) => {
+      if (ok) {
+        setCopied(true);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopied(false), 2000);
+      }
+    });
   };
 
   const handleResetResolutions = () => {

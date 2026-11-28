@@ -3,9 +3,14 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
-import { MULTILINGUAL_NEW_YEAR_WISHES, SeasonalWish } from '../../config/seasonalContent';
+import {
+  MULTILINGUAL_NEW_YEAR_WISHES,
+  NEW_YEAR_WISH_LANGUAGES,
+  SeasonalWish,
+} from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Sparkles,
   Shuffle,
@@ -22,18 +27,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
-const LANGUAGES = [
-  { code: 'all', name: 'All Languages' },
-  { code: 'en', name: 'English' },
-  { code: 'hi', name: 'हिन्दी (Hindi)' },
-  { code: 'te', name: 'తెలుగు (Telugu)' },
-  { code: 'ta', name: 'தமிழ் (Tamil)' },
-  { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
-  { code: 'ml', name: 'മലയാളം (Malayalam)' },
-  { code: 'mr', name: 'मराठी (Marathi)' },
-  { code: 'bn', name: 'বাংলা (Bengali)' },
-  { code: 'es', name: 'Español (Spanish)' },
-];
+const LANGUAGES = NEW_YEAR_WISH_LANGUAGES;
 
 const CATEGORIES = [
   { key: 'all', label: 'All Tones' },
@@ -89,12 +83,15 @@ export function NewYearWishesPage() {
   };
 
   const handleCopy = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopiedId(null), 2000);
-    trackEvent('greeting_shared', { share_method: 'clipboard' });
+    copyToClipboard(text).then((ok) => {
+      if (ok) {
+        setCopiedId(id);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopiedId(null), 2000);
+        trackEvent('greeting_shared', { share_method: 'clipboard' });
+      }
+    });
   };
 
   const handleWhatsApp = (text: string) => {

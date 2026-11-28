@@ -5,6 +5,7 @@ import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalTo
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Download,
   Share2,
@@ -290,7 +291,12 @@ export function ChristmasGreetingCardPage() {
     const dataUrl = canvas.toDataURL(mime, 0.95);
     const link = document.createElement('a');
     link.href = dataUrl;
-    link.download = `christmas-card-2026-${recipient.toLowerCase().replace(/\s+/g, '-')}.${format}`;
+    const safeName =
+      (recipient.trim() || 'greeting')
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/gi, '-')
+        .replace(/^-|-$/g, '') || 'card';
+    link.download = `christmas-card-2026-${safeName}.${format}`;
     link.click();
     soundEngine.unlock();
     soundEngine.playSuccess();
@@ -319,17 +325,23 @@ export function ChristmasGreetingCardPage() {
         soundEngine.playSuccess();
         trackEvent('greeting_shared', { share_method: 'web_share' });
         return;
-      } catch (e) {
+      } catch (e: unknown) {
+        if ((e as Error)?.name === 'AbortError') {
+          return;
+        }
         // Fallback to clipboard
       }
     }
 
-    navigator.clipboard.writeText(shareUrl);
-    setCopiedLink(true);
-    soundEngine.unlock();
-    soundEngine.playSuccess();
-    setTimeout(() => setCopiedLink(false), 2500);
-    trackEvent('greeting_shared', { share_method: 'clipboard' });
+    copyToClipboard(shareUrl).then((ok) => {
+      if (ok) {
+        setCopiedLink(true);
+        soundEngine.unlock();
+        soundEngine.playSuccess();
+        setTimeout(() => setCopiedLink(false), 2500);
+        trackEvent('greeting_shared', { share_method: 'clipboard' });
+      }
+    });
   };
 
   const handleWhatsAppShare = () => {

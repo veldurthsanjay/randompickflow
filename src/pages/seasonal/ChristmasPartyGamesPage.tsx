@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
@@ -62,6 +62,13 @@ export function ChristmasPartyGamesPage() {
   // Party Wheel state
   const [wheelSelection, setWheelSelection] = useState<string | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
+  const spinIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (spinIntervalRef.current) clearInterval(spinIntervalRef.current);
+    };
+  }, []);
 
   // Charades timer countdown
   useEffect(() => {
@@ -136,13 +143,15 @@ export function ChristmasPartyGamesPage() {
     soundEngine.unlock();
 
     let counter = 0;
-    const interval = setInterval(() => {
+    if (spinIntervalRef.current) clearInterval(spinIntervalRef.current);
+    spinIntervalRef.current = setInterval(() => {
       const temp = WHEEL_OPTIONS[Math.floor(Math.random() * WHEEL_OPTIONS.length)];
       setWheelSelection(temp);
       soundEngine.playTick(0.7);
       counter++;
       if (counter > 15) {
-        clearInterval(interval);
+        if (spinIntervalRef.current) clearInterval(spinIntervalRef.current);
+        spinIntervalRef.current = null;
         const finalPick = WHEEL_OPTIONS[Math.floor(Math.random() * WHEEL_OPTIONS.length)];
         setWheelSelection(finalPick);
         setIsSpinning(false);

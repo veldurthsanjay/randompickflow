@@ -3,6 +3,7 @@ import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
 import { trackEvent } from '../../lib/analytics/tracker';
+import { copyToClipboard } from '../../lib/export/exporter';
 import {
   Clock,
   Maximize2,
@@ -98,16 +99,30 @@ export function NewYearCountdownPage() {
   const handleShare = () => {
     const url = window.location.href;
     if (navigator.share) {
-      navigator.share({
-        title: 'New Year Countdown 2027 Clock',
-        text: `Count down to 2027 with me! Only ${timeLeft.days} days and ${timeLeft.hours} hours left!`,
-        url,
-      }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      navigator
+        .share({
+          title: 'New Year Countdown 2027 Clock',
+          text: `Count down to 2027 with me! Only ${timeLeft.days} days and ${timeLeft.hours} hours left!`,
+          url,
+        })
+        .catch((e: unknown) => {
+          if ((e as Error)?.name === 'AbortError') return;
+          copyToClipboard(url).then((ok) => {
+            if (ok) {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }
+          });
+        });
+      return;
     }
+
+    copyToClipboard(url).then((ok) => {
+      if (ok) {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    });
     trackEvent('countdown_viewed', { tool_type: 'new_year_countdown' });
   };
 
