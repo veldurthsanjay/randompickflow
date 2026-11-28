@@ -431,7 +431,7 @@ export function NewYearWishesWithNamePage() {
                 <button
                   type="button"
                   onClick={() => handleDownload('png')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-violet-600 hover:opacity-95 shadow transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Card (PNG)</span>
@@ -449,7 +449,7 @@ export function NewYearWishesWithNamePage() {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-xs cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>

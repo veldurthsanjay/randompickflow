@@ -224,10 +224,10 @@ export function NewYearPartyGamesPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveMode(tab.id as GameMode)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                   isActive
-                    ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                    ? 'border-violet-600 bg-violet-600 text-white shadow-sm'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-violet-400 dark:hover:border-violet-500'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -307,7 +307,7 @@ export function NewYearPartyGamesPage() {
                   <button
                     type="button"
                     onClick={handleNextTrivia}
-                    className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-slate-900 text-xs font-bold hover:bg-amber-600 transition-colors cursor-pointer"
+                    className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-violet-600 text-white text-xs font-semibold hover:bg-violet-700 transition-colors cursor-pointer shadow-xs"
                   >
                     <span>Next Trivia Question</span>
                   </button>
@@ -325,10 +325,10 @@ export function NewYearPartyGamesPage() {
                     key={filter}
                     type="button"
                     onClick={() => setPromptFilter(filter)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-all cursor-pointer ${
                       promptFilter === filter
-                        ? 'border-amber-500 bg-amber-500 text-slate-900 font-bold'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                        ? 'border-violet-600 bg-violet-600 text-white'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-violet-400'
                     }`}
                   >
                     {filter}
@@ -354,7 +354,7 @@ export function NewYearPartyGamesPage() {
               <button
                 type="button"
                 onClick={handleDrawPrompt}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-violet-600 text-white font-bold text-xs sm:text-sm hover:opacity-95 shadow transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-violet-600 text-white font-semibold text-xs sm:text-sm hover:bg-violet-700 shadow-sm transition-all cursor-pointer"
               >
                 <Shuffle className="w-4 h-4" />
                 <span>Draw Next Card</span>
@@ -415,7 +415,7 @@ export function NewYearPartyGamesPage() {
                 <button
                   type="button"
                   onClick={handleNextChallenge}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline cursor-pointer"
                 >
                   <Shuffle className="w-3.5 h-3.5" />
                   <span>Next Challenge</span>
@@ -427,11 +427,11 @@ export function NewYearPartyGamesPage() {
           {/* Mode 4: Party Wheel */}
           {activeMode === 'wheel' && (
             <div className="max-w-xl mx-auto w-full text-center space-y-6">
-              <div className="p-8 rounded-2xl border-2 border-amber-500/40 bg-gradient-to-br from-amber-50/50 via-white to-violet-50/40 dark:from-amber-950/30 dark:via-slate-900 dark:to-violet-950/20 shadow-sm min-h-[220px] flex flex-col justify-center items-center space-y-3">
-                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold">
+              <div className="p-8 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50/40 via-white to-slate-50 dark:from-violet-950/20 dark:via-slate-900 dark:to-slate-950 shadow-sm min-h-[220px] flex flex-col justify-center items-center space-y-3">
+                <span className="inline-block px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-semibold">
                   2027 NYE Party Wheel
                 </span>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 max-w-md">
+                <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 max-w-md">
                   {wheelSelection || 'Spin for a New Year dare, toast, or dance challenge!'}
                 </p>
               </div>
@@ -440,7 +440,7 @@ export function NewYearPartyGamesPage() {
                 type="button"
                 disabled={isSpinning}
                 onClick={handleSpinWheel}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-violet-600 to-indigo-900 text-white font-extrabold text-sm sm:text-base hover:opacity-95 shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-violet-600 text-white font-semibold text-sm sm:text-base hover:bg-violet-700 shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isSpinning ? 'Spinning...' : 'Spin NYE Party Wheel'}</span>

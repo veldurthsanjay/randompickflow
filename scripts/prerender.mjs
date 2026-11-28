@@ -865,7 +865,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-2026',
-    title: 'Christmas 2026: Secret Santa, Wishes, Card Maker & Countdown | RandomPickFlow',
+    title: 'Christmas 2026: Wishes, Gifts, Secret Santa & Free Tools | RandomPickFlow',
     description:
       'Celebrate Christmas 2026 with free online tools. Includes our Secret Santa generator, personalized Christmas wishes, greeting card maker, gift ideas, games, and live countdown.',
     heading: 'Christmas 2026 Tools',
@@ -903,7 +903,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/secret-santa-generator',
-    title: 'Secret Santa Generator: Free Online Secret Santa Picker & Draw | RandomPickFlow',
+    title: 'Free Secret Santa Generator – Draw Names Online | RandomPickFlow',
     description:
       'Free online Secret Santa generator with exclusion rules and no email required. Draw names for Christmas gift exchanges with instant private reveal and fair matching.',
     heading: 'Secret Santa Generator',
@@ -943,7 +943,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-wishes-generator',
-    title: 'Christmas Wishes Generator: Merry Christmas Wishes, Messages & Quotes 2026 | RandomPickFlow',
+    title: 'Merry Christmas 2026 Wishes & Messages Generator | RandomPickFlow',
     description:
       'Generate meaningful Merry Christmas wishes for 2026. Browse heartfelt, funny, romantic, and professional Christmas messages, quotes, WhatsApp status, and greetings.',
     heading: 'Christmas Wishes Generator',
@@ -982,7 +982,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-greeting-card-maker',
-    title: 'Christmas Greeting Card Maker: Free Merry Christmas Card Generator 2026 | RandomPickFlow',
+    title: 'Free Christmas Card Maker 2026 – Personalize & Download | RandomPickFlow',
     description:
       'Design free Merry Christmas 2026 greeting cards online. Add your photo, custom festive text, choose premium holiday templates, and download high-resolution PNG or JPEG.',
     heading: 'Christmas Greeting Card Maker',
@@ -1022,7 +1022,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-countdown',
-    title: 'Christmas Countdown 2026: Live Days Till Christmas Clock | RandomPickFlow',
+    title: 'Christmas Countdown 2026 – Days Until Christmas | RandomPickFlow',
     description:
       'Track how many days, hours, minutes, and seconds until Christmas Day 2026. Live interactive Christmas countdown timer with local timezones, fullscreen mode, and holiday snow.',
     heading: 'Christmas Countdown 2026',
@@ -1062,7 +1062,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-gift-picker',
-    title: 'Christmas Gift Picker: Free Random Christmas Gift Ideas & Wheel | RandomPickFlow',
+    title: 'Christmas Gift Ideas 2026 – Free Gift Picker | RandomPickFlow',
     description:
       'Find the perfect holiday presents with our free Christmas gift picker and gift wheel. Filter gift ideas by budget, age, and recipient for Secret Santa, family, and colleagues.',
     heading: 'Christmas Gift Picker',
@@ -1101,7 +1101,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-party-games',
-    title: 'Christmas Party Games: Holiday Trivia, Charades & Party Wheel | RandomPickFlow',
+    title: 'Christmas Party Games 2026 – Free Random Game Picker | RandomPickFlow',
     description:
       'Play free online Christmas party games for family gatherings and office parties. Features Christmas trivia, holiday truth or dare, charades, challenges, and interactive party wheels.',
     heading: 'Christmas Party Games',

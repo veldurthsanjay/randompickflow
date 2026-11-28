@@ -126,10 +126,9 @@ export function Header() {
   if (presentationMode) return null;
 
   const navLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${
-      active
-        ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
-        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70'
+    `inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${active
+      ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
+      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70'
     }`;
 
   return (
@@ -177,9 +176,8 @@ export function Header() {
                 role="menu"
                 aria-label="All picker tools"
                 onKeyDown={handleMenuKeyDown}
-                className={`absolute ${
-                  alignRight ? 'right-0' : 'left-0'
-                } mt-2 w-[430px] max-w-[calc(100vw-2rem)] max-h-[min(26rem,calc(100dvh-5.5rem))] overflow-y-auto overscroll-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-2 z-50`}
+                className={`absolute ${alignRight ? 'right-0' : 'left-0'
+                  } mt-2 w-[430px] max-w-[calc(100vw-2rem)] max-h-[min(26rem,calc(100dvh-5.5rem))] overflow-y-auto overscroll-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-2 z-50`}
               >
                 <div className="grid grid-cols-2 gap-1">
                   {TOOLS.map((tool, idx) => {
@@ -193,11 +191,10 @@ export function Header() {
                         role="menuitem"
                         to={tool.path}
                         aria-current={active ? 'page' : undefined}
-                        className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${
-                          active
+                        className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${active
                             ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                             : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white'
-                        }`}
+                          }`}
                       >
                         <span className="truncate">{tool.name}</span>
                         {active && <Check className="w-3.5 h-3.5 shrink-0 text-violet-600 dark:text-violet-400" />}
@@ -222,7 +219,6 @@ export function Header() {
             aria-current={isSeasonalActive ? 'page' : undefined}
             className={navLinkClass(isSeasonalActive)}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>Seasonal Tools</span>
           </Link>
 
@@ -277,11 +273,10 @@ export function Header() {
             <Link
               to="/"
               aria-current={isHomeActive ? 'page' : undefined}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition-colors ${
-                isHomeActive
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition-colors ${isHomeActive
                   ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                   : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+                }`}
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
@@ -289,22 +284,20 @@ export function Header() {
             <Link
               to="/templates"
               aria-current={isTemplatesActive ? 'page' : undefined}
-              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${
-                isTemplatesActive
+              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${isTemplatesActive
                   ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                   : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+                }`}
             >
               Templates
             </Link>
             <Link
               to="/seasonal-tools"
               aria-current={isSeasonalActive ? 'page' : undefined}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${
-                isSeasonalActive
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${isSeasonalActive
                   ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold'
                   : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+                }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Seasonal Tools</span>
@@ -312,22 +305,20 @@ export function Header() {
             <Link
               to="/pickflow"
               aria-current={isPickFlowActive ? 'page' : undefined}
-              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${
-                isPickFlowActive
+              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${isPickFlowActive
                   ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                   : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+                }`}
             >
               PickFlow
             </Link>
             <Link
               to="/saved-wheels"
               aria-current={isSavedActive ? 'page' : undefined}
-              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${
-                isSavedActive
+              className={`px-3 py-2 text-center text-sm font-medium rounded-lg border transition-colors ${isSavedActive
                   ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                   : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+                }`}
             >
               Saved Wheels
             </Link>
@@ -343,11 +334,10 @@ export function Header() {
                     key={tool.id}
                     to={tool.path}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center justify-between gap-1.5 px-3 py-2 text-xs rounded-lg transition-colors ${
-                      active
+                    className={`flex items-center justify-between gap-1.5 px-3 py-2 text-xs rounded-lg transition-colors ${active
                         ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-semibold'
                         : 'text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
-                    }`}
+                      }`}
                   >
                     <span className="truncate">{tool.name}</span>
                     {active && <Check className="w-3 h-3 shrink-0" />}

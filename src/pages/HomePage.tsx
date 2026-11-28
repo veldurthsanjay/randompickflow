@@ -182,11 +182,11 @@ export function HomePage() {
             aria-label="Seasonal Tools Suite"
             className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-12"
           >
-            <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-500/10 via-amber-500/10 to-violet-500/10 dark:from-red-950/30 dark:via-amber-950/20 dark:to-violet-950/30 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
+            <div className="rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-r from-violet-50/70 via-white to-purple-50/60 dark:from-violet-950/30 dark:via-slate-900 dark:to-purple-950/20 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
               <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>New Seasonal Tools</span>
+                  <span>Seasonal Tools</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
                   Celebrate the Holidays: Christmas 2026 &amp; Happy New Year 2027
@@ -198,7 +198,7 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   to="/seasonal-tools"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
                 >
                   <span>Explore Seasonal Tools</span>
                   <ArrowRight className="w-4 h-4" />

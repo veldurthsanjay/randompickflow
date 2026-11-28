@@ -427,7 +427,7 @@ export function NewYearPhotoMakerPage() {
                       step={0.05}
                       value={zoom}
                       onChange={(e) => setZoom(parseFloat(e.target.value))}
-                      className="w-full accent-amber-500"
+                      className="w-full accent-violet-600"
                     />
                     <ZoomIn className="w-4 h-4 text-slate-400" />
                   </div>
@@ -445,7 +445,7 @@ export function NewYearPhotoMakerPage() {
                     value={caption}
                     onChange={(e) => setCaption(e.target.value)}
                     placeholder="Happy New Year 2027!"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -457,7 +457,7 @@ export function NewYearPhotoMakerPage() {
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="Your Name"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -486,7 +486,7 @@ export function NewYearPhotoMakerPage() {
                 <button
                   type="button"
                   onClick={() => handleDownload('png')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-violet-600 hover:opacity-95 shadow transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Photo (PNG)</span>

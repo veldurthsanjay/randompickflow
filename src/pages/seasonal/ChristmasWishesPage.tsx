@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
-import { CHRISTMAS_WISHES, SeasonalWish } from '../../config/seasonalContent';
+import { CHRISTMAS_WISHES, CHRISTMAS_WISH_LANGUAGES, SeasonalWish } from '../../config/seasonalContent';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
 import {
@@ -44,6 +44,7 @@ const RELATIONSHIPS = [
 
 export function ChristmasWishesPage() {
   const tool = getSeasonalToolByPath('/christmas-wishes-generator')!;
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState<SeasonalWish['category']>('heartfelt');
   const [selectedRel, setSelectedRel] = useState('all');
   const [recipientName, setRecipientName] = useState('Alex');
@@ -51,13 +52,15 @@ export function ChristmasWishesPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const filteredWishes = useMemo(() => {
-    return CHRISTMAS_WISHES.filter((w) => {
-      const matchCat = w.category === selectedCategory;
+    const list = CHRISTMAS_WISHES.filter((w) => {
+      const matchLang = selectedLanguage === 'all' || w.language === selectedLanguage;
+      const matchCat = selectedLanguage !== 'all' || w.category === selectedCategory;
       const matchRel =
         selectedRel === 'all' || w.relationship === selectedRel || w.relationship === 'general';
-      return matchCat && matchRel;
+      return matchLang && matchCat && matchRel;
     });
-  }, [selectedCategory, selectedRel]);
+    return list.length > 0 ? list : CHRISTMAS_WISHES;
+  }, [selectedCategory, selectedRel, selectedLanguage]);
 
   const [activeWishIndex, setActiveWishIndex] = useState(0);
 
@@ -103,6 +106,7 @@ export function ChristmasWishesPage() {
   };
 
   const handleReset = () => {
+    setSelectedLanguage('all');
     setSelectedCategory('heartfelt');
     setSelectedRel('all');
     setRecipientName('Alex');
@@ -154,7 +158,7 @@ export function ChristmasWishesPage() {
           <div className="lg:col-span-4 space-y-6">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-5">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                <Filter className="w-4 h-4 text-red-600 dark:text-red-400" />
+                <Filter className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                 <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   Wish Personalization &amp; Style
                 </h2>
@@ -171,7 +175,7 @@ export function ChristmasWishesPage() {
                     value={recipientName}
                     onChange={(e) => setRecipientName(e.target.value)}
                     placeholder="Friend's Name"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -183,9 +187,30 @@ export function ChristmasWishesPage() {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Your Name"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
+              </div>
+
+              {/* Language Selector */}
+              <div>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                  Language
+                </label>
+                <select
+                  value={selectedLanguage}
+                  onChange={(e) => {
+                    setSelectedLanguage(e.target.value);
+                    setActiveWishIndex(0);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
+                >
+                  {CHRISTMAS_WISH_LANGUAGES.map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.name}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Recipient Relationship */}
@@ -199,7 +224,7 @@ export function ChristmasWishesPage() {
                     setSelectedRel(e.target.value);
                     setActiveWishIndex(0);
                   }}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                 >
                   {RELATIONSHIPS.map((rel) => (
                     <option key={rel.key} value={rel.key}>
@@ -228,7 +253,7 @@ export function ChristmasWishesPage() {
                         }}
                         className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border text-left transition-all ${
                           isActive
-                            ? 'border-red-600 bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 font-bold'
+                            ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-bold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
                         }`}
                       >
@@ -244,7 +269,7 @@ export function ChristmasWishesPage() {
               <button
                 type="button"
                 onClick={handleRandomWish}
-                className="w-full py-2.5 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow transition-all flex items-center justify-center gap-2 cursor-pointer text-xs"
+                className="w-full py-2.5 px-4 rounded-xl font-bold text-white bg-violet-600 hover:bg-violet-700 shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer text-xs"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 <span>Next Random Wish</span>
@@ -255,20 +280,27 @@ export function ChristmasWishesPage() {
           {/* Featured Wish & Card Preview */}
           <div className="lg:col-span-8 space-y-6">
             {/* Primary Featured Card */}
-            <div className="rounded-2xl border-2 border-red-500/20 bg-gradient-to-br from-red-50/70 via-white to-emerald-50/40 dark:from-red-950/30 dark:via-slate-900 dark:to-emerald-950/20 p-6 sm:p-8 shadow-sm flex flex-col justify-between min-h-[340px]">
+            <div className="rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50/40 via-white to-slate-50 dark:from-violet-950/20 dark:via-slate-900 dark:to-slate-950 p-6 sm:p-8 shadow-sm flex flex-col justify-between min-h-[340px]">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300">
-                    <Sparkles className="w-3 h-3" />
-                    Merry Christmas 2026
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300">
+                      <Sparkles className="w-3 h-3" />
+                      Merry Christmas 2026
+                    </span>
+                    {currentWish.languageName && currentWish.language !== 'en' && (
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                        {currentWish.languageName}
+                      </span>
+                    )}
+                  </div>
                   <span className="text-xs text-slate-400">
                     Wish {(activeWishIndex % (filteredWishes.length || 1)) + 1} of{' '}
                     {filteredWishes.length || 1}
                   </span>
                 </div>
 
-                <blockquote className="text-lg sm:text-xl font-medium text-slate-900 dark:text-slate-100 leading-relaxed italic border-l-4 border-red-500 pl-4 py-1">
+                <blockquote className="text-lg sm:text-xl font-medium text-slate-900 dark:text-slate-100 leading-relaxed italic border-l-4 border-violet-600 pl-4 py-1">
                   "{formattedCurrentText}"
                 </blockquote>
               </div>
@@ -297,7 +329,7 @@ export function ChristmasWishesPage() {
                   <button
                     type="button"
                     onClick={() => handleWhatsApp(formattedCurrentText)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-sm cursor-pointer"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -310,7 +342,7 @@ export function ChristmasWishesPage() {
                   )}&from=${encodeURIComponent(senderName)}&msg=${encodeURIComponent(
                     formattedCurrentText
                   )}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-red-600 dark:text-red-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline"
                 >
                   <span>Design Matching Greeting Card</span>
                   <ArrowRight className="w-3.5 h-3.5" />

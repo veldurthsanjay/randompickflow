@@ -134,8 +134,8 @@ export function NewYearResolutionWheelPage() {
                   onClick={() => loadResolutions(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 font-bold'
-                      : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                      ? 'border-violet-600 bg-violet-600 text-white'
+                      : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-400 dark:hover:border-violet-500'
                   }`}
                 >
                   {cat}
@@ -145,9 +145,9 @@ export function NewYearResolutionWheelPage() {
           </div>
 
           {lockedGoal && (
-            <div className="p-3 rounded-xl border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/30 flex items-center gap-3">
+            <div className="p-3 rounded-xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50/50 via-white to-slate-50 dark:from-violet-950/30 dark:via-slate-900 dark:to-slate-950 flex items-center gap-3">
               <div className="text-xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400 block">
                   Locked Resolution
                 </span>
                 <span className="font-semibold text-slate-900 dark:text-slate-100 line-clamp-1">
@@ -157,7 +157,7 @@ export function NewYearResolutionWheelPage() {
               <button
                 type="button"
                 onClick={copyGoalCard}
-                className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-violet-600 text-white text-xs font-semibold hover:bg-violet-700 transition-colors shrink-0 shadow-xs cursor-pointer"
               >
                 {copied ? 'Copied' : 'Share'}
               </button>

@@ -418,7 +418,7 @@ export function ChristmasGreetingCardPage() {
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-red-600" />
+                  <Palette className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                   <span>Card Customization</span>
                 </h2>
                 <button
@@ -449,8 +449,8 @@ export function ChristmasGreetingCardPage() {
                       onClick={() => setSelectedTemplateId(tpl.id)}
                       className={`p-2.5 rounded-xl border text-xs font-semibold text-left transition-all ${
                         selectedTemplateId === tpl.id
-                          ? 'border-red-600 ring-2 ring-red-500/30 font-bold'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                          ? 'border-violet-600 ring-2 ring-violet-500/30 font-semibold'
+                          : 'border-slate-200 dark:border-slate-700 hover:border-violet-300'
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -476,7 +476,7 @@ export function ChristmasGreetingCardPage() {
                     value={recipient}
                     onChange={(e) => setRecipient(e.target.value)}
                     placeholder="Recipient's Name"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -488,7 +488,7 @@ export function ChristmasGreetingCardPage() {
                     value={sender}
                     onChange={(e) => setSender(e.target.value)}
                     placeholder="Your Name"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export function ChristmasGreetingCardPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Type your warm Christmas message..."
-                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                 />
               </div>
 
@@ -511,14 +511,14 @@ export function ChristmasGreetingCardPage() {
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <ImageIcon className="w-3.5 h-3.5 text-red-600" />
+                    <ImageIcon className="w-3.5 h-3.5 text-violet-600" />
                     <span>Include a Photo (Optional)</span>
                   </label>
                   {photoUrl && (
                     <button
                       type="button"
                       onClick={() => setPhotoUrl(null)}
-                      className="text-[11px] text-red-600 hover:underline"
+                      className="text-[11px] text-violet-600 hover:underline"
                     >
                       Remove Photo
                     </button>
@@ -537,7 +537,7 @@ export function ChristmasGreetingCardPage() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full py-2.5 px-3 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-red-500 hover:text-red-600 transition-colors flex items-center justify-center gap-2 cursor-pointer bg-slate-50 dark:bg-slate-800/40"
+                      className="w-full py-2.5 px-3 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-violet-500 hover:text-violet-600 transition-colors flex items-center justify-center gap-2 cursor-pointer bg-slate-50 dark:bg-slate-800/40"
                     >
                       <ImageIcon className="w-4 h-4" />
                       <span>Upload Family or Holiday Picture</span>
@@ -581,7 +581,7 @@ export function ChristmasGreetingCardPage() {
                 <button
                   type="button"
                   onClick={() => handleDownload('png')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Card (PNG)</span>
@@ -599,7 +599,7 @@ export function ChristmasGreetingCardPage() {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-xs cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>

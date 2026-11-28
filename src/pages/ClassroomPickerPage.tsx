@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BookOpen,
   Maximize2,
@@ -7,6 +8,7 @@ import {
   RotateCcw,
   Scale,
   Shuffle,
+  Sparkles,
   Trash2,
   Users,
 } from 'lucide-react';
@@ -697,6 +699,33 @@ export function ClassroomPickerPage() {
           </>
         )}
       </section>
+
+      {!presentationMode && (
+        <section aria-label="Holiday seasonal classroom activities" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="rounded-xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-r from-violet-50/70 via-white to-purple-50/60 dark:from-violet-950/30 dark:via-slate-900 dark:to-transparent p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm shadow-xs">
+            <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
+              <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
+              <span>
+                <strong>Planning holiday classroom activities?</strong> Engage students with free Christmas party trivia, games, and live countdowns.
+              </span>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                to="/christmas-party-games"
+                className="font-semibold text-violet-700 dark:text-violet-400 hover:underline"
+              >
+                Christmas Party Games &rarr;
+              </Link>
+              <Link
+                to="/christmas-countdown"
+                className="font-semibold text-violet-700 dark:text-violet-400 hover:underline"
+              >
+                Holiday Countdown &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {!presentationMode && <ToolContentSection tool={tool} />}
     </>

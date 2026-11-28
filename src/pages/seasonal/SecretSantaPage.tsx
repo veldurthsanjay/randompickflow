@@ -246,7 +246,7 @@ export function SecretSantaPage() {
                   htmlFor="participants-input"
                   className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2"
                 >
-                  <Users className="w-4 h-4 text-red-600 dark:text-red-400" />
+                  <Users className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                   <span>Participants ({participants.length})</span>
                 </label>
                 <span className="text-xs text-slate-500">One per line or comma-separated</span>
@@ -300,7 +300,7 @@ export function SecretSantaPage() {
                     type="button"
                     onClick={addExclusion}
                     disabled={participants.length < 2}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline disabled:opacity-50"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline disabled:opacity-50"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add rule
@@ -351,7 +351,7 @@ export function SecretSantaPage() {
               <button
                 type="button"
                 onClick={handleDraw}
-                className="w-full py-3 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl font-bold text-white bg-violet-600 hover:bg-violet-700 shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Shuffle className="w-4 h-4" />
                 <span>Draw Secret Santa Matches</span>
@@ -415,7 +415,7 @@ export function SecretSantaPage() {
                 {/* Assignments List */}
                 {!assignments ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center space-y-3">
-                    <div className="w-14 h-14 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center">
                       <Gift className="w-7 h-7" />
                     </div>
                     <div className="max-w-sm">
@@ -436,7 +436,7 @@ export function SecretSantaPage() {
                           key={idx}
                           className={`p-4 rounded-xl border transition-all ${
                             isRevealed
-                              ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 shadow-sm'
+                              ? 'border-violet-500 bg-violet-50/60 dark:bg-violet-950/40 shadow-sm'
                               : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50'
                           }`}
                         >
@@ -451,7 +451,7 @@ export function SecretSantaPage() {
                                 soundEngine.playCardFlip();
                                 setRevealedIdx(isRevealed ? null : idx);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-red-600 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-violet-600 transition-colors cursor-pointer"
                             >
                               {isRevealed ? (
                                 <>
@@ -469,8 +469,8 @@ export function SecretSantaPage() {
 
                           <div className="mt-2 text-xs">
                             {isRevealed ? (
-                              <p className="text-emerald-800 dark:text-emerald-300 font-semibold flex items-center gap-1.5">
-                                <Gift className="w-3.5 h-3.5 text-emerald-600" />
+                              <p className="text-violet-800 dark:text-violet-300 font-semibold flex items-center gap-1.5">
+                                <Gift className="w-3.5 h-3.5 text-violet-600" />
                                 <span>Gives to: <strong>{match.receiver}</strong></span>
                               </p>
                             ) : (

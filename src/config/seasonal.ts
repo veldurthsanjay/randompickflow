@@ -45,7 +45,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/secret-santa-generator',
     badge: 'Christmas 2026',
     tagline: 'Private, fair Secret Santa name drawings with custom exclusions and zero registration.',
-    seoTitle: 'Secret Santa Generator: Free Online Secret Santa Picker & Draw | RandomPickFlow',
+    seoTitle: 'Free Secret Santa Generator – Draw Names Online | RandomPickFlow',
     seoDescription:
       'Free online Secret Santa generator with exclusion rules and no email required. Draw names for Christmas gift exchanges with instant private reveal and fair matching.',
     h1: 'Secret Santa Generator',
@@ -120,7 +120,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-wishes-generator',
     badge: 'Christmas 2026',
     tagline: 'Heartfelt, funny, and professional Christmas wishes and messages for every loved one.',
-    seoTitle: 'Christmas Wishes Generator: Merry Christmas Wishes, Messages & Quotes 2026 | RandomPickFlow',
+    seoTitle: 'Merry Christmas 2026 Wishes & Messages Generator | RandomPickFlow',
     seoDescription:
       'Generate meaningful Merry Christmas wishes for 2026. Browse heartfelt, funny, romantic, and professional Christmas messages, quotes, WhatsApp status, and greetings.',
     h1: 'Christmas Wishes Generator',
@@ -190,7 +190,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-greeting-card-maker',
     badge: 'Christmas 2026',
     tagline: 'Create custom Christmas 2026 greeting cards with photo upload, festive fonts, and instant export.',
-    seoTitle: 'Christmas Greeting Card Maker: Free Merry Christmas Card Generator 2026 | RandomPickFlow',
+    seoTitle: 'Free Christmas Card Maker 2026 – Personalize & Download | RandomPickFlow',
     seoDescription:
       'Design free Merry Christmas 2026 greeting cards online. Add your photo, custom festive text, choose premium holiday templates, and download high-resolution PNG or JPEG.',
     h1: 'Christmas Greeting Card Maker',
@@ -260,7 +260,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-countdown',
     badge: 'Christmas 2026',
     tagline: 'Live countdown clock to Christmas Day 2026 with timezone selection and festive snow animation.',
-    seoTitle: 'Christmas Countdown 2026: Live Days Till Christmas Clock | RandomPickFlow',
+    seoTitle: 'Christmas Countdown 2026 – Days Until Christmas | RandomPickFlow',
     seoDescription:
       'Track how many days, hours, minutes, and seconds until Christmas Day 2026. Live interactive Christmas countdown timer with local timezones, fullscreen mode, and holiday snow.',
     h1: 'Christmas Countdown 2026',
@@ -330,7 +330,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-gift-picker',
     badge: 'Christmas 2026',
     tagline: 'Discover thoughtful holiday gift ideas by budget, relationship, and interests or spin the gift wheel.',
-    seoTitle: 'Christmas Gift Picker: Free Random Christmas Gift Ideas & Wheel | RandomPickFlow',
+    seoTitle: 'Christmas Gift Ideas 2026 – Free Gift Picker | RandomPickFlow',
     seoDescription:
       'Find the perfect holiday presents with our free Christmas gift picker and gift wheel. Filter gift ideas by budget, age, and recipient for Secret Santa, family, and colleagues.',
     h1: 'Christmas Gift Picker',
@@ -400,7 +400,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-party-games',
     badge: 'Christmas 2026',
     tagline: 'Holiday truth or dare, festive trivia, charades, challenges, and party wheel for holiday gatherings.',
-    seoTitle: 'Christmas Party Games: Holiday Trivia, Charades & Party Wheel | RandomPickFlow',
+    seoTitle: 'Christmas Party Games 2026 – Free Random Game Picker | RandomPickFlow',
     seoDescription:
       'Play free online Christmas party games for family gatherings and office parties. Features Christmas trivia, holiday truth or dare, charades, challenges, and interactive party wheels.',
     h1: 'Christmas Party Games',
@@ -899,7 +899,7 @@ export const SEASONAL_EVENTS: SeasonalEventMeta[] = [
     targetDate: '2026-12-25T00:00:00',
     status: 'active',
     path: '/christmas-2026',
-    seoTitle: 'Christmas 2026: Secret Santa, Wishes, Card Maker & Countdown | RandomPickFlow',
+    seoTitle: 'Christmas 2026: Wishes, Gifts, Secret Santa & Free Tools | RandomPickFlow',
     seoDescription:
       'Celebrate Christmas 2026 with free online tools. Includes our Secret Santa generator, personalized Christmas wishes, greeting card maker, gift ideas, games, and live countdown.',
     h1: 'Christmas 2026 Tools & Celebrations',

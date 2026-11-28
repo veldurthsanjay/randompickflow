@@ -228,7 +228,7 @@ export function ChristmasCountdownPage() {
 
           {/* Heading */}
           <div className="text-center relative z-10 mb-8 space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30">
               December 25, 2026
             </span>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">

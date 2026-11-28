@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { Gift } from 'lucide-react';
 import { SpinWorkspace } from '../components/wheel/SpinWorkspace';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ToolContentSection } from '../components/seo/ToolContentSection';
@@ -86,6 +88,25 @@ export function RandomNamePickerPage() {
         subheading="Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom name picker wheel."
         defaultRevealStyle="name-shuffle"
       />
+
+      {!presentationMode && (
+        <section aria-label="Holiday seasonal recommendation" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="rounded-xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-r from-violet-50/70 via-white to-purple-50/60 dark:from-violet-950/30 dark:via-slate-900 dark:to-transparent p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm shadow-xs">
+            <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
+              <Gift className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
+              <span>
+                <strong>Planning a holiday gift exchange?</strong> Draw names fairly with our free Secret Santa Generator with custom exclusion rules.
+              </span>
+            </div>
+            <Link
+              to="/secret-santa-generator"
+              className="inline-flex items-center gap-1 font-semibold text-violet-700 dark:text-violet-400 hover:underline shrink-0"
+            >
+              <span>Try Secret Santa Generator &rarr;</span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       <ToolContentSection tool={tool} />
     </>
