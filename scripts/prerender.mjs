@@ -21,14 +21,16 @@ const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Wheel Spinner | RandomPickFlow',
+    title: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Picker | RandomPickFlow',
     description:
-      'Spin the wheel online with our free spin the wheel tool and custom wheel spinner. Create an online spinning wheel, random wheel spinner, or picker wheel with fair odds.',
+      'Spin the wheel online with our free custom wheel spinner. Create a fair picker wheel with weighted odds, 6 reveal styles, and spreadsheet import.',
     heading: 'Spin the Wheel',
     summary:
-      'Free spin the wheel online tool, custom wheel spinner, and online spinning wheel with fair odds, reveal styles, and smart import.',
+      'Free online wheel spinner and random choice picker with fair odds, 6 reveal styles, and smart import.',
     intro:
-      'RandomPickFlow is a free spin the wheel online tool, wheel spinner, and random choice picker. Create a custom wheel spinner or online spinning wheel with weighted odds, sound effects, 6 reveal styles, and smart spreadsheet import. Whether you need a spinning wheel for games or a spin wheel for quick decisions, get fair results in seconds.',
+      'RandomPickFlow is a free online wheel spinner and random choice picker. Customize slices with weighted odds, sound effects, 6 reveal styles, and smart spreadsheet import—whether you are running a live giveaway, classroom activity, or quick everyday decision.',
+    workspaceDescription:
+      'Spin a custom wheel or switch between 6 reveal styles with weighted odds, sound effects, Smart Import (CSV, Excel, Word, PDF, OCR), and CSV/PDF export.',
     howToSteps: [
       'Type or paste entries into the list editor, or use Smart Import to pull names from CSV, Excel, Word, PDF, or images.',
       'Optionally set weighted random wheel odds, choose multiple winners, or switch reveal styles to Slot Machine, Mystery Box, or Spotlight.',
@@ -81,14 +83,16 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-name-picker',
-    title: 'Random Name Picker: Fair Name Picker Wheel & Generator | RandomPickFlow',
+    title: 'Random Name Picker: Fair Name Wheel & Winner Generator | RandomPickFlow',
     description:
-      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, and draw multiple unique winners with this fair random picker.',
+      'Free online random name picker and winner generator. Draw one or multiple unique names, spin a name wheel, or use Name Shuffle and Spotlight reveals.',
     heading: 'Random Name Picker',
     summary:
-      'Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom name picker wheel.',
+      'Pick a random name or draw multiple winners fairly using Name Shuffle, Spotlight, or a custom wheel.',
     intro:
-      'Need to pick a random name fairly? Our free random name picker and random name generator handles rosters of any size. Use this random picker to draw single or multiple winners, spin a name picker wheel, eliminate drawn names automatically, or switch between Name Shuffle and Spotlight reveals.',
+      'Need to select participants fairly? Our free random name picker handles rosters of any size. Draw single or multiple unique winners, spin the wheel, eliminate picked names automatically, or switch between Name Shuffle and Spotlight reveals.',
+    workspaceDescription:
+      'Draw 1 to 25 unique names using Name Shuffle, Spotlight, Card Flip, or the spinning wheel, with no-repeat mode, Smart Import, sound effects, and CSV/PDF export.',
     howToSteps: [
       'Paste names one per line, enter comma-separated entries, or load a roster using Smart Import.',
       'Set your target winner count (1 to 25 unique winners) and choose whether to remove picked names for multi-round draws.',
@@ -125,14 +129,16 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-team-generator',
-    title: 'Random Team Generator: Free Group Generator & Team Randomizer | RandomPickFlow',
+    title: 'Random Team Generator: Free Balanced Group & Squad Maker | RandomPickFlow',
     description:
-      'Free random team generator and random group generator. Split rosters with this team generator, team randomizer, and random team picker into balanced squads.',
+      'Free random team and group generator. Split rosters into balanced squads by team count or group size with captains, skill balancing, and pairing rules.',
     heading: 'Random Team Generator',
     summary:
-      'Free random team generator, group generator, and team randomizer with captains, skill balancing, and pairing rules.',
+      'Free random team and group generator with captains, skill balancing, and keep-together or keep-apart rules.',
     intro:
-      'Form balanced squads in seconds with our free random team generator and random group generator. Whether you need a team generator, team randomizer, random team picker, or team picker wheel mode, split any roster by team count or group size, pick team captains, balance by skill or role, and apply keep-together or keep-apart rules.',
+      'Form balanced squads in seconds with our free random team generator. Split any roster by team count, group size, or random pairs, assign team captains automatically, balance by skill or department tags, and apply keep-together or keep-apart rules.',
+    workspaceDescription:
+      'Split rosters by team count, group size, or pairs with skill balancing, automatic captain selection, keep-together/apart rules, Smart Import, and CSV/PDF/clipboard export.',
     howToSteps: [
       'Enter participants manually or import a roster via CSV, Excel, Word, or PDF.',
       'Optionally add skill or department tags (e.g., "Alex | Senior" or "Taylor, Design") to enable balanced distribution.',
@@ -175,12 +181,14 @@ const PUBLIC_ROUTES = [
     path: '/random-number-generator',
     title: 'Random Number Generator: Online Number Picker (1 to 100) | RandomPickFlow',
     description:
-      'Free random number generator and random number picker. Generate random numbers 1 to 100 or custom ranges with no duplicates, decimals, sorting, and CSV export.',
+      'Free online random number generator. Pick numbers from 1 to 100 or custom ranges with no duplicates, decimal precision, sorting, and CSV export.',
     heading: 'Random Number Generator',
     summary:
-      'Fair random number picker with custom ranges, random number 1 to 100 preset, and no-repeat draws.',
+      'Fair number picker with custom ranges, 1 to 100 preset, and no-repeat draws.',
     intro:
-      'Generate fair random numbers across any range with our free random number generator and number picker. Use quick presets like random number 1 to 100, generate unique numbers with no duplicates, support decimals, and sort results instantly.',
+      'Generate fair numbers across any range with our free random number generator. Use quick presets like 1 to 100 or Lottery 6/49, draw unique numbers with no duplicates, configure decimal precision, and sort results instantly.',
+    workspaceDescription:
+      'Generate 1 to 1,000 numbers across custom ranges or quick presets (1 to 100, Lottery 6/49) with unique-only mode, decimals, sorting, sound effects, and CSV/clipboard export.',
     howToSteps: [
       'Set your Minimum and Maximum values, or click a quick preset like 1 to 100, 1 to 10, 1 to 50, or Lottery 6/49.',
       'Select how many numbers to generate (1 to 1,000) and choose whether duplicates are allowed.',
@@ -218,12 +226,14 @@ const PUBLIC_ROUTES = [
     path: '/yes-or-no-wheel',
     title: 'Yes or No Wheel: Instant 50/50 Decision Picker | RandomPickFlow',
     description:
-      'Spin our free Yes or No wheel for instant answers. Fair 50/50 yes or no picker and random decision maker with an optional Maybe slice and live tally.',
+      'Spin our free Yes or No wheel for instant answers. Fair 50/50 decision maker with an optional Maybe slice, sound effects, and live tally.',
     heading: 'Yes or No Wheel',
     summary:
-      'Instant yes or no picker and random decision maker with equal 50/50 odds or optional Maybe slice.',
+      'Instant yes or no decision maker with equal 50/50 odds or optional Maybe slice.',
     intro:
-      'Overcome indecision with our free Yes or No wheel. This instant yes or no picker and random decision maker provides exact 50/50 odds, an optional balanced Maybe slice, sound effects, and a live session score counter.',
+      'Overcome indecision with our free Yes or No wheel. This instant decision maker provides exact 50/50 odds, an optional balanced Maybe slice, sound effects, and a live session score counter.',
+    workspaceDescription:
+      'Spin a balanced 50/50 Yes or No wheel (2 to 8 slices) or 3-way Yes / No / Maybe mode with sound effects, Spacebar shortcut, and live session tally.',
     howToSteps: [
       'Select your wheel configuration: 2, 4, 6, or 8 alternating slices, or enable 3-way Yes / No / Maybe mode.',
       'Click Spin or hit Spacebar to start the wheel with authentic clicking sounds.',
@@ -254,14 +264,16 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/giveaway-picker',
-    title: 'Giveaway Picker: Fair Random Winner Picker & Raffle Draw | RandomPickFlow',
+    title: 'Giveaway Picker: Fair Random Winner & Raffle Draw | RandomPickFlow',
     description:
-      'Free giveaway picker, random winner picker, and raffle winner picker. Run an online lucky draw or raffle with primary winners, backups, and verified draw receipts.',
+      'Free giveaway and raffle winner picker. Run transparent online lucky draws with primary winners, backup alternates, and verified draw receipts.',
     heading: 'Giveaway Winner Picker',
     summary:
-      'Fair giveaway picker, random winner picker, and raffle winner picker with backup winners and verified draw receipts.',
+      'Fair giveaway and raffle picker with backup winners and verified draw receipts.',
     intro:
-      'Run transparent, verified contests with our free giveaway picker and random winner picker. Ideal for social media raffles, community events, and online lucky draws, our random winner generator selects primary winners plus reserve alternates and generates timestamped draw receipts.',
+      'Run transparent contests with our free giveaway winner picker. Built for social media raffles, community events, and lucky draws, it selects primary winners plus reserve alternates and generates timestamped draw receipts.',
+    workspaceDescription:
+      'Select primary winners and reserve backups from imported rosters (CSV, Excel, Word, PDF, Google Sheets) with duplicate removal, bonus weights, sound effects, PNG winner cards, and PDF/CSV receipts.',
     howToSteps: [
       'Paste participant names or import entries directly from CSV, Excel, TXT, or public Google Sheets.',
       'Use the duplicate removal button to ensure fair single entries, or assign weights for bonus raffle tickets.',
@@ -294,14 +306,16 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-image-picker',
-    title: 'Random Image Picker: Image Picker Wheel & Photo Selector | RandomPickFlow',
+    title: 'Random Image Picker: Photo & Picture Selector | RandomPickFlow',
     description:
-      'Free random image picker and image picker wheel. Upload your own photos or use starter image cards to choose random pictures with smooth spotlight reveal.',
+      'Free online random image picker. Upload your own photos or use starter image cards to choose random pictures with spotlight reveal.',
     heading: 'Random Image Picker',
     summary:
-      'Image picker wheel and visual photo selector with custom uploads, labels, and spotlight reveal.',
+      'Visual photo selector with custom image uploads, labels, and spotlight reveal.',
     intro:
       'Pick photos and picture cards with our free random image picker. Upload your own image gallery or choose from starter food, travel, and character cards with visual spotlight animation and elimination mode.',
+    workspaceDescription:
+      'Upload PNG, JPG, or WebP photos or use starter image cards, add custom labels, and draw with spotlight animation, sound effects, and no-repeat elimination.',
     howToSteps: [
       'Upload image files (PNG, JPG, WebP) or browse built-in starter card collections.',
       'Add optional text labels to identify items, dishes, or players.',
@@ -333,14 +347,16 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/classroom-picker',
-    title: 'Random Student Picker: Classroom Name Picker & Student Selector | RandomPickFlow',
+    title: 'Random Student Picker: Classroom Name Selector | RandomPickFlow',
     description:
-      'Free random student picker and classroom name picker for teachers. Use this random student selector and student name picker to track fairness, rosters, and quiz prompts.',
+      'Free classroom student picker for teachers. Manage class rosters, track participation with Fairness Mode, exclude absent students, and pair picks with quiz prompts.',
     heading: 'Random Student Picker',
     summary:
-      'Teacher-ready random student picker, student name picker, and classroom name picker with participation fairness tracking.',
+      'Teacher-ready classroom picker with class rosters, participation fairness tracking, and question banks.',
     intro:
-      'Built specifically for educators, our classroom random picker and random student selector ensures equitable participation. Manage multiple class rosters, track calling history with Fairness Mode, temporarily mark absent students, and pair picks with discussion prompts.',
+      'Built specifically for educators, our classroom student picker ensures equitable participation. Manage multiple class rosters, track calling history with Fairness Mode, temporarily mark absent students, and pair picks with discussion prompts.',
+    workspaceDescription:
+      'Manage multiple class rosters, call students fairly with Fairness Mode or Equal Random, toggle absent students, pair picks with a Question Bank, and project in Presentation Mode with sound effects.',
     howToSteps: [
       'Create, manage and switch between class rosters.',
       'Choose between Equal-Probability Random or Fairness Mode (which prioritizes students called fewer times).',
@@ -381,6 +397,8 @@ const PUBLIC_ROUTES = [
       'Flip a coin online with realistic 3D animation, custom labels, and 1 to 10 coin toss counts.',
     intro:
       'Make quick decisions with our free coin flip online tool. Flip a coin with realistic 3D motion and sound, toss up to 10 coins at once, customize Heads and Tails labels, and track live session statistics.',
+    workspaceDescription:
+      'Flip 1 to 10 virtual 3D coins simultaneously with custom Heads and Tails labels, realistic motion and sound effects, Spacebar shortcut, and live session percentages.',
     howToSteps: [
       'Choose how many coins to toss at once (1 to 10 coins).',
       'Optionally customize your side labels (such as Yes/No, Team A/Team B, or custom names).',
@@ -419,7 +437,9 @@ const PUBLIC_ROUTES = [
     summary:
       'Roll a dice online with 3D virtual D4, D6, D8, D10, D12, D20, and D100 dice and modifier totals.',
     intro:
-      'Roll a dice online with our full-featured 3D dice roller online. Roll classic 6-sided dice for board games or polyhedral RPG dice (D4, D6, D8, D10, D12, D20, D100) for tabletop campaigns, complete with quantity controls and modifiers.',
+      'Roll standard 6-sided dice for board games or polyhedral RPG dice (D4, D6, D8, D10, D12, D20, D100) for tabletop campaigns with our free 3D dice roller, complete with quantity controls and +/- modifiers.',
+    workspaceDescription:
+      'Roll 1 to 20 3D polyhedral dice (D4, D6, D8, D10, D12, D20, D100) with positive or negative modifiers, sound effects, instant totals, and a session roll log.',
     howToSteps: [
       'Select your die type: standard D6 or tabletop polyhedral dice (D4, D8, D10, D12, D20, D100).',
       'Set the number of dice to roll (1 to 20 dice) and add an optional positive or negative modifier (+/-).',
@@ -459,6 +479,8 @@ const PUBLIC_ROUTES = [
       'Random letter picker from A to Z with vowel, consonant, and no-repeat round filters.',
     intro:
       'Generate fair random letters from the English alphabet with our free random letter generator. Choose from full A–Z, vowels only, or consonants only, exclude specific letters, draw multiple letters at once, and prevent repeats across rounds.',
+    workspaceDescription:
+      'Draw 1 to 10 letters from A to Z, Vowels Only, or Consonants Only with custom exclusions, uppercase/lowercase toggle, no-repeat mode, sound effects, and draw history.',
     howToSteps: [
       'Select your letter pool: All Letters (A–Z), Vowels Only (A, E, I, O, U), or Consonants Only.',
       'Optionally type any letters you want to exclude (e.g., Q, X, Z).',
@@ -494,6 +516,8 @@ const PUBLIC_ROUTES = [
       'Generate random colors and harmonious palettes with HEX, RGB, HSL values, and CSS copy.',
     intro:
       'Discover fresh color inspiration with our free random color generator. Generate single shades or harmonious 5-color palettes across monochromatic, analogous, complementary, triadic, and vibrant modes, complete with instant HEX and RGB copying.',
+    workspaceDescription:
+      'Generate single colors or 5-color harmonious palettes (Vibrant, Pastel, Dark, Earth Tones, Monochromatic) with HEX, RGB, HSL values, WCAG contrast ratings, lockable swatches, and clipboard copy.',
     howToSteps: [
       'Choose your generation mode: Single Color, 5-Color Palette, or Tint & Shade scale.',
       'Select a harmony filter (Vibrant, Pastel, Dark, Neon, Earth Tones, or Monochromatic).',
@@ -529,6 +553,8 @@ const PUBLIC_ROUTES = [
       'Pick random dates across custom date ranges with weekday, weekend, and format filters.',
     intro:
       'Pick fair random dates across any calendar window with our free random date generator. Filter by weekdays or weekends, pick past or future dates, generate multiple dates at once, and export formatted date logs.',
+    workspaceDescription:
+      'Generate 1 to 100 random dates within custom date ranges with weekday-only or weekend-only filters, ISO/US/European formatting, clipboard copy, and CSV export.',
     howToSteps: [
       'Set your Start Date and End Date range, or click quick presets like "This Year", "Next 90 Days", or "Past Decade".',
       'Optionally filter for Weekdays Only or Weekends Only.',
@@ -564,6 +590,8 @@ const PUBLIC_ROUTES = [
       'Chain multiple decision steps into automated workflows with zero programming required.',
     intro:
       'Design advanced multi-step random decision workflows with our free PickFlow Builder. Import 100 names, draw 20 finalists, divide into 4 balanced squads, assign team captains, and export official receipts in a single seamless flow.',
+    workspaceDescription:
+      'Build multi-stage decision pipelines combining Name Picker, Team Generator, and Captain Assignment with Smart Import (CSV, Excel, Word, PDF) and stage-by-stage CSV/PDF export.',
     howToSteps: [
       'Add your starting data source: paste entries or import an Excel, CSV, Word, or PDF file.',
       'Add decision stages: choose from Winner Draw, Team Split, Elimination Round, or Captain Assignment.',
@@ -641,65 +669,88 @@ const PUBLIC_ROUTES = [
     path: '/privacy-policy',
     title: 'Privacy Policy | RandomPickFlow',
     description:
-      'Read how RandomPickFlow keeps your lists private in your browser and handles optional analytics and advertising preferences.',
+      'How RandomPickFlow handles local browser storage, imported files, classroom lists, and optional cookies.',
     heading: 'Privacy Policy',
     summary:
-      'Plain-language privacy policy explaining browser-only data retention, student privacy, and cookie preferences.',
-    highlights: [
-      'Browser-only storage for entries, rosters, files, and workflows with zero server uploads',
-      'Strict student and participant confidentiality with zero sharing of lists or rosters',
-      'Optional anonymous analytics active only after explicit visitor consent',
-      'Third-party advertising opt-out controls and regional consent compliance',
-      'Strict policy preventing any ads over interactive wheel, buttons, or winner dialogs',
-    ],
+      'Last updated: November 2026 · randompickflow.online',
+    bodyHtml:
+      `<p style="color:#334155;line-height:1.7;margin:0 0 16px;">RandomPickFlow is built to keep your data private and on your own device. Core picker tools, including Spin the Wheel, Random Team Generator, Classroom Random Picker, and PickFlow Builder, run directly inside your web browser with no account or sign-up required.</p>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">1. Browser Storage &amp; Imported Files</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">Your wheel entries, saved wheels, style presets, classroom rosters, student participation counts, and PickFlow workflows are saved privately on your device. Files imported through Smart Import (such as spreadsheets, text files, documents, or photos) are read directly by your web browser and are never uploaded to any server.</p></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">2. Student &amp; Participant Privacy</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">We treat participant names, classroom rosters, and uploaded lists with strict confidentiality. RandomPickFlow never sells, collects, or shares participant names or roster contents with analytics or advertising services. When you choose to create a shareable wheel link, the entries are kept directly inside the link address itself so they are not sent to our servers, and only after you confirm that no private information is included.</p></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">3. Analytics &amp; Usage Measurement</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">We use anonymous product analytics to understand general tool usage and improve site reliability. Analytics cookies and measurement pings only activate if you choose to accept optional cookies. If you decline or withdraw consent, analytics is immediately turned off. We track only high-level, aggregate statistics (such as tool type, spin counts, or export formats) and never your entries, participant names, or uploaded files.</p></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">4. Cookies &amp; Choices</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0 0 10px;">We keep cookie usage minimal and transparent:</p>` +
+      `<ul style="margin:0;padding-left:20px;line-height:1.7;color:#475569;font-size:14px;">` +
+      `<li><strong>Essential Storage:</strong> Required for core website features, such as remembering your light or dark theme and keeping your saved wheels and rosters on this device.</li>` +
+      `<li><strong>Analytics Cookies (Optional):</strong> Measures aggregate, anonymous website traffic to help us improve tool performance. Active only when you grant permission.</li>` +
+      `<li><strong>Advertising Cookies (Optional):</strong> When advertising is active, third-party partners like Google use cookies to serve non-intrusive ads based on prior visits to this or other websites. You can manage personalized ad preferences through <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:#7c3aed;">Google Ads Settings</a>, <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" style="color:#7c3aed;">Google My Ad Center</a>, or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" style="color:#7c3aed;">AboutAds.info</a>. In regions requiring certified consent (such as the EEA, UK, and Switzerland), an approved consent notice provides granular choice before any ads are served. Ads never overlay the spinning wheel, action buttons, or winner announcements.</li>` +
+      `</ul></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">5. Contact &amp; Support</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">If you have any questions about this Privacy Policy or your data choices, please reach out via our <a href="/contact" style="color:#7c3aed;">Contact page</a> or email us directly at <a href="mailto:hello@randompickflow.online" style="color:#7c3aed;font-weight:600;">hello@randompickflow.online</a>.</p></section>`,
   },
   {
     path: '/terms-of-service',
     title: 'Terms of Service | RandomPickFlow',
     description:
-      'Terms of service for using RandomPickFlow’s free online random picker tools, wheels, and workflow builder.',
+      'Terms governing the free use of RandomPickFlow random selection tools and workflows.',
     heading: 'Terms of Service',
-    summary: 'Terms governing use of RandomPickFlow free online random picker tools.',
-    highlights: [
-      'Free access for educational, personal, commercial, and classroom decision-making',
-      'Cryptographically fair random number generation directly in your browser',
-      'User ownership of custom wheel entries and exported lists',
-    ],
+    summary: 'Last updated: November 2026 · randompickflow.online',
+    bodyHtml:
+      `<p style="color:#334155;line-height:1.7;margin:0 0 16px;">By accessing or using RandomPickFlow (randompickflow.online), you agree to these Terms of Service. Core tools are provided free of charge for educational, personal, creative, and business decision-making.</p>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">1. Fairness &amp; Acceptable Use</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">Random selections are generated directly in your browser using secure, unbiased randomization. When organizing regulated promotions, sweepstakes, or legal raffles, you are responsible for following applicable local laws and verifying eligibility rules independently.</p></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">2. Saved Data Responsibility</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">Because saved wheels, classroom lists, and workflows are stored in your browser, clearing your browser data may delete saved items. Use the built-in backup, CSV, or PDF export options to keep copies of important lists.</p></section>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">3. Availability</h2>` +
+      `<p style="color:#334155;line-height:1.7;margin:0;">RandomPickFlow is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind.</p></section>`,
   },
   {
     path: '/cookie-policy',
     title: 'Cookie Policy | RandomPickFlow',
     description:
-      'Learn how RandomPickFlow uses essential browser storage and optional consent-controlled cookies.',
+      'Details on essential browser storage and optional cookies on RandomPickFlow.',
     heading: 'Cookie Policy',
-    summary: 'Details on essential browser storage and optional analytics and advertising preferences.',
-    highlights: [
-      'Essential browser storage for theme preferences and offline list persistence',
-      'Optional product analytics active only after visitor opt-in',
-      'Consolidated privacy and cookie choice management via Cookie preferences',
-    ],
+    summary: 'Last updated: November 2026 · randompickflow.online',
+    bodyHtml:
+      `<p style="color:#334155;line-height:1.7;margin:0;">Detailed cookie and data practice information is consolidated directly in our <a href="/privacy-policy" style="color:#7c3aed;font-weight:600;">Privacy Policy</a>. Core picker tools run directly on your device using essential storage for theme preferences and saved wheels. Optional analytics or advertising cookies only activate with your explicit permission.</p>`,
   },
   {
     path: '/about',
-    title: 'About RandomPickFlow: Free & Fair Online Random Pickers',
+    title: 'About RandomPickFlow | RandomPickFlow',
     description:
-      'Learn about RandomPickFlow, our privacy-first design, cryptographically fair randomization, and our free suite of 14 random picker tools and workflows.',
+      'Learn how RandomPickFlow builds fast, fair, and easy-to-use random selection tools for everyone.',
     heading: 'About RandomPickFlow',
-    summary: 'Built for teachers, creators, teams, and everyday decision-makers who want fast, fair, free random picker tools.',
-    highlights: [
-      '14 specialized random decision tools built from the ground up',
-      'Client-side execution ensuring your lists never touch remote servers',
-      'Support for 7 document formats including PDF, Excel, and photos via OCR',
-      'Zero account requirements, subscriptions, or paywalls',
-    ],
+    summary: 'Last updated: November 2026 · randompickflow.online',
+    bodyHtml:
+      `<p style="color:#334155;line-height:1.7;margin:0 0 16px;">RandomPickFlow (randompickflow.online) is a free random selection platform built for teachers, content creators, event hosts, teams, and everyday decision-makers.</p>` +
+      `<section style="margin-top:24px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">Design Principles</h2>` +
+      `<ul style="margin:0;padding-left:20px;line-height:1.8;color:#334155;">` +
+      `<li><strong>Ready Right Away:</strong> Every tool works the moment the page opens with no sign-up walls or hidden steps.</li>` +
+      `<li><strong>Fair Results:</strong> Every pick is unbiased and genuinely random. Whenever weighted odds or classroom fairness tracking are turned on, the interface shows it clearly.</li>` +
+      `<li><strong>Built for Privacy:</strong> Your participant lists, imported files, and student rosters stay on your device by default.</li>` +
+      `<li><strong>Respectful Advertising:</strong> Any future ads stay strictly outside spinning controls, winner announcements, and presentation mode.</li>` +
+      `</ul></section>`,
   },
   {
     path: '/contact',
-    title: 'Contact | RandomPickFlow',
+    title: 'Contact & Support | RandomPickFlow',
     description:
-      'Contact the RandomPickFlow team for feedback, accessibility reports, or partnership inquiries.',
-    heading: 'Contact RandomPickFlow',
-    summary: 'Get in touch with questions, bug reports, sponsorship inquiries, or accessibility feedback.',
+      'Reach out with bug reports, accessibility feedback, sponsorship inquiries, or feature suggestions for RandomPickFlow.',
+    heading: 'Contact & Support',
+    summary: 'Last updated: November 2026 · randompickflow.online',
+    bodyHtml:
+      `<p style="color:#334155;line-height:1.7;margin:0 0 16px;">Have feedback, spotted an issue, or want to discuss sponsorships? You can email us directly at <a href="mailto:hello@randompickflow.online" style="color:#7c3aed;font-weight:600;">hello@randompickflow.online</a> or use the interactive contact form on this page to draft your inquiry in your email client.</p>` +
+      `<section style="margin-top:20px;"><h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 8px;">Supported Inquiry Topics</h2>` +
+      `<ul style="margin:0;padding-left:20px;line-height:1.8;color:#334155;">` +
+      `<li>Feature Suggestions</li>` +
+      `<li>Bug Reports</li>` +
+      `<li>Classroom &amp; Educator Support</li>` +
+      `<li>Sponsorship Inquiries</li>` +
+      `<li>Privacy Questions</li>` +
+      `</ul></section>`,
   },
   {
     path: '/wheel-of-names-alternative',
@@ -911,6 +962,8 @@ const PUBLIC_ROUTES = [
       'Private, fair Secret Santa name drawings with custom exclusions and zero registration.',
     intro:
       'Organize your Christmas 2026 gift exchange effortlessly. Add participant names, set optional exclusion rules (like preventing couples from drawing each other), and draw unique Secret Santa matches instantly. Every participant can privately view their assigned recipient on your device or share individually without revealing all assignments.',
+    workspaceDescription:
+      'Run private Secret Santa matching with custom exclusion rules, optional budget and exchange date notes, tap-to-reveal assignment cards, sound effects, and clipboard copy.',
     howToSteps: [
       'Enter or paste participant names (one per line, comma-separated, or loaded from a list).',
       'Optionally set exclusion rules to prevent specific participants from drawing each other.',
@@ -951,6 +1004,8 @@ const PUBLIC_ROUTES = [
       'Heartfelt, funny, and professional Christmas wishes and messages for every loved one.',
     intro:
       'Find the perfect words for Christmas 2026. Explore hundreds of original Christmas wishes, messages, quotes, and greetings tailored for friends, family, parents, colleagues, clients, and loved ones. Personalize with sender and recipient names, copy with one click, or turn your wish into a beautiful digital greeting card.',
+    workspaceDescription:
+      'Filter curated Christmas wishes by relationship and tone, personalize sender and recipient names, and copy or share directly to WhatsApp.',
     howToSteps: [
       'Select your recipient relationship (Friends, Family, Parents, Partner, Boss, Client, etc.).',
       'Choose your preferred tone: Heartfelt, Short, Funny, Inspirational, Romantic, or Professional.',
@@ -990,6 +1045,8 @@ const PUBLIC_ROUTES = [
       'Create custom Christmas 2026 greeting cards with photo upload, festive fonts, and instant export.',
     intro:
       'Design stunning, high-resolution Christmas greeting cards for 2026 in seconds. Choose from elegant festive templates, personalize the greeting text and names, optionally add a family photo, and download your card for free. All photo rendering happens locally in your browser to keep your pictures completely private.',
+    workspaceDescription:
+      'Design Christmas 2026 greeting cards from 5 holiday templates with local photo upload, zoom/position controls, custom text, PNG/JPEG download, and shareable greeting links.',
     howToSteps: [
       'Choose a holiday template (Traditional Red & Gold, Snowy Evergreen, Midnight Sparkle, etc.).',
       'Enter the recipient name, sender name, and your custom Christmas message.',
@@ -1030,6 +1087,8 @@ const PUBLIC_ROUTES = [
       'Live countdown clock to Christmas Day 2026 with timezone selection and festive snow animation.',
     intro:
       'Watch the excitement build for Christmas 2026. Track the exact days, hours, minutes, and seconds remaining until December 25, 2026. Features automatic local timezone detection, global city selection, gentle holiday snowfall, fullscreen display mode for classrooms and parties, and celebration animations on Christmas Day.',
+    workspaceDescription:
+      'Track days, hours, minutes, and seconds until December 25, 2026 with automatic local timezone detection, global city selector, snowfall toggle, sound effects, and fullscreen mode.',
     howToSteps: [
       'View the live ticking clock showing days, hours, minutes, and seconds until Christmas.',
       'Check your detected local timezone or select any major global timezone from the dropdown.',
@@ -1070,6 +1129,8 @@ const PUBLIC_ROUTES = [
       'Discover thoughtful holiday gift ideas by budget, relationship, and interests or spin the gift wheel.',
     intro:
       'Take the stress out of holiday shopping with our Christmas Gift Picker. Filter hundreds of creative gift ideas by budget, recipient relationship, and interests, or spin the interactive Christmas Gift Wheel to break decision paralysis and discover unique gifts for Secret Santa, family, friends, and co-workers.',
+    workspaceDescription:
+      'Filter holiday gift ideas by recipient, budget tier, and interests, or load your filtered list into the interactive Christmas Gift Wheel with sound effects.',
     howToSteps: [
       'Select your recipient (Secret Santa, Mom, Dad, Friend, Co-worker, Partner, or Kids).',
       'Filter by budget tier (Under $15, $15–$30, $30–$75, or $75+).',
@@ -1109,6 +1170,8 @@ const PUBLIC_ROUTES = [
       'Holiday truth or dare, festive trivia, charades, challenges, and party wheel for holiday gatherings.',
     intro:
       'Keep your holiday gathering entertaining and lively. RandomPickFlow’s Christmas Party Games hub brings together festive Truth or Dare, Christmas Trivia with live scoring, Holiday Charades and Pictionary prompts, Minute-to-Win-It challenges, and a dedicated Christmas Party Wheel for turns, toasts, and dares.',
+    workspaceDescription:
+      'Play 5 holiday party game modes—Christmas Trivia, Truth or Dare, Holiday Charades, Challenges, and Party Wheel—with family-friendly filtering, turn timer, and sound effects.',
     howToSteps: [
       'Choose your game mode: Christmas Trivia, Truth or Dare, Holiday Charades, Challenges, or Party Wheel.',
       'Select family-friendly or adult/office difficulty settings.',
@@ -1187,6 +1250,8 @@ const PUBLIC_ROUTES = [
       'Original Happy New Year 2027 wishes in English, Hindi, Telugu, Tamil, and more languages.',
     intro:
       'Welcome 2027 with warm, inspiring, and original New Year wishes. Explore carefully reviewed messages across multiple categories (Inspirational, Short, Funny, Romantic, and Professional) and authentic multilingual greetings in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish. Personalize with names and share instantly.',
+    workspaceDescription:
+      'Browse human-reviewed Happy New Year 2027 wishes across 9 languages and multiple tones, personalize with names, and copy or share directly to WhatsApp.',
     howToSteps: [
       'Select your preferred language (English, Hindi, Telugu, Tamil, Spanish, etc.).',
       'Choose the recipient category (Friends, Family, Parents, Colleagues, Clients, or Loved Ones).',
@@ -1227,6 +1292,8 @@ const PUBLIC_ROUTES = [
       'Create personalized Happy New Year 2027 greeting cards with your name and custom messages.',
     intro:
       'Send a memorable personal greeting for 2027. Enter your name and your recipient’s name, select a festive template (Midnight Gold, Champagne Fireworks, Neon Celebration), choose or write an inspiring message, and generate a customized greeting card. Download as a high-resolution image or share a private animated greeting link.',
+    workspaceDescription:
+      'Create personalized 2027 greeting cards with sender and recipient names across 5 festive themes, download high-resolution PNG/JPEG images, or share animated greeting links.',
     howToSteps: [
       'Enter your name (Sender) and your friend’s or family member’s name (Recipient).',
       'Choose from premium 2027 design themes (Midnight Gold, Festive Sparkler, Elegant Navy, Fireworks).',
@@ -1266,7 +1333,9 @@ const PUBLIC_ROUTES = [
     summary:
       'Live countdown to 2027 with timezone selection, midnight fireworks, and fullscreen party mode.',
     intro:
-      'Count down every second to 2027. Experience a live, millisecond-accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, optional midnight sound effects, and celebration animations when the clock strikes midnight.',
+      'Count down every second to 2027. Experience a live, accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, and celebration animations when the clock strikes midnight.',
+    workspaceDescription:
+      'Watch a live millisecond countdown to midnight January 1, 2027 with global timezone switching, fullscreen party mode, and midnight confetti celebration.',
     howToSteps: [
       'Watch the live ticking clock showing days, hours, minutes, and seconds remaining until 2027.',
       'Check your detected local timezone or choose any global city to follow world midnight celebrations.',
@@ -1307,6 +1376,8 @@ const PUBLIC_ROUTES = [
       'Spin the wheel to discover inspiring 2027 resolutions across fitness, career, finance, and wellness.',
     intro:
       'Make 2027 your most transformative year. Overcome resolution fatigue with our interactive New Year Resolution Wheel. Spin through curated, achievable goals spanning Health & Fitness, Career Growth, Financial Savings, Relationships, Mental Wellness, and New Skills, or customize the wheel with your personal ambitions.',
+    workspaceDescription:
+      'Spin curated 2027 resolutions across 8 life categories or add custom goals, with sound effects, confetti reveal, and resolution card copy/export.',
     howToSteps: [
       'Choose a goal category (Health & Fitness, Career, Money & Savings, Personal Growth, etc.) or load All Goals.',
       'Review the pre-loaded actionable resolutions or add your own custom goals to the list.',
@@ -1347,6 +1418,8 @@ const PUBLIC_ROUTES = [
       'Add your photo into festive 2027 photo frames for WhatsApp status, Instagram, and wallpaper.',
     intro:
       'Transform your favorite photos into celebration memories for 2027. Choose from premium Happy New Year 2027 frames, upload a picture from your device, adjust position and scale with easy touch controls, add custom greeting text, and download your festive image in seconds. All photo processing happens privately in your browser.',
+    workspaceDescription:
+      'Frame photos locally in your browser using 2027 overlays in 9:16, 1:1, or 16:9 aspect ratios with pan/zoom controls, custom text, and PNG/JPEG download.',
     howToSteps: [
       'Select your target format: WhatsApp Status / Story (9:16), Square Post (1:1), or Landscape Banner (16:9).',
       'Choose a premium 2027 frame design (Golden Sparkler, Midnight Fireworks, Champagne Bokeh, etc.).',
@@ -1365,7 +1438,7 @@ const PUBLIC_ROUTES = [
       'Smooth canvas pan and zoom controls optimized for mobile touchscreens and desktop mice',
       'Curated 2027 golden typography and festive fireworks frame overlays',
     ],
-    relatedSlugs: ['new-year-wishes-with-name', 'new-year-countdown', 'christmas-greeting-card-maker', 'image-picker'],
+    relatedSlugs: ['new-year-wishes-with-name', 'new-year-countdown', 'christmas-greeting-card-maker', 'random-image-picker'],
     faqs: [
       {
         q: 'Is my photo uploaded to your servers when using the Photo Maker?',
@@ -1387,6 +1460,8 @@ const PUBLIC_ROUTES = [
       'New Year’s Eve truth or dare, 2026 year-in-review trivia, charades, and party wheel challenges.',
     intro:
       'Elevate your New Year’s Eve 2027 celebration. Whether hosting friends, ringing in the new year with family, or organizing an office send-off, this party suite provides Year-in-Review Trivia, NYE Truth or Dare, Charades prompts, Minute-to-Win-It challenges, and an interactive Party Wheel for party dares, toasts, and music duties.',
+    workspaceDescription:
+      'Play 5 New Year’s Eve game modes—Year-in-Review Trivia, NYE Truth or Dare, Charades, Challenges, and Party Wheel—with family-friendly mode, turn timer, and sound effects.',
     howToSteps: [
       'Select your party game: NYE Trivia, Truth or Dare, Charades, Challenges, or Party Wheel.',
       'Choose your group style: Family-Friendly or Friends & Party mode.',
@@ -1567,6 +1642,15 @@ function buildStaticSemanticShell(route) {
           .join('')}</dl></section>`
       : '';
 
+  const workspaceHtml = route.workspaceDescription
+    ? `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:20px 0;text-align:center;">` +
+      `<p style="font-weight:600;color:#0f172a;margin:0;">${escapeHtml(route.workspaceTitle || `Interactive ${route.heading} Workspace`)}</p>` +
+      `<p style="font-size:13px;color:#64748b;margin:6px 0 0;">${escapeHtml(route.workspaceDescription)}</p>` +
+      `</div>`
+    : '';
+
+  const bodyHtml = route.bodyHtml || '';
+
   return (
     `<div id="root">` +
     `<div style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0f172a;line-height:1.5;">` +
@@ -1582,10 +1666,8 @@ function buildStaticSemanticShell(route) {
     `<p style="font-size:16px;color:#475569;line-height:1.6;margin:0 0 20px 0;">${escapeHtml(
       route.intro || route.summary
     )}</p>` +
-    `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:20px 0;text-align:center;">` +
-    `<p style="font-weight:600;color:#0f172a;margin:0;">Interactive ${escapeHtml(route.heading)} Workspace</p>` +
-    `<p style="font-size:13px;color:#64748b;margin:6px 0 0;">Generates unbiased random results instantly with sound effects, multi-format import, and export options.</p>` +
-    `</div>` +
+    workspaceHtml +
+    bodyHtml +
     howToHtml +
     comparisonHtml +
     useCasesHtml +
