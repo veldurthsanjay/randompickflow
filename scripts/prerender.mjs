@@ -938,7 +938,7 @@ const PUBLIC_ROUTES = [
       'Secret Santa Generator with custom exclusion rules and tap-to-reveal mode',
       'Christmas Greeting Card Maker with local photo upload and high-res export',
       'Live Christmas Countdown clock with timezone selector and snow animation',
-      'Original holiday wishes across 18 relationships and multiple tones',
+      'Original holiday wishes across 5 recipient relationships, 7 styles, and 9 languages',
     ],
     relatedSlugs: ['secret-santa-generator', 'christmas-wishes-generator', 'christmas-greeting-card-maker', 'christmas-countdown'],
     faqs: [
@@ -1019,7 +1019,7 @@ const PUBLIC_ROUTES = [
       { title: 'Professional Corporate Greetings', description: 'Polite, respectful holiday greetings for clients, business partners, and employees.' },
     ],
     highlights: [
-      'Over 80 curated original Christmas wishes across 18 relationships and 12 styles',
+      'Over 80 curated original Christmas wishes across 5 recipient relationships, 7 styles, and 9 languages',
       'Live name personalization: instantly see sender and recipient names woven into the wish',
       'One-click copy to clipboard with festive formatting and WhatsApp share integration',
     ],
@@ -1088,12 +1088,12 @@ const PUBLIC_ROUTES = [
     intro:
       'Watch the excitement build for Christmas 2026. Track the exact days, hours, minutes, and seconds remaining until December 25, 2026. Features automatic local timezone detection, global city selection, gentle holiday snowfall, fullscreen display mode for classrooms and parties, and celebration animations on Christmas Day.',
     workspaceDescription:
-      'Track days, hours, minutes, and seconds until December 25, 2026 with automatic local timezone detection, global city selector, snowfall toggle, sound effects, and fullscreen mode.',
+      'Track days, hours, minutes, and seconds until December 25, 2026 with automatic local timezone detection, global city selector, snowfall toggle, and fullscreen mode.',
     howToSteps: [
       'View the live ticking clock showing days, hours, minutes, and seconds until Christmas.',
       'Check your detected local timezone or select any major global timezone from the dropdown.',
       'Toggle Fullscreen mode for classroom displays, holiday parties, or festive desktop ambiance.',
-      'Adjust or toggle the snowfall effect and reduced-motion settings to your preference.',
+      'Toggle the snowfall effect on or off to your preference.',
       'Share the live countdown link with family, students, or colleagues.',
     ],
     useCases: [
@@ -1102,10 +1102,10 @@ const PUBLIC_ROUTES = [
       { title: 'Family Holiday Anticipation', description: 'Check the countdown daily with kids to track how many sleeps until Santa arrives.' },
     ],
     highlights: [
-      'Accurate millisecond countdown to December 25, 2026 at 00:00:00',
+      'Live second-by-second countdown to December 25, 2026 at 00:00:00',
       'Automatic local timezone detection with support for major global timezones',
       'Immersive fullscreen mode with festive typography',
-      'Subtle animated snowfall with accessible reduced-motion support',
+      'Subtle animated snowfall toggle',
     ],
     relatedSlugs: ['new-year-countdown', 'secret-santa-generator', 'christmas-wishes-generator', 'christmas-party-games'],
     faqs: [
@@ -1236,7 +1236,7 @@ const PUBLIC_ROUTES = [
       },
       {
         q: 'Can I generate Happy New Year wishes in regional Indian languages?',
-        a: 'Yes. We provide human-reviewed greetings in Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish.',
+        a: 'Yes. We provide curated native-script greetings in Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish.',
       },
     ],
   },
@@ -1251,7 +1251,7 @@ const PUBLIC_ROUTES = [
     intro:
       'Welcome 2027 with warm, inspiring, and original New Year wishes. Explore carefully reviewed messages across multiple categories (Inspirational, Short, Funny, Romantic, and Professional) and authentic multilingual greetings in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish. Personalize with names and share instantly.',
     workspaceDescription:
-      'Browse human-reviewed Happy New Year 2027 wishes across 9 languages and multiple tones, personalize with names, and copy or share directly to WhatsApp.',
+      'Browse curated Happy New Year 2027 wishes across 9 languages and multiple tones, personalize with names, and copy or share directly to WhatsApp.',
     howToSteps: [
       'Select your preferred language (English, Hindi, Telugu, Tamil, Spanish, etc.).',
       'Choose the recipient category (Friends, Family, Parents, Colleagues, Clients, or Loved Ones).',
@@ -1265,7 +1265,7 @@ const PUBLIC_ROUTES = [
       { title: 'Authentic Regional Language Greetings', description: 'Send genuine native-script greetings in Hindi, Telugu, Tamil, and other languages.' },
     ],
     highlights: [
-      'Over 100 genuine, human-reviewed New Year wishes across 9 languages and 12 tones',
+      'Over 100 original New Year wishes across 9 languages and 6 tones',
       'Accurate regional language scripts: Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish',
       'Dynamic name personalization: weave sender and recipient names into the text',
       'One-click copy and formatted WhatsApp sharing',
@@ -1274,7 +1274,7 @@ const PUBLIC_ROUTES = [
     faqs: [
       {
         q: 'Are the multilingual New Year wishes accurate native translations?',
-        a: 'Yes. All regional language greetings have been human-reviewed for cultural authenticity and warmth.',
+        a: 'Yes. All regional language greetings are curated in native scripts for cultural warmth.',
       },
       {
         q: 'Can I copy and send these wishes to my WhatsApp contacts?',
@@ -1335,12 +1335,12 @@ const PUBLIC_ROUTES = [
     intro:
       'Count down every second to 2027. Experience a live, accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, and celebration animations when the clock strikes midnight.',
     workspaceDescription:
-      'Watch a live millisecond countdown to midnight January 1, 2027 with global timezone switching, fullscreen party mode, and midnight confetti celebration.',
+      'Watch a live second-by-second countdown to midnight January 1, 2027 with global timezone switching, fullscreen party mode, and midnight confetti celebration.',
     howToSteps: [
       'Watch the live ticking clock showing days, hours, minutes, and seconds remaining until 2027.',
       'Check your detected local timezone or choose any global city to follow world midnight celebrations.',
       'Toggle Fullscreen mode for living room TVs, office celebrations, and party projections.',
-      'Enable optional celebration sound and test confetti with interactive buttons.',
+      'Test celebratory confetti with interactive buttons.',
       'Watch the midnight celebration trigger fireworks, confetti, and festive 2027 greetings.',
     ],
     useCases: [

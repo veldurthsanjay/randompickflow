@@ -52,7 +52,12 @@ import {
 } from '../lib/a11y/contrast';
 import { getRevealActionMeta, REVEAL_STYLE_LIST } from '../lib/reveal/actions';
 import { getOrderedRelatedTools } from '../components/tools/RelatedToolsCarousel';
-import { evaluateTcfConsent } from '../components/ads/AdProvider';
+import {
+  evaluateTcfConsent,
+  GOOGLE_PRIVACY_MESSAGING_CMP_ID,
+  isGoogleCertifiedCmpId,
+  resolveEffectiveAdConsent,
+} from '../components/ads/AdProvider';
 import { initializeAdSenseElement } from '../components/ads/AdSlot';
 import { SAMPLE_IMAGES } from '../pages/ImagePickerPage';
 import { PickFlowStep, SavedWheel } from '../types';
@@ -1301,6 +1306,62 @@ describe('Final Production Readiness & Premium Experience Upgrade regressions', 
         presentationMode: false,
         modalOpen: false,
         cmpVerified: true,
+      })
+    ).toBe(false);
+  });
+
+  it('prevents local consent from bypassing Google-certified CMP requirements and honors revocation', () => {
+    // Only Google Privacy & messaging CMP ID (300) is accepted as certified
+    expect(isGoogleCertifiedCmpId(GOOGLE_PRIVACY_MESSAGING_CMP_ID)).toBe(true);
+    expect(isGoogleCertifiedCmpId(300)).toBe(true);
+    expect(isGoogleCertifiedCmpId(1)).toBe(false);
+    expect(isGoogleCertifiedCmpId(0)).toBe(false);
+    expect(isGoogleCertifiedCmpId(undefined)).toBe(false);
+    expect(isGoogleCertifiedCmpId('300')).toBe(false);
+
+    // Missing CMP ('none'), loading, unverified TCF API, or failed CMP:
+    // Local advertising: true MUST NOT bypass CMP requirement
+    for (const cmpStatus of ['none', 'loading', 'unverified', 'failed'] as const) {
+      expect(
+        resolveEffectiveAdConsent({
+          cmpStatus,
+          tcfAdAllowed: true,
+          localConsent: { advertising: true, decided: true },
+        })
+      ).toBe(false);
+    }
+
+    // Verified Google CMP with TCF rejection suppresses ads even if local consent is true
+    expect(
+      resolveEffectiveAdConsent({
+        cmpStatus: 'verified',
+        tcfAdAllowed: false,
+        localConsent: { advertising: true, decided: true },
+      })
+    ).toBe(false);
+
+    // Verified Google CMP with TCF acceptance and no local revocation allows ads
+    expect(
+      resolveEffectiveAdConsent({
+        cmpStatus: 'verified',
+        tcfAdAllowed: true,
+        localConsent: { advertising: true, decided: true },
+      })
+    ).toBe(true);
+    expect(
+      resolveEffectiveAdConsent({
+        cmpStatus: 'verified',
+        tcfAdAllowed: true,
+        localConsent: { advertising: false, decided: false },
+      })
+    ).toBe(true);
+
+    // Explicit local consent revocation suppresses ads even if CMP previously allowed
+    expect(
+      resolveEffectiveAdConsent({
+        cmpStatus: 'verified',
+        tcfAdAllowed: true,
+        localConsent: { advertising: false, decided: true },
       })
     ).toBe(false);
   });

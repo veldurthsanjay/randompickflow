@@ -12,8 +12,6 @@ import {
   Check,
   Globe,
   Snowflake,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -36,7 +34,6 @@ export function ChristmasCountdownPage() {
   const [selectedTz, setSelectedTz] = useState('local');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [snowEnabled, setSnowEnabled] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // Target: December 25, 2026 at 00:00:00
@@ -246,9 +243,9 @@ export function ChristmasCountdownPage() {
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30">
               December 25, 2026
             </span>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
               Christmas 2026 Countdown
-            </h1>
+            </h2>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
               How many days, hours, and minutes until Santa arrives? Ticking live every second!
             </p>

@@ -156,7 +156,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
       },
     ],
     capabilities: [
-      'Over 80 curated original Christmas wishes across 18 recipient relationships and 12 styles',
+      'Over 80 curated original Christmas wishes across 5 recipient relationships, 7 styles, and 9 languages',
       'Live name personalization: instantly see sender and recipient names woven into the wish',
       'One-click copy to clipboard with festive formatting',
       'Direct WhatsApp and Web Share integration',
@@ -270,7 +270,7 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
       'View the live ticking clock showing days, hours, minutes, and seconds until Christmas.',
       'Check your detected local timezone or select any major global timezone from the dropdown.',
       'Toggle Fullscreen mode for classroom displays, holiday parties, or festive desktop ambiance.',
-      'Adjust or toggle the snowfall effect and reduced-motion settings to your preference.',
+      'Toggle the snowfall effect on or off to your preference.',
       'Share the live countdown link with family, students, or colleagues.',
     ],
     useCases: [
@@ -296,10 +296,10 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
       },
     ],
     capabilities: [
-      'Accurate millisecond countdown to December 25, 2026 at 00:00:00',
+      'Live second-by-second countdown to December 25, 2026 at 00:00:00',
       'Automatic local timezone detection with support for major global timezones',
       'Immersive fullscreen mode with festive typography',
-      'Subtle animated snowfall with accessible reduced-motion support',
+      'Subtle animated snowfall toggle',
       'Live Christmas Day celebration state with confetti bursts and holiday greetings',
     ],
     faqs: [
@@ -510,7 +510,7 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
       },
     ],
     capabilities: [
-      'Over 100 genuine, human-reviewed New Year wishes across 9 languages and 12 tones',
+      'Over 100 original New Year wishes across 9 languages and 6 tones',
       'Accurate regional language scripts: Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish',
       'Dynamic name personalization: weave sender and recipient names into the text',
       'One-click copy and formatted WhatsApp sharing',
@@ -519,7 +519,7 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     faqs: [
       {
         q: 'Are the multilingual New Year wishes accurate native translations?',
-        a: 'Yes. All regional language greetings have been human-reviewed for cultural authenticity and warmth, avoiding unnatural machine translation.',
+        a: 'Yes. All regional language greetings are curated in native scripts for cultural warmth and readability.',
       },
       {
         q: 'Can I copy and send these wishes to my WhatsApp contacts?',
@@ -689,12 +689,12 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
       'Countdown to Happy New Year 2027 live. Track days, hours, minutes, and seconds until 2027 with local timezone support, fullscreen party mode, fireworks, and midnight celebration.',
     h1: 'New Year Countdown 2027',
     intro:
-      'Count down every second to 2027. Experience a live, millisecond-accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, optional midnight sound effects, and celebration animations when the clock strikes midnight.',
+      'Count down every second to 2027. Experience a live, accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, and celebration animations when the clock strikes midnight.',
     howToSteps: [
       'Watch the live ticking clock showing days, hours, minutes, and seconds remaining until 2027.',
       'Check your detected local timezone or choose any global city to follow world midnight celebrations.',
       'Toggle Fullscreen mode for living room TVs, office celebrations, and party projections.',
-      'Enable optional celebration sound and test confetti with interactive buttons.',
+      'Test celebratory confetti with interactive buttons.',
       'Watch the midnight celebration trigger fireworks, confetti, and festive 2027 greetings.',
     ],
     useCases: [
@@ -724,7 +724,7 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
       'Automatic detection of visitor timezone with quick global timezone switcher',
       'Cinema-grade fullscreen mode with dark midnight aesthetic and gold numerals',
       'Automated midnight celebration: multi-stage confetti burst and Happy New Year 2027 graphics',
-      'Reduced-motion accessibility toggle and optional user-triggered celebratory chime',
+      'Interactive Test Confetti button and live shareable clock link',
     ],
     faqs: [
       {

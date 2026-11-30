@@ -217,9 +217,9 @@ export function NewYearCountdownPage() {
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
               Midnight January 1, 2027
             </span>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
               New Year Countdown 2027
-            </h1>
+            </h2>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
               Counting down every second to midnight 2027! Accurate live clock for living room TVs, office parties, and midnight celebrations.
             </p>

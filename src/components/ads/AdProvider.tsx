@@ -4,7 +4,7 @@ import { ADVERTISEMENT_CONFIG, AdvertisementGlobalConfig } from '../../config/ad
 import { AdPlacementId } from '../../types';
 import { useAppStore } from '../../stores/useAppStore';
 
-export type CmpStatus = 'none' | 'loading' | 'verified';
+export type CmpStatus = 'none' | 'loading' | 'unverified' | 'failed' | 'verified';
 
 export interface TcfPingReturn {
   gdprApplies?: boolean;
@@ -16,6 +16,8 @@ export interface TcfPingReturn {
 export interface TcfData {
   gdprApplies?: boolean;
   eventStatus?: string;
+  cmpStatus?: string;
+  cmpId?: number;
   listenerId?: number;
   purpose?: {
     consents?: Record<string, boolean>;
@@ -33,6 +35,34 @@ type TcfApiFn = (
 ) => void;
 
 const GOOGLE_ADVERTISING_VENDOR_ID = '755';
+/** IAB TCF CMP ID for Google's official Privacy & messaging CMP */
+export const GOOGLE_PRIVACY_MESSAGING_CMP_ID = 300;
+
+export function isGoogleCertifiedCmpId(cmpId: unknown): boolean {
+  return typeof cmpId === 'number' && cmpId === GOOGLE_PRIVACY_MESSAGING_CMP_ID;
+}
+
+export interface EffectiveAdConsentInput {
+  cmpStatus: CmpStatus;
+  tcfAdAllowed: boolean;
+  localConsent: { advertising: boolean; decided: boolean };
+}
+
+/**
+ * Resolves whether Google AdSense may load and render ads.
+ * - Prevents local advertising consent from bypassing Google-certified CMP requirements.
+ * - Suppresses ads whenever the CMP is missing, loading, unverified, or failed.
+ * - Honors explicit local consent revocation even if CMP previously allowed ads.
+ */
+export function resolveEffectiveAdConsent(input: EffectiveAdConsentInput): boolean {
+  if (input.cmpStatus !== 'verified' || !input.tcfAdAllowed) {
+    return false;
+  }
+  if (input.localConsent.decided && !input.localConsent.advertising) {
+    return false;
+  }
+  return true;
+}
 
 /**
  * Evaluates IAB TCF v2.2 tcData for Google Advertising Products (vendor 755) + Purpose 1.
@@ -104,59 +134,100 @@ export function AdProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
 
-  // Verify real IAB TCF v2.2 CMP via __tcfapi('ping') + __tcfapi('addEventListener').
-  // Handles both already-loaded CMPs and standard TCF v2.2 stubs that finish loading asynchronously.
+  // Verify Google's official Privacy & messaging CMP via __tcfapi('ping') + __tcfapi('addEventListener').
+  // Presence of __tcfapi or ping alone is never treated as proof of Google certification.
   useEffect(() => {
     let cancelled = false;
     let activeListenerId: number | null = null;
     let boundApi: TcfApiFn | null = null;
     let retryTimer: number | null = null;
+    let initTimeoutTimer: number | null = null;
     let retryCount = 0;
+    let pingCmpId: number | undefined;
+
+    const clearInitTimeout = () => {
+      if (initTimeoutTimer !== null) {
+        window.clearTimeout(initTimeoutTimer);
+        initTimeoutTimer = null;
+      }
+    };
 
     const attachTcfListeners = (tcfapi: TcfApiFn) => {
       boundApi = tcfapi;
       setCmpStatus('loading');
 
+      initTimeoutTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        setCmpStatus((prev) => (prev === 'loading' ? 'failed' : prev));
+        setTcfAdAllowed(false);
+      }, 5000);
+
       try {
         tcfapi('ping', 2, (rawPing) => {
           if (cancelled) return;
           const ping = rawPing as TcfPingReturn | null;
-          const isLoadedCmp = Boolean(
-            ping &&
-              ping.cmpLoaded === true &&
-              ping.cmpStatus === 'loaded' &&
-              typeof ping.cmpId === 'number' &&
-              ping.cmpId > 0
-          );
+          if (typeof ping?.cmpId === 'number') {
+            pingCmpId = ping.cmpId;
+          }
+          if (ping?.cmpStatus === 'error') {
+            clearInitTimeout();
+            setCmpStatus('failed');
+            setTcfAdAllowed(false);
+            return;
+          }
           const isStubCmp = Boolean(
             ping && (ping.cmpStatus === 'stub' || ping.cmpLoaded === false)
           );
-
-          if (isLoadedCmp) {
-            setCmpStatus('verified');
-          } else if (!isStubCmp) {
-            setCmpStatus('none');
+          const isLoadedNonGoogle = Boolean(
+            !isStubCmp &&
+              ping &&
+              ping.cmpLoaded === true &&
+              ping.cmpStatus === 'loaded' &&
+              !isGoogleCertifiedCmpId(ping.cmpId)
+          );
+          if (isLoadedNonGoogle) {
+            clearInitTimeout();
+            setCmpStatus('unverified');
             setTcfAdAllowed(false);
           }
         });
 
-        // Always register addEventListener whenever a valid __tcfapi function exists,
-        // including stubs, so async CMP readiness (tcloaded / useractioncomplete) is captured.
+        // Register addEventListener to capture tcloaded / useractioncomplete and revocation events.
         tcfapi('addEventListener', 2, (rawTcData, success) => {
-          if (cancelled || !success) return;
-          const tcData = rawTcData as TcfData | null;
-          if (typeof tcData?.listenerId === 'number') {
+          if (cancelled) return;
+          if (!success || !rawTcData) {
+            clearInitTimeout();
+            setCmpStatus('failed');
+            setTcfAdAllowed(false);
+            return;
+          }
+          const tcData = rawTcData as TcfData;
+          if (typeof tcData.listenerId === 'number') {
             activeListenerId = tcData.listenerId;
+          }
+          if (tcData.cmpStatus === 'error') {
+            clearInitTimeout();
+            setCmpStatus('failed');
+            setTcfAdAllowed(false);
+            return;
           }
           const verdict = evaluateTcfConsent(tcData);
           if (verdict.decided) {
+            clearInitTimeout();
+            const resolvedCmpId = typeof tcData.cmpId === 'number' ? tcData.cmpId : pingCmpId;
+            if (!isGoogleCertifiedCmpId(resolvedCmpId)) {
+              setCmpStatus('unverified');
+              setTcfAdAllowed(false);
+              return;
+            }
             setCmpStatus('verified');
             setTcfAdAllowed(verdict.allowed);
           }
         });
       } catch {
         if (!cancelled) {
-          setCmpStatus('none');
+          clearInitTimeout();
+          setCmpStatus('failed');
           setTcfAdAllowed(false);
         }
       }
@@ -184,6 +255,7 @@ export function AdProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true;
+      clearInitTimeout();
       if (retryTimer !== null) {
         window.clearTimeout(retryTimer);
       }
@@ -198,7 +270,11 @@ export function AdProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const cmpVerified = cmpStatus === 'verified';
-  const effectiveAdConsent = cmpVerified ? tcfAdAllowed : consent.advertising;
+  const effectiveAdConsent = resolveEffectiveAdConsent({
+    cmpStatus,
+    tcfAdAllowed,
+    localConsent: consent,
+  });
 
   const isPreviewPlaceholder = Boolean(
     import.meta.env.DEV && adPreviewMode && !presentationMode && !isDocumentFullscreen
