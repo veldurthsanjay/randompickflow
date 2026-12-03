@@ -69,6 +69,10 @@ function applyThemeToDom(theme: 'light' | 'dark') {
   } else {
     document.documentElement.classList.remove('dark');
   }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0F172A' : '#7C3AED');
+  }
   try {
     localStorage.setItem('rpf_theme', theme);
   } catch {

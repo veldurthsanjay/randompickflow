@@ -2070,6 +2070,29 @@ describe('Segment Text Color Customization (White, Black, Red, Blue & Auto Contr
     expect(huge.hi).toBeLessThanOrEqual(EMBED_NUMERIC_MAX);
     expect(huge.span).toBeLessThanOrEqual(EMBED_NUMERIC_MAX + 1);
   });
+
+  it('defaults to light theme, removes homepage promo clutter, and relocates PWA install & clear preferences', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const root = path.resolve(import.meta.dirname, '..', '..');
+
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    expect(indexHtml).not.toContain('prefers-color-scheme: dark');
+
+    const homeSrc = fs.readFileSync(path.join(root, 'src/pages/HomePage.tsx'), 'utf8');
+    expect(homeSrc).not.toContain('Quick access and seasonal tools');
+    expect(homeSrc).not.toContain('Install RandomPickFlow');
+    expect(homeSrc).not.toContain('Clear preferences');
+
+    const contentSrc = fs.readFileSync(path.join(root, 'src/components/seo/ToolContentSection.tsx'), 'utf8');
+    expect(contentSrc).not.toContain('EmbedCodeSection');
+
+    const headerSrc = fs.readFileSync(path.join(root, 'src/components/layout/Header.tsx'), 'utf8');
+    expect(headerSrc).toContain('Install RandomPickFlow');
+
+    const consentSrc = fs.readFileSync(path.join(root, 'src/components/layout/ConsentModal.tsx'), 'utf8');
+    expect(consentSrc).toContain('Clear preferences');
+  });
 });
 
 

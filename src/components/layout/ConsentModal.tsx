@@ -7,10 +7,19 @@ import { getAnalyticsConfig } from '../../lib/analytics/tracker';
 import { useDialogFocusTrap } from '../../hooks/useDialogFocusTrap';
 
 export function ConsentModal() {
-  const { consent, consentModalOpen, setConsentModalOpen, updateConsent } = useAppStore();
+  const {
+    consent,
+    consentModalOpen,
+    setConsentModalOpen,
+    updateConsent,
+    recentTools,
+    favoriteTools,
+    clearLocalPreferences,
+  } = useAppStore();
   const { config: adConfig } = useAds();
   const [analytics, setAnalytics] = useState(consent.analytics);
   const [advertising, setAdvertising] = useState(consent.advertising);
+  const [prefsCleared, setPrefsCleared] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const analyticsEnabled = getAnalyticsConfig().enabled;
@@ -133,6 +142,26 @@ export function ConsentModal() {
                 className="mt-1 shrink-0 accent-violet-600 disabled:cursor-not-allowed"
               />
             </label>
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">UI Preferences</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Resets language, recent tools, and favorites without deleting your saved wheels.
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  clearLocalPreferences();
+                  setPrefsCleared(true);
+                  window.setTimeout(() => setPrefsCleared(false), 2000);
+                }}
+                disabled={prefsCleared && recentTools.length === 0 && favoriteTools.length === 0}
+                className="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                {prefsCleared ? 'Cleared' : 'Clear preferences'}
+              </button>
+            </div>
           </div>
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">

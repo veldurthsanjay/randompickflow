@@ -88,9 +88,10 @@
         } catch (e) {}
         try {
           var saved = localStorage.getItem('rpf_theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          if (saved === 'dark') {
             document.documentElement.classList.add('dark');
+            var metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', '#0F172A');
           }
         } catch (e) {}
       })();
