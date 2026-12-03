@@ -49,6 +49,14 @@ export type SafeAnalyticsEvent =
   | 'template_used'
   | 'file_import_completed'
   | 'workflow_completed'
+  | 'referral_attributed'
+  | 'result_shared'
+  | 'share_link_created'
+  | 'embed_loaded'
+  | 'language_selected'
+  | 'pwa_installed'
+  | 'favorite_toggled'
+  | 'seasonal_conversion'
   | 'app_error';
 
 const ALLOWED_PARAM_KEYS = new Set([
@@ -63,6 +71,9 @@ const ALLOWED_PARAM_KEYS = new Set([
   'step_count',
   'team_count',
   'error_code',
+  // Safe referral attribution parameters (origin/category only, zero PII)
+  'referral_source',
+  'referral_category',
   // Safe seasonal parameters
   'tool_type',
   'event_category',
@@ -181,6 +192,7 @@ export function saveConsentState(state: ConsentState) {
 
 let gtagScriptInjected = false;
 let lastTrackedPagePath: string | null = null;
+let referralAttributedThisSession = false;
 
 /**
  * Resets internal page-view and script injection state (used in unit tests).
@@ -188,6 +200,88 @@ let lastTrackedPagePath: string | null = null;
 export function __resetAnalyticsTrackerForTests(): void {
   gtagScriptInjected = false;
   lastTrackedPagePath = null;
+  referralAttributedThisSession = false;
+}
+
+/**
+ * Sanitizes document.referrer to origin-only for external referrers.
+ * Strips all paths, query strings, and fragments; returns '' for same-origin or invalid URLs.
+ */
+export function sanitizeExternalReferrer(
+  rawReferrer: string,
+  ownHost: string = new URL(SITE_CONFIG.url).host
+): string {
+  if (!rawReferrer) return '';
+  try {
+    const parsed = new URL(rawReferrer);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    if (parsed.host.toLowerCase() === ownHost.toLowerCase()) return '';
+    return `${parsed.origin}/`;
+  } catch {
+    return '';
+  }
+}
+
+export type ReferralCategory = 'ai_search' | 'organic_search' | 'social' | 'other' | 'direct';
+
+/**
+ * Classifies inbound AI, search, and social referrals using sanitized referrer hostname and utm_source.
+ */
+export function classifyReferralSource(
+  rawReferrer: string,
+  rawSearch: string = ''
+): { referral_source: string; referral_category: ReferralCategory } {
+  let utmSource = '';
+  try {
+    if (rawSearch) {
+      utmSource = (new URLSearchParams(rawSearch).get('utm_source') || '').toLowerCase().trim();
+    }
+  } catch {
+    utmSource = '';
+  }
+
+  let refHost = '';
+  try {
+    if (rawReferrer) {
+      refHost = new URL(rawReferrer).hostname.toLowerCase();
+    }
+  } catch {
+    refHost = '';
+  }
+
+  const signal = utmSource || refHost;
+  if (!signal) return { referral_source: 'direct', referral_category: 'direct' };
+
+  const matchers: Array<[RegExp, string, ReferralCategory]> = [
+    [/chatgpt\.com|chat\.openai\.com|^chatgpt$/i, 'chatgpt', 'ai_search'],
+    [/gemini\.google\.com|^gemini$/i, 'gemini', 'ai_search'],
+    [/copilot\.microsoft\.com|bing\.com\/chat|^copilot$/i, 'copilot', 'ai_search'],
+    [/perplexity\.ai|^perplexity$/i, 'perplexity', 'ai_search'],
+    [/claude\.ai|^claude$/i, 'claude', 'ai_search'],
+    [/grok\.com|x\.ai|^grok$/i, 'grok', 'ai_search'],
+    [/(^|\.)google\./i, 'google', 'organic_search'],
+    [/(^|\.)bing\.com$/i, 'bing', 'organic_search'],
+    [/duckduckgo\.com/i, 'duckduckgo', 'organic_search'],
+    [/search\.yahoo\.com|yahoo\.com/i, 'yahoo', 'organic_search'],
+    [/search\.brave\.com|brave\.com/i, 'brave', 'organic_search'],
+    [/pinterest\./i, 'pinterest', 'social'],
+    [/t\.me|telegram\./i, 'telegram', 'social'],
+    [/wa\.me|whatsapp\.com/i, 'whatsapp', 'social'],
+    [/facebook\.com|fb\.com/i, 'facebook', 'social'],
+    [/reddit\.com/i, 'reddit', 'social'],
+  ];
+
+  for (const [regex, source, category] of matchers) {
+    if (regex.test(signal)) {
+      return { referral_source: source, referral_category: category };
+    }
+  }
+
+  if (refHost && refHost !== new URL(SITE_CONFIG.url).hostname.toLowerCase()) {
+    return { referral_source: 'other', referral_category: 'other' };
+  }
+
+  return { referral_source: 'direct', referral_category: 'direct' };
 }
 
 /**
@@ -282,12 +376,24 @@ export function trackPageView(pathname: string, pageTitle?: string): void {
   if (typeof w.gtag !== 'function') return;
 
   lastTrackedPagePath = pagePath;
+  const externalReferrer =
+    typeof document !== 'undefined' ? sanitizeExternalReferrer(document.referrer || '') : '';
   w.gtag('event', 'page_view', {
     page_location: pageLocation,
     page_path: pagePath,
     page_title: pageTitle || document.title || SITE_CONFIG.name,
-    page_referrer: '',
+    page_referrer: externalReferrer,
   });
+
+  if (!referralAttributedThisSession) {
+    referralAttributedThisSession = true;
+    const rawRef = typeof document !== 'undefined' ? document.referrer || '' : '';
+    const rawSearch = typeof window !== 'undefined' ? window.location.search || '' : '';
+    const { referral_source, referral_category } = classifyReferralSource(rawRef, rawSearch);
+    if (referral_category !== 'direct') {
+      trackEvent('referral_attributed', { referral_source, referral_category });
+    }
+  }
 }
 
 export function bucketEntryCount(count: number): string {

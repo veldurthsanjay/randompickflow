@@ -205,9 +205,11 @@ describe('Comprehensive Seasonal Tools QA & Validation Suite', () => {
       expect(customized).toBe('Merry Christmas, Sarah! Warm wishes from David.');
 
       // With empty fallback
+      const emptyRecipient: string = '';
+      const emptySender: string = '';
       const fallback = template
-        .replaceAll('{recipient}', '' || 'My Friend')
-        .replaceAll('{sender}', '' || 'Me');
+        .replaceAll('{recipient}', emptyRecipient || 'My Friend')
+        .replaceAll('{sender}', emptySender || 'Me');
       expect(fallback).toBe('Merry Christmas, My Friend! Warm wishes from Me.');
     });
 

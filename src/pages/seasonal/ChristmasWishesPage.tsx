@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { SeasonalToolContentSection } from '../../components/seasonal/SeasonalToolContentSection';
 import { getSeasonalToolByPath } from '../../config/seasonal';
-import { CHRISTMAS_WISHES, CHRISTMAS_WISH_LANGUAGES, SeasonalWish } from '../../config/seasonalContent';
+import { CHRISTMAS_WISHES, SeasonalWish } from '../../config/seasonalContent';
+import { useAppStore } from '../../stores/useAppStore';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { soundEngine } from '../../lib/sound/audio';
 import { copyToClipboard } from '../../lib/export/exporter';
@@ -45,7 +46,8 @@ const RELATIONSHIPS = [
 
 export function ChristmasWishesPage() {
   const tool = getSeasonalToolByPath('/christmas-wishes-generator')!;
-  const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const preferredLanguage = useAppStore((s) => s.preferredLanguage);
+  const selectedLanguage = !preferredLanguage || preferredLanguage === 'en' ? 'all' : preferredLanguage;
   const [selectedCategory, setSelectedCategory] = useState<SeasonalWish['category']>('heartfelt');
   const [selectedRel, setSelectedRel] = useState('all');
   const [recipientName, setRecipientName] = useState('Alex');
@@ -110,7 +112,6 @@ export function ChristmasWishesPage() {
   };
 
   const handleReset = () => {
-    setSelectedLanguage('all');
     setSelectedCategory('heartfelt');
     setSelectedRel('all');
     setRecipientName('Alex');
@@ -194,27 +195,6 @@ export function ChristmasWishesPage() {
                     className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
                   />
                 </div>
-              </div>
-
-              {/* Language Selector */}
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Language
-                </label>
-                <select
-                  value={selectedLanguage}
-                  onChange={(e) => {
-                    setSelectedLanguage(e.target.value);
-                    setActiveWishIndex(0);
-                  }}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-violet-600 focus:outline-none"
-                >
-                  {CHRISTMAS_WISH_LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.name}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {/* Recipient Relationship */}

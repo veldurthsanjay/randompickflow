@@ -330,8 +330,8 @@ export function AdProvider({ children }: { children: ReactNode }) {
   }, [effectiveAdConsent]);
 
   const canRenderSlot = (slotId: AdPlacementId): boolean => {
-    // Strictly prohibited inside presentation mode or browser fullscreen
-    if (presentationMode || isDocumentFullscreen) return false;
+    // Strictly prohibited inside embed widgets, presentation mode, or browser fullscreen
+    if (pathname.startsWith('/embed/') || presentationMode || isDocumentFullscreen) return false;
 
     const slot = ADVERTISEMENT_CONFIG.slots[slotId];
     if (!slot || !slot.enabled) return false;

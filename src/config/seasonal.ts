@@ -45,9 +45,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/secret-santa-generator',
     badge: 'Christmas 2026',
     tagline: 'Private, fair Secret Santa name drawings with custom exclusions and zero registration.',
-    seoTitle: 'Free Secret Santa Generator – Draw Names Online | RandomPickFlow',
+    seoTitle: 'Free Secret Santa Generator: Draw Names | RandomPickFlow',
     seoDescription:
-      'Free online Secret Santa generator with exclusion rules and no email required. Draw names for Christmas gift exchanges with instant private reveal and fair matching.',
+      'Free online Secret Santa generator with exclusion rules and no email required. Draw Christmas gift exchange names with private tap-to-reveal.',
     h1: 'Secret Santa Generator',
     intro:
       'Organize your Christmas 2026 gift exchange effortlessly. Add participant names, set optional exclusion rules (like preventing couples from drawing each other), and draw unique Secret Santa matches instantly. Every participant can privately view their assigned recipient on your device or share individually without revealing all assignments.',
@@ -120,9 +120,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-wishes-generator',
     badge: 'Christmas 2026',
     tagline: 'Heartfelt, funny, and professional Christmas wishes and messages for every loved one.',
-    seoTitle: 'Merry Christmas 2026 Wishes & Messages Generator | RandomPickFlow',
+    seoTitle: 'Merry Christmas 2026 Wishes & Messages | RandomPickFlow',
     seoDescription:
-      'Generate meaningful Merry Christmas wishes for 2026. Browse heartfelt, funny, romantic, and professional Christmas messages, quotes, WhatsApp status, and greetings.',
+      'Generate Merry Christmas 2026 wishes. Browse heartfelt, funny, romantic, and professional messages, quotes, and WhatsApp greetings.',
     h1: 'Christmas Wishes Generator',
     intro:
       'Find the perfect words for Christmas 2026. Explore hundreds of original Christmas wishes, messages, quotes, and greetings tailored for friends, family, parents, colleagues, clients, and loved ones. Personalize with sender and recipient names, copy with one click, or turn your wish into a beautiful digital greeting card.',
@@ -190,9 +190,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-greeting-card-maker',
     badge: 'Christmas 2026',
     tagline: 'Create custom Christmas 2026 greeting cards with photo upload, festive fonts, and instant export.',
-    seoTitle: 'Free Christmas Card Maker 2026 – Personalize & Download | RandomPickFlow',
+    seoTitle: 'Free Christmas Card Maker 2026 & Download | RandomPickFlow',
     seoDescription:
-      'Design free Merry Christmas 2026 greeting cards online. Add your photo, custom festive text, choose premium holiday templates, and download high-resolution PNG or JPEG.',
+      'Design free Merry Christmas 2026 greeting cards online. Add your photo, customize festive text, choose templates, and download PNG or JPEG.',
     h1: 'Christmas Greeting Card Maker',
     intro:
       'Design stunning, high-resolution Christmas greeting cards for 2026 in seconds. Choose from elegant festive templates, personalize the greeting text and names, optionally add a family photo, and download your card for free. All photo rendering happens locally in your browser to keep your pictures completely private.',
@@ -260,9 +260,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-countdown',
     badge: 'Christmas 2026',
     tagline: 'Live countdown clock to Christmas Day 2026 with timezone selection and festive snow animation.',
-    seoTitle: 'Christmas Countdown 2026 – Days Until Christmas | RandomPickFlow',
+    seoTitle: 'Christmas Countdown 2026: Days Until Xmas | RandomPickFlow',
     seoDescription:
-      'Track how many days, hours, minutes, and seconds until Christmas Day 2026. Live interactive Christmas countdown timer with local timezones, fullscreen mode, and holiday snow.',
+      'Track days, hours, minutes, and seconds until Christmas Day 2026. Live countdown timer with local timezones, fullscreen mode, and snow.',
     h1: 'Christmas Countdown 2026',
     intro:
       'Watch the excitement build for Christmas 2026. Track the exact days, hours, minutes, and seconds remaining until December 25, 2026. Features automatic local timezone detection, global city selection, gentle holiday snowfall, fullscreen display mode for classrooms and parties, and celebration animations on Christmas Day.',
@@ -330,9 +330,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-gift-picker',
     badge: 'Christmas 2026',
     tagline: 'Discover thoughtful holiday gift ideas by budget, relationship, and interests or spin the gift wheel.',
-    seoTitle: 'Christmas Gift Ideas 2026 – Free Gift Picker | RandomPickFlow',
+    seoTitle: 'Christmas Gift Ideas 2026: Free Picker | RandomPickFlow',
     seoDescription:
-      'Find the perfect holiday presents with our free Christmas gift picker and gift wheel. Filter gift ideas by budget, age, and recipient for Secret Santa, family, and colleagues.',
+      'Find holiday presents with our free Christmas gift picker and gift wheel. Filter ideas by budget and recipient for Secret Santa and family.',
     h1: 'Christmas Gift Picker',
     intro:
       'Take the stress out of holiday shopping with our Christmas Gift Picker. Filter hundreds of creative gift ideas by budget, recipient relationship, and interests, or spin the interactive Christmas Gift Wheel to break decision paralysis and discover unique gifts for Secret Santa, family, friends, and co-workers.',
@@ -400,9 +400,9 @@ export const CHRISTMAS_2026_TOOLS: SeasonalToolMeta[] = [
     path: '/christmas-party-games',
     badge: 'Christmas 2026',
     tagline: 'Holiday truth or dare, festive trivia, charades, challenges, and party wheel for holiday gatherings.',
-    seoTitle: 'Christmas Party Games 2026 – Free Random Game Picker | RandomPickFlow',
+    seoTitle: 'Christmas Party Games 2026: Trivia & Wheel | RandomPickFlow',
     seoDescription:
-      'Play free online Christmas party games for family gatherings and office parties. Features Christmas trivia, holiday truth or dare, charades, challenges, and interactive party wheels.',
+      'Play free online Christmas party games for family and office parties: Christmas trivia, holiday truth or dare, charades, and party wheel.',
     h1: 'Christmas Party Games',
     intro:
       'Keep your holiday gathering entertaining and lively. RandomPickFlow’s Christmas Party Games hub brings together festive Truth or Dare, Christmas Trivia with live scoring, Holiday Charades and Pictionary prompts, Minute-to-Win-It challenges, and a dedicated Christmas Party Wheel for turns, toasts, and dares.',
@@ -474,9 +474,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-wishes-generator',
     badge: 'Happy New Year 2027',
     tagline: 'Original Happy New Year 2027 wishes in English, Hindi, Telugu, Tamil, and more languages.',
-    seoTitle: 'Happy New Year 2027 Wishes: Messages, Quotes & Status in Multiple Languages | RandomPickFlow',
+    seoTitle: 'Happy New Year 2027 Wishes in 9 Languages | RandomPickFlow',
     seoDescription:
-      'Generate original Happy New Year 2027 wishes, greetings, and quotes. Browse multilingual New Year messages for friends, family, and colleagues in English, Hindi, Telugu, and more.',
+      'Generate Happy New Year 2027 wishes and quotes in English, Hindi, Telugu, Tamil, Spanish, and more for friends, family, and colleagues.',
     h1: 'Happy New Year 2027 Wishes Generator',
     intro:
       'Welcome 2027 with warm, inspiring, and original New Year wishes. Explore carefully reviewed messages across multiple categories (Inspirational, Short, Funny, Romantic, and Professional) and authentic multilingual greetings in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, and Spanish. Personalize with names and share instantly.',
@@ -544,9 +544,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-wishes-with-name',
     badge: 'Happy New Year 2027',
     tagline: 'Create personalized Happy New Year 2027 greeting cards with your name and custom messages.',
-    seoTitle: 'Happy New Year 2027 Wishes With Name: Personalized Card Maker | RandomPickFlow',
+    seoTitle: 'New Year 2027 Wishes With Name Card Maker | RandomPickFlow',
     seoDescription:
-      'Create personalized Happy New Year 2027 wishes with your name. Choose premium 2027 card templates, customize messages, download high-res images, and share personalized greeting links.',
+      'Create personalized Happy New Year 2027 wishes with your name. Pick 2027 card templates, download high-res PNGs, or share greeting links.',
     h1: 'Happy New Year 2027 Wishes With Name',
     intro:
       'Send a memorable personal greeting for 2027. Enter your name and your recipient’s name, select a festive template (Midnight Gold, Champagne Fireworks, Neon Celebration), choose or write an inspiring message, and generate a customized greeting card. Download as a high-resolution image or share a private animated greeting link.',
@@ -614,9 +614,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-photo-maker',
     badge: 'Happy New Year 2027',
     tagline: 'Add your photo into festive 2027 photo frames for WhatsApp status, Instagram, and wallpaper.',
-    seoTitle: 'New Year Photo Maker 2027: Free Happy New Year Photo Frames & Editor | RandomPickFlow',
+    seoTitle: 'New Year Photo Maker 2027: Frames & Editor | RandomPickFlow',
     seoDescription:
-      'Create Happy New Year 2027 photos online with festive frames, custom text, and local browser processing. Perfect for WhatsApp status, Instagram posts, stories, and wallpapers.',
+      'Create Happy New Year 2027 photos online with festive frames and custom text in your browser. Ideal for WhatsApp status and Instagram.',
     h1: 'New Year Photo Maker 2027',
     intro:
       'Transform your favorite photos into celebration memories for 2027. Choose from premium Happy New Year 2027 frames, upload a picture from your device, adjust position and scale with easy touch controls, add custom greeting text, and download your festive image in seconds. All photo processing happens privately in your browser.',
@@ -684,9 +684,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-countdown',
     badge: 'Happy New Year 2027',
     tagline: 'Live countdown to 2027 with timezone selection, midnight fireworks, and fullscreen party mode.',
-    seoTitle: 'New Year Countdown 2027: Live Midnight Clock & Fireworks Timer | RandomPickFlow',
+    seoTitle: 'New Year Countdown 2027: Live Midnight Clock | RandomPickFlow',
     seoDescription:
-      'Countdown to Happy New Year 2027 live. Track days, hours, minutes, and seconds until 2027 with local timezone support, fullscreen party mode, fireworks, and midnight celebration.',
+      'Live countdown to Happy New Year 2027. Track days, hours, minutes, and seconds with global timezones, fullscreen mode, and confetti.',
     h1: 'New Year Countdown 2027',
     intro:
       'Count down every second to 2027. Experience a live, accurate countdown to midnight January 1, 2027. Features automatic local timezone detection, world timezone selector, fullscreen party display mode, interactive celebratory confetti, and celebration animations when the clock strikes midnight.',
@@ -754,9 +754,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-resolution-wheel',
     badge: 'Happy New Year 2027',
     tagline: 'Spin the wheel to discover inspiring 2027 resolutions across fitness, career, finance, and wellness.',
-    seoTitle: 'New Year Resolution Wheel 2027: Free Resolution Generator & Goals Picker | RandomPickFlow',
+    seoTitle: 'New Year Resolution Wheel 2027: Goals Picker | RandomPickFlow',
     seoDescription:
-      'Spin the 2027 New Year resolution wheel to discover actionable goals for fitness, career, finances, learning, and wellness. Customize entries or let chance pick your 2027 focus.',
+      'Spin the 2027 New Year resolution wheel for fitness, career, finance, and wellness goals. Customize slices or let chance pick your 2027 focus.',
     h1: 'New Year Resolution Wheel 2027',
     intro:
       'Make 2027 your most transformative year. Overcome resolution fatigue with our interactive New Year Resolution Wheel. Spin through curated, achievable goals spanning Health & Fitness, Career Growth, Financial Savings, Relationships, Mental Wellness, and New Skills, or customize the wheel with your personal ambitions.',
@@ -825,9 +825,9 @@ export const NEW_YEAR_2027_TOOLS: SeasonalToolMeta[] = [
     path: '/new-year-party-games',
     badge: 'Happy New Year 2027',
     tagline: 'New Year’s Eve truth or dare, 2026 year-in-review trivia, charades, and party wheel challenges.',
-    seoTitle: 'New Year Party Games 2027: NYE Trivia, Truth or Dare & Party Wheel | RandomPickFlow',
+    seoTitle: 'New Year Party Games 2027: NYE Trivia & Wheel | RandomPickFlow',
     seoDescription:
-      'Free New Year’s Eve party games for 2027 celebrations. Features NYE trivia, year-in-review questions, truth or dare, charades, minute-to-win-it challenges, and interactive party wheels.',
+      'Free New Year’s Eve party games for 2027: NYE trivia, reflection and dares, charades, minute challenges, and interactive party wheel.',
     h1: 'New Year Party Games 2027',
     intro:
       'Elevate your New Year’s Eve 2027 celebration. Whether hosting friends, ringing in the new year with family, or organizing an office send-off, this party suite provides Year-in-Review Trivia, NYE Truth or Dare, Charades prompts, Minute-to-Win-It challenges, and an interactive Party Wheel for party dares, toasts, and music duties.',

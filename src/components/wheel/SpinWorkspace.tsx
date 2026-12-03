@@ -766,7 +766,7 @@ export function SpinWorkspace({
                         className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                          <span data-no-translate="true" className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                             {rec.winners.map((w) => w.label).join(', ')}
                           </span>
                           <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
@@ -1051,8 +1051,22 @@ export function SpinWorkspace({
 
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Shareable links include all {entries.length} entries, weights, disabled states, and draw rules so anyone with the link can open this wheel.
+                Shareable links encode your configuration client-side in the URL fragment (<code className="font-mono text-[11px]">#wheel=</code>) and are never sent to our servers or search indexes.
               </p>
+
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3 space-y-1.5 text-xs">
+                <div className="font-semibold text-slate-800 dark:text-slate-200">What will be included in this link:</div>
+                <ul className="space-y-1 text-slate-600 dark:text-slate-400 list-disc pl-4">
+                  <li>Title: <strong className="text-slate-800 dark:text-slate-200">{wheelTitle}</strong></li>
+                  <li>Entries: <strong className="text-slate-800 dark:text-slate-200">{entries.length}</strong> items ({weightedMode ? 'weighted' : 'equal'} odds)</li>
+                  <li>Theme &amp; Reveal Style: <strong className="text-slate-800 dark:text-slate-200">{customization.themeId} / {customization.revealStyle}</strong></li>
+                  {entries.length > 0 && (
+                    <li className="truncate">
+                      Preview: {entries.slice(0, 4).map((e) => e.label).join(', ')}{entries.length > 4 ? ` (+${entries.length - 4} more)` : ''}
+                    </li>
+                  )}
+                </ul>
+              </div>
 
               <label className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                 <input

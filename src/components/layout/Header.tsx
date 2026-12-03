@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Check, ChevronDown, Home, Menu, Moon, Sun, X, Sparkles } from 'lucide-react';
+import { Check, ChevronDown, Globe, Home, Menu, Moon, Sun, X, Sparkles } from 'lucide-react';
 import { Logo } from './Logo';
 import { TOOLS } from '../../config/tools';
 import { ALL_SEASONAL_TOOLS, SEASONAL_EVENTS } from '../../config/seasonal';
 import { useAppStore } from '../../stores/useAppStore';
+import { normalizeLanguageCode, SITE_LANGUAGES } from '../../lib/i18n/languages';
 
 export function Header() {
   const { pathname, key } = useLocation();
-  const { theme, toggleTheme, presentationMode } = useAppStore();
+  const { theme, toggleTheme, presentationMode, preferredLanguage, setPreferredLanguage } = useAppStore();
+  const activeLang = normalizeLanguageCode(preferredLanguage);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -239,8 +241,27 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Zone 3: Theme Switcher + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Language Selector + Theme Switcher + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <label
+            data-no-translate="true"
+            className="inline-flex items-center gap-1 sm:gap-1.5 h-9 sm:h-10 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-violet-600 dark:text-violet-400 shrink-0" aria-hidden="true" />
+            <select
+              aria-label="Select website language"
+              value={activeLang}
+              onChange={(e) => setPreferredLanguage(e.target.value)}
+              className="bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer w-[62px] sm:w-auto truncate"
+            >
+              {SITE_LANGUAGES.map((lang) => (
+                <option key={lang.code} value={lang.code} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+                  {lang.nativeLabel}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <button
             type="button"
             onClick={toggleTheme}

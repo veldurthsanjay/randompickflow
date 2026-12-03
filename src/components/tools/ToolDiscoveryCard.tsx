@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { ToolMeta } from '../../types';
+import { useAppStore } from '../../stores/useAppStore';
 
 interface ToolDiscoveryCardProps {
   tool: ToolMeta;
@@ -24,17 +25,36 @@ export function ToolDiscoveryCard({
   eager = false,
 }: ToolDiscoveryCardProps) {
   const illustrationSrc = `/illustrations/${tool.slug}.svg`;
+  const favoriteTools = useAppStore((s) => s.favoriteTools);
+  const toggleFavoriteTool = useAppStore((s) => s.toggleFavoriteTool);
+  const isFav = favoriteTools.includes(tool.path);
 
   return (
-    <Link
-      to={tool.path}
-      aria-current={active ? 'page' : undefined}
-      className={`group flex flex-col h-full rounded-2xl border overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${
-        active
-          ? 'border-violet-500/80 dark:border-violet-500/70 bg-white dark:bg-slate-900 shadow-sm ring-1 ring-violet-500/20'
-          : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/75 hover:border-violet-400/90 dark:hover:border-violet-500/70 hover:shadow-md hover:-translate-y-0.5'
-      }`}
-    >
+    <div className="relative h-full">
+      {!compact && (
+        <button
+          type="button"
+          onClick={() => toggleFavoriteTool(tool.path)}
+          aria-label={isFav ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
+          aria-pressed={isFav}
+          className={`absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+            isFav
+              ? 'bg-amber-400/95 border-amber-500 text-slate-900 shadow-xs'
+              : 'bg-white/85 dark:bg-slate-900/85 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'
+          }`}
+        >
+          <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
+        </button>
+      )}
+      <Link
+        to={tool.path}
+        aria-current={active ? 'page' : undefined}
+        className={`group flex flex-col h-full rounded-2xl border overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${
+          active
+            ? 'border-violet-500/80 dark:border-violet-500/70 bg-white dark:bg-slate-900 shadow-sm ring-1 ring-violet-500/20'
+            : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/75 hover:border-violet-400/90 dark:hover:border-violet-500/70 hover:shadow-md hover:-translate-y-0.5'
+        }`}
+      >
       {/* Full-Width Edge-to-Edge Illustration Artwork Stage (exact 16:10 ratio, zero padding/letterboxing) */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-50 dark:bg-slate-950/70 border-b border-slate-100 dark:border-slate-800/80">
         <img
@@ -82,5 +102,6 @@ export function ToolDiscoveryCard({
         </div>
       </div>
     </Link>
+    </div>
   );
 }

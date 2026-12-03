@@ -98,17 +98,19 @@ class SoundEngine {
         const ctx = new AudioCtx();
         this.initGraph(ctx);
       }
-      if (this.ctx.state === 'suspended') {
+      const activeCtx = this.ctx;
+      if (!activeCtx) return null;
+      if (activeCtx.state === 'suspended') {
         if (!this.hasUserActivation()) return null;
-        void this.ctx.resume().catch(() => {});
+        void activeCtx.resume().catch(() => {});
         return null;
       }
       if (!this.compressor || !this.masterGain) {
-        this.initGraph(this.ctx);
+        this.initGraph(activeCtx);
       }
       const targetDest = this.compressor || this.masterGain;
-      return this.ctx.state === 'running' && targetDest
-        ? { ctx: this.ctx, dest: targetDest }
+      return activeCtx.state === 'running' && targetDest
+        ? { ctx: activeCtx, dest: targetDest }
         : null;
     } catch {
       return null;

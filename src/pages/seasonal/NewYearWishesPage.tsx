@@ -29,6 +29,8 @@ import {
 
 const LANGUAGES = NEW_YEAR_WISH_LANGUAGES;
 
+import { useAppStore } from '../../stores/useAppStore';
+
 const CATEGORIES = [
   { key: 'all', label: 'All Tones' },
   { key: 'inspirational', label: 'Inspirational' },
@@ -41,7 +43,8 @@ const CATEGORIES = [
 
 export function NewYearWishesPage() {
   const tool = getSeasonalToolByPath('/new-year-wishes-generator')!;
-  const [selectedLang, setSelectedLang] = useState('all');
+  const preferredLanguage = useAppStore((s) => s.preferredLanguage);
+  const selectedLang = !preferredLanguage || preferredLanguage === 'en' ? 'all' : preferredLanguage;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [recipient, setRecipient] = useState('Alex');
   const [sender, setSender] = useState('Jordan');
@@ -103,7 +106,6 @@ export function NewYearWishesPage() {
   };
 
   const handleReset = () => {
-    setSelectedLang('all');
     setSelectedCategory('all');
     setRecipient('Alex');
     setSender('Jordan');
@@ -185,27 +187,6 @@ export function NewYearWishesPage() {
                     className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
-              </div>
-
-              {/* Language Selector */}
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Language
-                </label>
-                <select
-                  value={selectedLang}
-                  onChange={(e) => {
-                    setSelectedLang(e.target.value);
-                    setActiveIndex(0);
-                  }}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                >
-                  {LANGUAGES.map((l) => (
-                    <option key={l.code} value={l.code}>
-                      {l.name}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {/* Tone / Category Selector */}

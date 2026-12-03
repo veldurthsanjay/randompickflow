@@ -21,6 +21,9 @@ import { getToolBySlug } from '../config/tools';
 import { generateBalancedTeams } from '../lib/random/engine';
 import { sanitizeLabel } from '../lib/security/sanitize';
 import { copyToClipboard, exportReportToPdf, exportRowsToCsv } from '../lib/export/exporter';
+import { downloadTeamResultImagePng } from '../lib/export/share';
+import { ShareActions } from '../components/share/ShareActions';
+import { SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics/tracker';
 import { TeamConstraint, TeamGenerationResult, TeamParticipant } from '../types';
 
@@ -427,7 +430,25 @@ export function TeamGeneratorPage() {
                   <div className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                     <strong className="text-slate-900 dark:text-slate-100">{result.teams.length} teams</strong> generated from {participants.length} participants
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadTeamResultImagePng({
+                          heading: 'Generated Teams',
+                          teams: result.teams.map((t) => ({
+                            name: t.name,
+                            captain: t.members.find((m) => m.id === t.captainId)?.name,
+                            members: t.members.map((m) => ({ label: m.name })),
+                          })),
+                          timestamp: result.timestamp,
+                        });
+                        trackEvent('result_exported', { tool: 'random-team-generator', export_format: 'png' });
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                      <span>PNG Image</span>
+                    </button>
                     <button
                       type="button"
                       onClick={handleExportCsv}
@@ -446,6 +467,13 @@ export function TeamGeneratorPage() {
                     </button>
                   </div>
                 </div>
+
+                <ShareActions
+                  title="Random Team Generator | RandomPickFlow"
+                  shareText={`Generated ${result.teams.length} balanced teams from ${participants.length} participants using RandomPickFlow`}
+                  url={`${SITE_CONFIG.url}/random-team-generator`}
+                  toolSlug="random-team-generator"
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {result.teams.map((team) => {

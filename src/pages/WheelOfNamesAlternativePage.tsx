@@ -140,8 +140,8 @@ export function WheelOfNamesAlternativePage() {
   return (
     <>
       <SeoHead
-        title="Wheel of Names Alternative: Feature Comparison & Migration | RandomPickFlow"
-        description="Looking for a Wheel of Names alternative? Compare RandomPickFlow vs Wheel of Names and Picker Wheel: 6 reveal styles, PDF/Word/Excel import, teams, and zero login."
+        title="Free Wheel of Names Alternative | RandomPickFlow"
+        description="Compare RandomPickFlow vs Wheel of Names and Picker Wheel: 6 reveal styles, PDF/Word/Excel import, balanced teams, and zero login."
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Wheel of Names Alternative', path: '/wheel-of-names-alternative' },

@@ -9,9 +9,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Spin Wheel',
     category: 'Wheel',
     tagline: 'Free spin the wheel online tool, custom wheel spinner, and random wheel spinner with weighted odds and sound effects.',
-    seoTitle: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Wheel Spinner | RandomPickFlow',
+    seoTitle: 'Spin the Wheel Online: Free Custom Wheel | RandomPickFlow',
     seoDescription:
-      'Spin the wheel online with our free spin the wheel tool and custom wheel spinner. Create an online spinning wheel, random wheel spinner, or picker wheel with fair odds.',
+      'Spin the wheel online with our free custom wheel spinner. Create a fair picker wheel with weighted odds, 6 reveal styles, and spreadsheet import.',
     intro:
       'RandomPickFlow is a free spin the wheel online tool, wheel spinner, and random choice picker. Create a custom wheel spinner or online spinning wheel with weighted odds, sound effects, 6 reveal styles, and smart spreadsheet import. Whether you need a spinning wheel for games or a spin wheel for quick decisions, get fair results in seconds.',
     howToSteps: [
@@ -75,9 +75,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Name Picker',
     category: 'Names & Teams',
     tagline: 'Pick a random name or draw multiple winners with a random name picker, name picker wheel, or shuffle reveal.',
-    seoTitle: 'Random Name Picker: Fair Name Picker Wheel & Generator | RandomPickFlow',
+    seoTitle: 'Random Name Picker: Fair Name Wheel & Draw | RandomPickFlow',
     seoDescription:
-      'Free online random name picker and random name generator. Pick a random name, spin a name picker wheel, and draw multiple unique winners with this fair random picker.',
+      'Free online random name picker and winner generator. Draw one or multiple unique names, spin a name wheel, or use Name Shuffle and Spotlight reveals.',
     intro:
       'Need to pick a random name fairly? Our free random name picker and random name generator handles rosters of any size. Use this random picker to draw single or multiple winners, spin a name picker wheel, eliminate drawn names automatically, or switch between Name Shuffle and Spotlight reveals.',
     howToSteps: [
@@ -123,9 +123,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Team Generator',
     category: 'Names & Teams',
     tagline: 'Free random team generator, group generator, and team randomizer with captains, skill balancing, and pairing rules.',
-    seoTitle: 'Random Team Generator: Free Group Generator & Team Randomizer | RandomPickFlow',
+    seoTitle: 'Random Team Generator: Balanced Squad Maker | RandomPickFlow',
     seoDescription:
-      'Free random team generator and random group generator. Split rosters with this team generator, team randomizer, and random team picker into balanced squads.',
+      'Free random team and group generator. Split rosters into balanced squads by team count or group size with captains, skill balancing, and pairing rules.',
     intro:
       'Form balanced squads in seconds with our free random team generator and random group generator. Whether you need a team generator, team randomizer, random team picker, or team picker wheel mode, split any roster by team count or group size, pick team captains, balance by skill or role, and apply keep-together or keep-apart rules.',
     howToSteps: [
@@ -176,9 +176,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Number Picker',
     category: 'Numbers & Games',
     tagline: 'Fair random number generator and number picker with 1 to 100 presets, custom ranges, and no repeats.',
-    seoTitle: 'Random Number Generator: Online Number Picker (1 to 100) | RandomPickFlow',
+    seoTitle: 'Random Number Generator: 1 to 100 Picker | RandomPickFlow',
     seoDescription:
-      'Free random number generator and random number picker. Generate random numbers 1 to 100 or custom ranges with no duplicates, decimals, sorting, and CSV export.',
+      'Free online random number generator. Pick numbers from 1 to 100 or custom ranges with no duplicates, decimal precision, sorting, and CSV export.',
     intro:
       'Generate fair random numbers across any range with our free random number generator and number picker. Use quick presets like random number 1 to 100, generate unique numbers with no duplicates, support decimals, and sort results instantly.',
     howToSteps: [
@@ -271,9 +271,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Giveaway Picker',
     category: 'Names & Teams',
     tagline: 'Fair giveaway picker, random winner picker, and raffle winner picker with backup winners and verified draw receipts.',
-    seoTitle: 'Giveaway Picker: Fair Random Winner Picker & Raffle Draw | RandomPickFlow',
+    seoTitle: 'Giveaway Picker: Fair Random Winner & Raffle | RandomPickFlow',
     seoDescription:
-      'Free giveaway picker, random winner picker, and raffle winner picker. Run an online lucky draw or raffle with primary winners, backups, and verified draw receipts.',
+      'Free giveaway and raffle winner picker. Run transparent online lucky draws with primary winners, backup alternates, and verified draw receipts.',
     intro:
       'Run transparent, verified contests with our free giveaway picker and random winner picker. Ideal for social media raffles, community events, and online lucky draws, our random winner generator selects primary winners plus reserve alternates and generates timestamped draw receipts.',
     howToSteps: [
@@ -319,9 +319,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Classroom Mode',
     category: 'Education',
     tagline: 'Teacher-ready random student picker, student name picker, and classroom name picker with participation fairness tracking.',
-    seoTitle: 'Random Student Picker: Classroom Name Picker & Student Selector | RandomPickFlow',
+    seoTitle: 'Random Student Picker: Classroom Name Selector | RandomPickFlow',
     seoDescription:
-      'Free random student picker and classroom name picker for teachers. Use this random student selector and student name picker to track fairness, rosters, and quiz prompts.',
+      'Free classroom student picker for teachers. Manage class rosters, track participation with Fairness Mode, exclude absent students, and pair quiz prompts.',
     intro:
       'Built specifically for educators, our classroom random picker and random student selector ensures equitable participation. Manage multiple class rosters, track calling history with Fairness Mode, temporarily mark absent students, and pair picks with discussion prompts.',
     howToSteps: [
@@ -367,9 +367,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Coin Flip',
     category: 'Numbers & Games',
     tagline: 'Instant coin flip online tool. Flip a coin with 3D animation, custom labels, and 1 to 10 coins.',
-    seoTitle: 'Coin Flip Online: Flip a Coin with 3D Heads or Tails | RandomPickFlow',
+    seoTitle: 'Coin Flip Online: 3D Heads or Tails Toss | RandomPickFlow',
     seoDescription:
-      'Instant coin flip online tool. Flip a coin with realistic 3D animation, toss 1 to 10 coins simultaneously, customize labels, and track Heads vs Tails percentages.',
+      'Instant 3D coin flip online tool. Toss 1 to 10 virtual coins simultaneously, customize Heads or Tails labels, and track live session percentages.',
     intro:
       'Make quick decisions with our free coin flip online tool. Flip a coin with realistic 3D motion and sound, toss up to 10 coins at once, customize Heads and Tails labels, and track live session statistics.',
     howToSteps: [
@@ -415,9 +415,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Dice Roller',
     category: 'Numbers & Games',
     tagline: 'Virtual dice roller online: roll a dice online with 3D D4, D6, D8, D10, D12, D20, and D100 dice.',
-    seoTitle: 'Dice Roller Online: Roll a Dice Online (D6 & RPG Dice) | RandomPickFlow',
+    seoTitle: 'Dice Roller Online: 3D D6 & RPG Dice | RandomPickFlow',
     seoDescription:
-      'Free 3D dice roller online. Roll a dice online with D4, D6, D8, D10, D12, D20, and D100 dice, roll up to 20 dice at once, add modifiers, and see instant totals.',
+      'Free 3D dice roller online. Roll D4, D6, D8, D10, D12, D20, and D100 dice, roll up to 20 dice at once, add modifiers, and view instant totals.',
     intro:
       'Roll a dice online with our full-featured 3D dice roller online. Roll classic 6-sided dice for board games or polyhedral RPG dice (D4, D6, D8, D10, D12, D20, D100) for tabletop campaigns, complete with quantity controls and modifiers.',
     howToSteps: [
@@ -511,9 +511,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Color Picker',
     category: 'Numbers & Games',
     tagline: 'Free random color generator and color picker with palette locking, contrast checks, and CSS export.',
-    seoTitle: 'Random Color Generator: Color Picker & Palette Builder | RandomPickFlow',
+    seoTitle: 'Random Color Generator: Hex & Palette Picker | RandomPickFlow',
     seoDescription:
-      'Free random color generator and random color picker. Generate 1 to 6 harmonious colors, lock favorite swatches, test contrast, and copy HEX, RGB, and CSS.',
+      'Free random color generator. Create 1 to 6 harmonious colors, lock favorite swatches, test WCAG contrast, and copy HEX, RGB, HSL, or CSS.',
     intro:
       'Generate beautiful color palettes with our free random color generator and random color picker. Generate 1 to 6 coordinated swatches, lock your favorites while refreshing others, verify WCAG text readability, and copy HEX, RGB, HSL, or CSS codes.',
     howToSteps: [
@@ -607,9 +607,9 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'Image Picker',
     category: 'Wheel',
     tagline: 'Free random image picker and image picker wheel: upload photos, menus, or cards for visual selection.',
-    seoTitle: 'Random Image Picker: Image Picker Wheel & Photo Selector | RandomPickFlow',
+    seoTitle: 'Random Image Picker: Photo & Picture Selector | RandomPickFlow',
     seoDescription:
-      'Free random image picker and image picker wheel. Upload your own photos or use starter image cards to choose random pictures with smooth spotlight reveal.',
+      'Free online random image picker. Upload your own photos or use starter image cards to choose random pictures with spotlight reveal.',
     intro:
       'Make decisions visually with our free random image picker and image picker wheel. Upload your own photos, prize pictures, flashcards, or food menus, or try our built-in starter gallery with smooth spotlight animation.',
     howToSteps: [
@@ -655,7 +655,7 @@ export const TOOLS: ToolMeta[] = [
     shortName: 'PickFlow',
     category: 'Workflows',
     tagline: 'Visual multi-step random decision maker: import, filter, pick winners, and generate teams.',
-    seoTitle: 'PickFlow Builder: Multi-Step Random Selection Studio | RandomPickFlow',
+    seoTitle: 'PickFlow Builder: Multi-Step Decision Flows | RandomPickFlow',
     seoDescription:
       'Connect multi-step random selection workflows. Import data, filter, pick winners, split into teams, assign captains, and export results in one visual studio.',
     intro:

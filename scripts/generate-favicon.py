@@ -49,5 +49,19 @@ def generate_favicon():
     favicon_96.save("public/favicon.png", format="PNG", optimize=True)
     print(f"Generated public/favicon.png: size={favicon_96.size}, mode={favicon_96.mode}")
 
+    # Generate 192x192 and 512x512 PWA icons
+    for sz in (192, 512):
+        icon = img.resize((sz, sz), Image.Resampling.LANCZOS)
+        out_path = f"public/icon-{sz}.png"
+        icon.save(out_path, format="PNG", optimize=True)
+        print(f"Generated {out_path}: size={icon.size}, mode={icon.mode}")
+
+    # Generate 180x180 Apple touch icon on opaque #0F172A background
+    apple_bg = Image.new("RGBA", (W, H), (15, 23, 42, 255))
+    apple_bg.alpha_composite(img)
+    apple_180 = apple_bg.convert("RGB").resize((180, 180), Image.Resampling.LANCZOS)
+    apple_180.save("public/apple-touch-icon.png", format="PNG", optimize=True)
+    print(f"Generated public/apple-touch-icon.png: size={apple_180.size}, mode={apple_180.mode}")
+
 if __name__ == "__main__":
     generate_favicon()

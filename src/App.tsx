@@ -6,6 +6,9 @@ import { ConsentBanner } from './components/layout/ConsentBanner';
 import { ConsentModal } from './components/layout/ConsentModal';
 import { AdProvider } from './components/ads/AdProvider';
 import { useWheelStore } from './stores/useWheelStore';
+import { useAppStore } from './stores/useAppStore';
+import { applySiteLanguage } from './lib/i18n/domTranslator';
+import { normalizeLanguageCode } from './lib/i18n/languages';
 import { trackPageView } from './lib/analytics/tracker';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -73,6 +76,9 @@ const ContactPage = lazy(() =>
 );
 const WheelOfNamesAlternativePage = lazy(() =>
   import('./pages/WheelOfNamesAlternativePage').then((m) => ({ default: m.WheelOfNamesAlternativePage }))
+);
+const EmbedToolPage = lazy(() =>
+  import('./pages/EmbedToolPage').then((m) => ({ default: m.EmbedToolPage }))
 );
 
 // Route-based code splitting for Seasonal Tools
@@ -154,6 +160,71 @@ function RouteFallback() {
   );
 }
 
+function AppShell() {
+  const { pathname } = useLocation();
+  const isEmbed = pathname.startsWith('/embed/');
+  const preferredLanguage = useAppStore((s) => s.preferredLanguage);
+
+  useEffect(() => {
+    void applySiteLanguage(normalizeLanguageCode(preferredLanguage));
+  }, [preferredLanguage, pathname]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100">
+      {!isEmbed && <Header />}
+      <main className="flex-1">
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/random-name-picker" element={<RandomNamePickerPage />} />
+            <Route path="/random-team-generator" element={<TeamGeneratorPage />} />
+            <Route path="/random-number-generator" element={<NumberGeneratorPage />} />
+            <Route path="/yes-or-no-wheel" element={<YesNoWheelPage />} />
+            <Route path="/giveaway-picker" element={<GiveawayPickerPage />} />
+            <Route path="/random-image-picker" element={<ImagePickerPage />} />
+            <Route path="/classroom-picker" element={<ClassroomPickerPage />} />
+            <Route path="/coin-flip" element={<CoinFlipPage />} />
+            <Route path="/dice-roller" element={<DiceRollerPage />} />
+            <Route path="/random-letter-generator" element={<LetterGeneratorPage />} />
+            <Route path="/random-color-picker" element={<ColorPickerPage />} />
+            <Route path="/random-date-generator" element={<DateGeneratorPage />} />
+            <Route path="/pickflow" element={<PickFlowPage />} />
+            <Route path="/templates" element={<TemplatesPage />} />
+            <Route path="/saved-wheels" element={<SavedWheelsPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+            <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/wheel-of-names-alternative" element={<WheelOfNamesAlternativePage />} />
+            <Route path="/embed/:slug" element={<EmbedToolPage />} />
+            {/* Seasonal Tools Routes */}
+            <Route path="/seasonal-tools" element={<SeasonalToolsHubPage />} />
+            <Route path="/christmas-2026" element={<ChristmasHubPage />} />
+            <Route path="/secret-santa-generator" element={<SecretSantaPage />} />
+            <Route path="/christmas-wishes-generator" element={<ChristmasWishesPage />} />
+            <Route path="/christmas-greeting-card-maker" element={<ChristmasGreetingCardPage />} />
+            <Route path="/christmas-countdown" element={<ChristmasCountdownPage />} />
+            <Route path="/christmas-gift-picker" element={<ChristmasGiftPickerPage />} />
+            <Route path="/christmas-party-games" element={<ChristmasPartyGamesPage />} />
+            <Route path="/happy-new-year-2027" element={<NewYearHubPage />} />
+            <Route path="/new-year-wishes-generator" element={<NewYearWishesPage />} />
+            <Route path="/new-year-wishes-with-name" element={<NewYearWishesWithNamePage />} />
+            <Route path="/new-year-photo-maker" element={<NewYearPhotoMakerPage />} />
+            <Route path="/new-year-countdown" element={<NewYearCountdownPage />} />
+            <Route path="/new-year-resolution-wheel" element={<NewYearResolutionWheelPage />} />
+            <Route path="/new-year-party-games" element={<NewYearPartyGamesPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      {!isEmbed && <Footer />}
+      {!isEmbed && <ConsentBanner />}
+      {!isEmbed && <ConsentModal />}
+    </div>
+  );
+}
+
 export default function App() {
   const hydrate = useWheelStore((s) => s.hydrate);
 
@@ -166,57 +237,7 @@ export default function App() {
       <AdProvider>
         <ScrollToTop />
         <RoutePageViewTracker />
-        <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100">
-          <Header />
-          <main className="flex-1">
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/random-name-picker" element={<RandomNamePickerPage />} />
-                <Route path="/random-team-generator" element={<TeamGeneratorPage />} />
-                <Route path="/random-number-generator" element={<NumberGeneratorPage />} />
-                <Route path="/yes-or-no-wheel" element={<YesNoWheelPage />} />
-                <Route path="/giveaway-picker" element={<GiveawayPickerPage />} />
-                <Route path="/random-image-picker" element={<ImagePickerPage />} />
-                <Route path="/classroom-picker" element={<ClassroomPickerPage />} />
-                <Route path="/coin-flip" element={<CoinFlipPage />} />
-                <Route path="/dice-roller" element={<DiceRollerPage />} />
-                <Route path="/random-letter-generator" element={<LetterGeneratorPage />} />
-                <Route path="/random-color-picker" element={<ColorPickerPage />} />
-                <Route path="/random-date-generator" element={<DateGeneratorPage />} />
-                <Route path="/pickflow" element={<PickFlowPage />} />
-                <Route path="/templates" element={<TemplatesPage />} />
-                <Route path="/saved-wheels" element={<SavedWheelsPage />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-                <Route path="/terms-of-service" element={<TermsOfServicePage />} />
-                <Route path="/cookie-policy" element={<CookiePolicyPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/wheel-of-names-alternative" element={<WheelOfNamesAlternativePage />} />
-                {/* Seasonal Tools Routes */}
-                <Route path="/seasonal-tools" element={<SeasonalToolsHubPage />} />
-                <Route path="/christmas-2026" element={<ChristmasHubPage />} />
-                <Route path="/secret-santa-generator" element={<SecretSantaPage />} />
-                <Route path="/christmas-wishes-generator" element={<ChristmasWishesPage />} />
-                <Route path="/christmas-greeting-card-maker" element={<ChristmasGreetingCardPage />} />
-                <Route path="/christmas-countdown" element={<ChristmasCountdownPage />} />
-                <Route path="/christmas-gift-picker" element={<ChristmasGiftPickerPage />} />
-                <Route path="/christmas-party-games" element={<ChristmasPartyGamesPage />} />
-                <Route path="/happy-new-year-2027" element={<NewYearHubPage />} />
-                <Route path="/new-year-wishes-generator" element={<NewYearWishesPage />} />
-                <Route path="/new-year-wishes-with-name" element={<NewYearWishesWithNamePage />} />
-                <Route path="/new-year-photo-maker" element={<NewYearPhotoMakerPage />} />
-                <Route path="/new-year-countdown" element={<NewYearCountdownPage />} />
-                <Route path="/new-year-resolution-wheel" element={<NewYearResolutionWheelPage />} />
-                <Route path="/new-year-party-games" element={<NewYearPartyGamesPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-          <ConsentBanner />
-          <ConsentModal />
-        </div>
+        <AppShell />
       </AdProvider>
     </BrowserRouter>
   );

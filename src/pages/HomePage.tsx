@@ -11,6 +11,7 @@ import { WHEEL_TEMPLATES } from '../config/templates';
 import { useWheelStore } from '../stores/useWheelStore';
 import { useAppStore } from '../stores/useAppStore';
 import { trackEvent } from '../lib/analytics/tracker';
+import { InstallAppModal } from '../components/pwa/InstallAppModal';
 import { ToolMeta } from '../types';
 
 const TOOL_CATEGORY_FILTERS: Array<'All' | ToolMeta['category']> = [
@@ -25,8 +26,30 @@ const TOOL_CATEGORY_FILTERS: Array<'All' | ToolMeta['category']> = [
 export function HomePage() {
   const tool = getToolBySlug('spin-the-wheel')!;
   const loadTemplate = useWheelStore((s) => s.loadTemplate);
-  const presentationMode = useAppStore((s) => s.presentationMode);
+  const {
+    presentationMode,
+    recentTools,
+    favoriteTools,
+    deferredInstallPrompt,
+    isAppInstalled,
+    clearLocalPreferences,
+  } = useAppStore();
   const [selectedCategory, setSelectedCategory] = useState<'All' | ToolMeta['category']>('All');
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
+
+  const quickTools = Array.from(new Set([...favoriteTools, ...recentTools]))
+    .map((p) => TOOLS.find((t) => t.path === p))
+    .filter((t): t is ToolMeta => Boolean(t))
+    .slice(0, 5);
+
+  const handleInstallApp = async () => {
+    const promptEvt = deferredInstallPrompt as { prompt?: () => Promise<void> } | null;
+    if (promptEvt && typeof promptEvt.prompt === 'function') {
+      await promptEvt.prompt();
+      return;
+    }
+    setInstallGuideOpen(true);
+  };
 
   const popularTemplates = WHEEL_TEMPLATES.slice(0, 8);
   const visibleTools =
@@ -61,6 +84,60 @@ export function HomePage() {
 
       {!presentationMode && (
         <>
+          {/* Compact Returning Visitor Quick Access & Seasonal Discovery Strip */}
+          <section
+            aria-label="Quick access and seasonal tools"
+            className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-6 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-violet-700 dark:text-violet-400">Holiday 2026–2027:</span>
+              <Link
+                to="/christmas-2026"
+                onClick={() => trackEvent('seasonal_conversion', { event_category: 'christmas-2026' })}
+                className="px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 font-medium hover:bg-emerald-100/80"
+              >
+                Christmas 2026 Tools
+              </Link>
+              <Link
+                to="/happy-new-year-2027"
+                onClick={() => trackEvent('seasonal_conversion', { event_category: 'happy-new-year-2027' })}
+                className="px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 font-medium hover:bg-amber-100/80"
+              >
+                Happy New Year 2027
+              </Link>
+              {quickTools.map((qt) => (
+                <Link
+                  key={qt.id}
+                  to={qt.path}
+                  className="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-medium hover:border-violet-400"
+                >
+                  {qt.shortName}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              {!isAppInstalled && (
+                <button
+                  type="button"
+                  onClick={() => void handleInstallApp()}
+                  className="px-3 py-1 rounded-full bg-violet-600 hover:bg-violet-700 text-white font-semibold cursor-pointer"
+                >
+                  Install RandomPickFlow
+                </button>
+              )}
+              {(recentTools.length > 0 || favoriteTools.length > 0) && (
+                <button
+                  type="button"
+                  onClick={clearLocalPreferences}
+                  className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline underline-offset-2 cursor-pointer"
+                >
+                  Clear preferences
+                </button>
+              )}
+            </div>
+          </section>
+
           {/* Illustrated 14-Tool Discovery Gallery */}
           <section aria-label="RandomPickFlow tool suite" className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-12">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
@@ -285,6 +362,8 @@ export function HomePage() {
           <ToolContentSection tool={tool} />
         </>
       )}
+
+      <InstallAppModal open={installGuideOpen} onClose={() => setInstallGuideOpen(false)} />
     </>
   );
 }

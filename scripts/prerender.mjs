@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const SITE_URL = String(process.env.VITE_SITE_URL || 'https://randompickflow.online').replace(/\/+$/, '');
-const DIST_DIR = path.resolve(import.meta.dirname, '..', 'dist');
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const MANIFEST_PATH = path.join(import.meta.dirname, 'sitemap-manifest.json');
 const ADSENSE_PUBLISHER_REGEX = /^ca-pub-\d{16}$/;
 const RAW_PUBLISHER_ID = String(
   process.env.VITE_ADSENSE_PUBLISHER_ID || 'ca-pub-7206665019755267'
@@ -21,7 +25,7 @@ const VALID_PUBLISHER_ID = ADSENSE_PUBLISHER_REGEX.test(RAW_PUBLISHER_ID) ? RAW_
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'Spin the Wheel Online: Free Custom Wheel Spinner & Random Picker | RandomPickFlow',
+    title: 'Spin the Wheel Online: Free Custom Wheel | RandomPickFlow',
     description:
       'Spin the wheel online with our free custom wheel spinner. Create a fair picker wheel with weighted odds, 6 reveal styles, and spreadsheet import.',
     heading: 'Spin the Wheel',
@@ -61,7 +65,7 @@ const PUBLIC_ROUTES = [
       'Smart Import for CSV, TXT, Excel (.xlsx), Word (.docx), PDF, Google Sheets, and photos via OCR',
       'Weighted random wheel odds, multi-winner elimination mode, themes, and full-screen presentation',
     ],
-    relatedSlugs: ['wheel-of-names-alternative', 'random-name-picker', 'giveaway-picker', 'yes-or-no-wheel', 'pickflow'],
+    relatedSlugs: ['wheel-of-names-alternative', 'random-name-picker', 'giveaway-picker', 'yes-or-no-wheel', 'pickflow', 'christmas-2026', 'happy-new-year-2027'],
     faqs: [
       {
         q: 'Is the RandomPickFlow spinning wheel genuinely random?',
@@ -83,7 +87,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-name-picker',
-    title: 'Random Name Picker: Fair Name Wheel & Winner Generator | RandomPickFlow',
+    title: 'Random Name Picker: Fair Name Wheel & Draw | RandomPickFlow',
     description:
       'Free online random name picker and winner generator. Draw one or multiple unique names, spin a name wheel, or use Name Shuffle and Spotlight reveals.',
     heading: 'Random Name Picker',
@@ -129,7 +133,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-team-generator',
-    title: 'Random Team Generator: Free Balanced Group & Squad Maker | RandomPickFlow',
+    title: 'Random Team Generator: Balanced Squad Maker | RandomPickFlow',
     description:
       'Free random team and group generator. Split rosters into balanced squads by team count or group size with captains, skill balancing, and pairing rules.',
     heading: 'Random Team Generator',
@@ -179,7 +183,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-number-generator',
-    title: 'Random Number Generator: Online Number Picker (1 to 100) | RandomPickFlow',
+    title: 'Random Number Generator: 1 to 100 Picker | RandomPickFlow',
     description:
       'Free online random number generator. Pick numbers from 1 to 100 or custom ranges with no duplicates, decimal precision, sorting, and CSV export.',
     heading: 'Random Number Generator',
@@ -264,7 +268,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/giveaway-picker',
-    title: 'Giveaway Picker: Fair Random Winner & Raffle Draw | RandomPickFlow',
+    title: 'Giveaway Picker: Fair Random Winner & Raffle | RandomPickFlow',
     description:
       'Free giveaway and raffle winner picker. Run transparent online lucky draws with primary winners, backup alternates, and verified draw receipts.',
     heading: 'Giveaway Winner Picker',
@@ -349,7 +353,7 @@ const PUBLIC_ROUTES = [
     path: '/classroom-picker',
     title: 'Random Student Picker: Classroom Name Selector | RandomPickFlow',
     description:
-      'Free classroom student picker for teachers. Manage class rosters, track participation with Fairness Mode, exclude absent students, and pair picks with quiz prompts.',
+      'Free classroom student picker for teachers. Manage class rosters, track participation with Fairness Mode, exclude absent students, and pair quiz prompts.',
     heading: 'Random Student Picker',
     summary:
       'Teacher-ready classroom picker with class rosters, participation fairness tracking, and question banks.',
@@ -389,9 +393,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/coin-flip',
-    title: 'Coin Flip Online: Flip a Coin with 3D Heads or Tails | RandomPickFlow',
+    title: 'Coin Flip Online: 3D Heads or Tails Toss | RandomPickFlow',
     description:
-      'Instant coin flip online tool. Flip a coin with realistic 3D animation, toss 1 to 10 coins simultaneously, customize labels, and track Heads vs Tails percentages.',
+      'Instant 3D coin flip online tool. Toss 1 to 10 virtual coins simultaneously, customize Heads or Tails labels, and track live session percentages.',
     heading: 'Coin Flip Online',
     summary:
       'Flip a coin online with realistic 3D animation, custom labels, and 1 to 10 coin toss counts.',
@@ -430,9 +434,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/dice-roller',
-    title: 'Dice Roller Online: Roll a Dice Online (D6 & RPG Dice) | RandomPickFlow',
+    title: 'Dice Roller Online: 3D D6 & RPG Dice | RandomPickFlow',
     description:
-      'Free 3D dice roller online. Roll a dice online with D4, D6, D8, D10, D12, D20, and D100 dice, roll up to 20 dice at once, add modifiers, and see instant totals.',
+      'Free 3D dice roller online. Roll D4, D6, D8, D10, D12, D20, and D100 dice, roll up to 20 dice at once, add modifiers, and view instant totals.',
     heading: 'Dice Roller Online',
     summary:
       'Roll a dice online with 3D virtual D4, D6, D8, D10, D12, D20, and D100 dice and modifier totals.',
@@ -471,7 +475,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-letter-generator',
-    title: 'Random Letter Generator: Free A to Z Letter Picker | RandomPickFlow',
+    title: 'Random Letter Generator: A to Z Picker | RandomPickFlow',
     description:
       'Free random letter generator and random letter picker from A to Z. Filter vowels or consonants, exclude letters, prevent repeats, and draw multiple letters.',
     heading: 'Random Letter Generator',
@@ -508,7 +512,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-color-picker',
-    title: 'Random Color Generator: Hex, RGB & Palette Picker | RandomPickFlow',
+    title: 'Random Color Generator: Hex & Palette Picker | RandomPickFlow',
     description:
       'Free random color generator. Generate random colors with HEX, RGB, HSL values, color name matching, contrast ratios, and copy-ready CSS palettes.',
     heading: 'Random Color Generator',
@@ -545,7 +549,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/random-date-generator',
-    title: 'Random Date Generator: Date Range & Birthday Picker | RandomPickFlow',
+    title: 'Random Date Generator: Pick Dates & Weekdays | RandomPickFlow',
     description:
       'Free random date generator. Pick random dates between two dates, generate weekdays or weekends only, format in ISO or US style, and export date batches.',
     heading: 'Random Date Generator',
@@ -623,9 +627,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/templates',
-    title: 'Wheel Templates: 12 Ready-to-Spin Picker Wheel Presets | RandomPickFlow',
+    title: 'Wheel Templates: 12 Ready-to-Spin Presets | RandomPickFlow',
     description:
-      'Browse 12 ready-to-spin wheel templates and random choice picker presets for classrooms, giveaways, dinner decisions, games, and team icebreakers.',
+      'Browse 12 ready-to-spin wheel templates for classrooms, giveaways, dinner decisions, games, and team icebreakers.',
     heading: 'Wheel Templates Library',
     summary:
       'Preview any ready-made picker wheel template or random choice picker preset and start spinning immediately.',
@@ -754,9 +758,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/wheel-of-names-alternative',
-    title: 'Wheel of Names Alternative: Feature Comparison & Migration | RandomPickFlow',
+    title: 'Free Wheel of Names Alternative | RandomPickFlow',
     description:
-      'Looking for a Wheel of Names alternative? Compare RandomPickFlow vs Wheel of Names and Picker Wheel: 6 reveal styles, PDF/Word/Excel import, teams, and zero login.',
+      'Compare RandomPickFlow vs Wheel of Names and Picker Wheel: 6 reveal styles, PDF/Word/Excel import, balanced teams, and zero login.',
     heading: 'The Modern Wheel of Names Alternative',
     summary:
       'Objective feature comparison and 30-second migration guide between RandomPickFlow, Wheel of Names, and Picker Wheel.',
@@ -864,9 +868,9 @@ const PUBLIC_ROUTES = [
   // --- Seasonal Tools (Christmas 2026 & Happy New Year 2027) ---
   {
     path: '/seasonal-tools',
-    title: 'Seasonal Tools: Free Holiday, Christmas & New Year Pickers | RandomPickFlow',
+    title: 'Seasonal Tools: Christmas & New Year 2027 | RandomPickFlow',
     description:
-      'Discover free seasonal online tools for Christmas 2026 and Happy New Year 2027. Includes Secret Santa generator, holiday wishes, greeting cards, resolution wheels, and live countdown timers.',
+      'Free seasonal tools for Christmas 2026 and Happy New Year 2027: Secret Santa, holiday wishes, greeting cards, resolution wheel, and countdowns.',
     heading: 'Seasonal Tools',
     summary:
       'Explore free, privacy-first holiday tools for Christmas 2026 and Happy New Year 2027.',
@@ -916,9 +920,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-2026',
-    title: 'Christmas 2026: Wishes, Gifts, Secret Santa & Free Tools | RandomPickFlow',
+    title: 'Christmas 2026: Secret Santa, Wishes & Tools | RandomPickFlow',
     description:
-      'Celebrate Christmas 2026 with free online tools. Includes our Secret Santa generator, personalized Christmas wishes, greeting card maker, gift ideas, games, and live countdown.',
+      'Celebrate Christmas 2026 with free online tools: Secret Santa generator, holiday wishes, card maker, gift ideas, party games, and countdown.',
     heading: 'Christmas 2026 Tools',
     summary:
       'Complete suite of Christmas 2026 tools: Secret Santa, wishes generator, card maker, gift picker, party games, and countdown.',
@@ -940,7 +944,7 @@ const PUBLIC_ROUTES = [
       'Live Christmas Countdown clock with timezone selector and snow animation',
       'Original holiday wishes across 5 recipient relationships, 7 styles, and 9 languages',
     ],
-    relatedSlugs: ['secret-santa-generator', 'christmas-wishes-generator', 'christmas-greeting-card-maker', 'christmas-countdown'],
+    relatedSlugs: ['secret-santa-generator', 'christmas-wishes-generator', 'christmas-greeting-card-maker', 'christmas-countdown', 'christmas-gift-picker', 'christmas-party-games', 'happy-new-year-2027'],
     faqs: [
       {
         q: 'What Christmas tools are available on RandomPickFlow?',
@@ -954,9 +958,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/secret-santa-generator',
-    title: 'Free Secret Santa Generator – Draw Names Online | RandomPickFlow',
+    title: 'Free Secret Santa Generator: Draw Names | RandomPickFlow',
     description:
-      'Free online Secret Santa generator with exclusion rules and no email required. Draw names for Christmas gift exchanges with instant private reveal and fair matching.',
+      'Free online Secret Santa generator with exclusion rules and no email required. Draw Christmas gift exchange names with private tap-to-reveal.',
     heading: 'Secret Santa Generator',
     summary:
       'Private, fair Secret Santa name drawings with custom exclusions and zero registration.',
@@ -996,9 +1000,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-wishes-generator',
-    title: 'Merry Christmas 2026 Wishes & Messages Generator | RandomPickFlow',
+    title: 'Merry Christmas 2026 Wishes & Messages | RandomPickFlow',
     description:
-      'Generate meaningful Merry Christmas wishes for 2026. Browse heartfelt, funny, romantic, and professional Christmas messages, quotes, WhatsApp status, and greetings.',
+      'Generate Merry Christmas 2026 wishes. Browse heartfelt, funny, romantic, and professional messages, quotes, and WhatsApp greetings.',
     heading: 'Christmas Wishes Generator',
     summary:
       'Heartfelt, funny, and professional Christmas wishes and messages for every loved one.',
@@ -1037,9 +1041,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-greeting-card-maker',
-    title: 'Free Christmas Card Maker 2026 – Personalize & Download | RandomPickFlow',
+    title: 'Free Christmas Card Maker 2026 & Download | RandomPickFlow',
     description:
-      'Design free Merry Christmas 2026 greeting cards online. Add your photo, custom festive text, choose premium holiday templates, and download high-resolution PNG or JPEG.',
+      'Design free Merry Christmas 2026 greeting cards online. Add your photo, customize festive text, choose templates, and download PNG or JPEG.',
     heading: 'Christmas Greeting Card Maker',
     summary:
       'Create custom Christmas 2026 greeting cards with photo upload, festive fonts, and instant export.',
@@ -1079,9 +1083,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-countdown',
-    title: 'Christmas Countdown 2026 – Days Until Christmas | RandomPickFlow',
+    title: 'Christmas Countdown 2026: Days Until Xmas | RandomPickFlow',
     description:
-      'Track how many days, hours, minutes, and seconds until Christmas Day 2026. Live interactive Christmas countdown timer with local timezones, fullscreen mode, and holiday snow.',
+      'Track days, hours, minutes, and seconds until Christmas Day 2026. Live countdown timer with local timezones, fullscreen mode, and snow.',
     heading: 'Christmas Countdown 2026',
     summary:
       'Live countdown clock to Christmas Day 2026 with timezone selection and festive snow animation.',
@@ -1121,9 +1125,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-gift-picker',
-    title: 'Christmas Gift Ideas 2026 – Free Gift Picker | RandomPickFlow',
+    title: 'Christmas Gift Ideas 2026: Free Picker | RandomPickFlow',
     description:
-      'Find the perfect holiday presents with our free Christmas gift picker and gift wheel. Filter gift ideas by budget, age, and recipient for Secret Santa, family, and colleagues.',
+      'Find holiday presents with our free Christmas gift picker and gift wheel. Filter ideas by budget and recipient for Secret Santa and family.',
     heading: 'Christmas Gift Picker',
     summary:
       'Discover thoughtful holiday gift ideas by budget, relationship, and interests or spin the gift wheel.',
@@ -1162,9 +1166,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/christmas-party-games',
-    title: 'Christmas Party Games 2026 – Free Random Game Picker | RandomPickFlow',
+    title: 'Christmas Party Games 2026: Trivia & Wheel | RandomPickFlow',
     description:
-      'Play free online Christmas party games for family gatherings and office parties. Features Christmas trivia, holiday truth or dare, charades, challenges, and interactive party wheels.',
+      'Play free online Christmas party games for family and office parties: Christmas trivia, holiday truth or dare, charades, and party wheel.',
     heading: 'Christmas Party Games',
     summary:
       'Holiday truth or dare, festive trivia, charades, challenges, and party wheel for holiday gatherings.',
@@ -1204,9 +1208,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/happy-new-year-2027',
-    title: 'Happy New Year 2027: Wishes, Photo Maker, Countdown & Resolution Wheel | RandomPickFlow',
+    title: 'Happy New Year 2027: Wishes, Cards & Tools | RandomPickFlow',
     description:
-      'Ring in Happy New Year 2027 with free online tools: multilingual New Year wishes, personalized greeting cards with names, 2027 photo frames, live countdown, and resolution wheel.',
+      'Ring in 2027 with free New Year tools: multilingual wishes, personalized greeting cards, photo frames, live countdown, and resolution wheel.',
     heading: 'Happy New Year 2027 Tools',
     summary:
       'Complete suite of Happy New Year 2027 tools: wishes, photo maker, countdown clock, resolution wheel, and party games.',
@@ -1228,7 +1232,7 @@ const PUBLIC_ROUTES = [
       'Accurate live New Year Countdown clock with global timezone support and midnight celebration',
       'Interactive 2027 Resolution Wheel covering fitness, career, savings, and wellness',
     ],
-    relatedSlugs: ['new-year-wishes-generator', 'new-year-wishes-with-name', 'new-year-countdown', 'new-year-resolution-wheel'],
+    relatedSlugs: ['new-year-wishes-generator', 'new-year-wishes-with-name', 'new-year-countdown', 'new-year-resolution-wheel', 'new-year-photo-maker', 'new-year-party-games', 'christmas-2026'],
     faqs: [
       {
         q: 'What New Year 2027 tools are available on RandomPickFlow?',
@@ -1242,9 +1246,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-wishes-generator',
-    title: 'Happy New Year 2027 Wishes: Messages, Quotes & Status in Multiple Languages | RandomPickFlow',
+    title: 'Happy New Year 2027 Wishes in 9 Languages | RandomPickFlow',
     description:
-      'Generate original Happy New Year 2027 wishes, greetings, and quotes. Browse multilingual New Year messages for friends, family, and colleagues in English, Hindi, Telugu, and more.',
+      'Generate Happy New Year 2027 wishes and quotes in English, Hindi, Telugu, Tamil, Spanish, and more for friends, family, and colleagues.',
     heading: 'New Year Wishes Generator',
     summary:
       'Original Happy New Year 2027 wishes in English, Hindi, Telugu, Tamil, and more languages.',
@@ -1284,9 +1288,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-wishes-with-name',
-    title: 'Happy New Year 2027 Wishes With Name: Personalized Card Maker | RandomPickFlow',
+    title: 'New Year 2027 Wishes With Name Card Maker | RandomPickFlow',
     description:
-      'Create personalized Happy New Year 2027 wishes with your name. Choose premium 2027 card templates, customize messages, download high-res images, and share personalized greeting links.',
+      'Create personalized Happy New Year 2027 wishes with your name. Pick 2027 card templates, download high-res PNGs, or share greeting links.',
     heading: 'New Year Wishes With Name',
     summary:
       'Create personalized Happy New Year 2027 greeting cards with your name and custom messages.',
@@ -1326,9 +1330,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-countdown',
-    title: 'New Year Countdown 2027: Live Midnight Clock & Fireworks Timer | RandomPickFlow',
+    title: 'New Year Countdown 2027: Live Midnight Clock | RandomPickFlow',
     description:
-      'Countdown to Happy New Year 2027 live. Track days, hours, minutes, and seconds until 2027 with local timezone support, fullscreen party mode, fireworks, and midnight celebration.',
+      'Live countdown to Happy New Year 2027. Track days, hours, minutes, and seconds with global timezones, fullscreen mode, and confetti.',
     heading: 'New Year Countdown 2027',
     summary:
       'Live countdown to 2027 with timezone selection, midnight fireworks, and fullscreen party mode.',
@@ -1368,9 +1372,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-resolution-wheel',
-    title: 'New Year Resolution Wheel 2027: Free Resolution Generator & Goals Picker | RandomPickFlow',
+    title: 'New Year Resolution Wheel 2027: Goals Picker | RandomPickFlow',
     description:
-      'Spin the 2027 New Year resolution wheel to discover actionable goals for fitness, career, finances, learning, and wellness. Customize entries or let chance pick your 2027 focus.',
+      'Spin the 2027 New Year resolution wheel for fitness, career, finance, and wellness goals. Customize slices or let chance pick your 2027 focus.',
     heading: 'New Year Resolution Wheel 2027',
     summary:
       'Spin the wheel to discover inspiring 2027 resolutions across fitness, career, finance, and wellness.',
@@ -1410,9 +1414,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-photo-maker',
-    title: 'New Year Photo Maker 2027: Free Happy New Year Photo Frames & Editor | RandomPickFlow',
+    title: 'New Year Photo Maker 2027: Frames & Editor | RandomPickFlow',
     description:
-      'Create Happy New Year 2027 photos online with festive frames, custom text, and local browser processing. Perfect for WhatsApp status, Instagram posts, stories, and wallpapers.',
+      'Create Happy New Year 2027 photos online with festive frames and custom text in your browser. Ideal for WhatsApp status and Instagram.',
     heading: 'New Year Photo Maker 2027',
     summary:
       'Add your photo into festive 2027 photo frames for WhatsApp status, Instagram, and wallpaper.',
@@ -1452,9 +1456,9 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/new-year-party-games',
-    title: 'New Year Party Games 2027: NYE Trivia, Truth or Dare & Party Wheel | RandomPickFlow',
+    title: 'New Year Party Games 2027: NYE Trivia & Wheel | RandomPickFlow',
     description:
-      'Free New Year’s Eve party games for 2027 celebrations. Features NYE trivia, year-in-review questions, truth or dare, charades, minute-to-win-it challenges, and interactive party wheels.',
+      'Free New Year’s Eve party games for 2027: NYE trivia, reflection and dares, charades, minute challenges, and interactive party wheel.',
     heading: 'New Year Party Games 2027',
     summary:
       'New Year’s Eve truth or dare, 2026 year-in-review trivia, charades, and party wheel challenges.',
@@ -1724,6 +1728,25 @@ function renderHtml(template, route) {
     },
   ];
 
+  if (route.path === '/') {
+    graph.push(
+      {
+        '@type': 'WebSite',
+        name: 'RandomPickFlow',
+        url: `${SITE_URL}/`,
+        description:
+          'Free privacy-first suite of random picker tools, wheel spinner, team generator, classroom selector, and seasonal holiday utilities.',
+      },
+      {
+        '@type': 'Organization',
+        name: 'RandomPickFlow',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/favicon.png`,
+        email: 'hello@randompickflow.online',
+      }
+    );
+  }
+
   if (Array.isArray(route.faqs) && route.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',
@@ -1794,6 +1817,103 @@ function renderHtml(template, route) {
   return html;
 }
 
+function getSitemapMeta(routePath) {
+  if (routePath === '/') return { changefreq: 'weekly', priority: '1.0' };
+  if (['/pickflow', '/seasonal-tools', '/christmas-2026', '/secret-santa-generator', '/happy-new-year-2027'].includes(routePath)) {
+    return { changefreq: 'weekly', priority: '0.95' };
+  }
+  if (
+    [
+      '/random-name-picker', '/random-team-generator', '/random-number-generator',
+      '/yes-or-no-wheel', '/giveaway-picker', '/classroom-picker',
+      '/christmas-wishes-generator', '/christmas-greeting-card-maker', '/christmas-countdown',
+      '/new-year-wishes-generator', '/new-year-wishes-with-name', '/new-year-countdown', '/new-year-resolution-wheel',
+    ].includes(routePath)
+  ) {
+    return { changefreq: 'weekly', priority: '0.9' };
+  }
+  if (
+    [
+      '/random-image-picker', '/coin-flip', '/dice-roller', '/templates', '/wheel-of-names-alternative',
+      '/christmas-gift-picker', '/christmas-party-games', '/new-year-photo-maker', '/new-year-party-games',
+    ].includes(routePath)
+  ) {
+    return { changefreq: 'weekly', priority: '0.85' };
+  }
+  if (['/random-letter-generator', '/random-color-picker', '/random-date-generator'].includes(routePath)) {
+    return { changefreq: 'weekly', priority: '0.8' };
+  }
+  if (routePath === '/about') return { changefreq: 'monthly', priority: '0.5' };
+  if (routePath === '/contact') return { changefreq: 'monthly', priority: '0.4' };
+  return { changefreq: 'monthly', priority: '0.3' };
+}
+
+function computeRouteContentHash(route) {
+  const payload = JSON.stringify({
+    path: route.path,
+    title: route.title,
+    description: route.description,
+    heading: route.heading,
+    summary: route.summary,
+    intro: route.intro || '',
+    workspaceDescription: route.workspaceDescription || '',
+    howToSteps: route.howToSteps || [],
+    useCases: route.useCases || [],
+    highlights: route.highlights || [],
+    faqs: route.faqs || [],
+    bodyHtml: route.bodyHtml || '',
+    comparisonTable: route.comparisonTable || [],
+    relatedSlugs: route.relatedSlugs || [],
+  });
+  return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 16);
+}
+
+function syncSitemapWithManifest(routes) {
+  const today = new Date().toISOString().slice(0, 10);
+  let prevManifest = {};
+  if (fs.existsSync(MANIFEST_PATH)) {
+    try {
+      prevManifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    } catch {
+      prevManifest = {};
+    }
+  }
+
+  const nextManifest = {};
+  const indexedRoutes = routes.filter((r) => !r.noIndex && !r.is404);
+  const urlLines = indexedRoutes.map((route) => {
+    const loc = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
+    const hash = computeRouteContentHash(route);
+    const prev = prevManifest[loc];
+    const lastmod = prev && prev.hash === hash && prev.lastmod ? prev.lastmod : today;
+    nextManifest[loc] = { hash, lastmod };
+    const { changefreq, priority } = getSitemapMeta(route.path);
+    return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  });
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlLines.join('\n')}\n</urlset>\n`;
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  console.log(`[prerender] Synced sitemap.xml (${indexedRoutes.length} URLs with content-hash lastmod)`);
+}
+
+const EMBED_ROUTES = [
+  { slug: 'spin-the-wheel', name: 'Spin the Wheel' },
+  { slug: 'random-name-picker', name: 'Random Name Picker' },
+  { slug: 'random-number-generator', name: 'Random Number Generator' },
+  { slug: 'yes-or-no-wheel', name: 'Yes or No Wheel' },
+  { slug: 'coin-flip', name: 'Coin Flip' },
+  { slug: 'dice-roller', name: 'Dice Roller' },
+].map((item) => ({
+  path: `/embed/${item.slug}`,
+  title: `${item.name} Embed | RandomPickFlow`,
+  description: `Lightweight embeddable ${item.name} powered by RandomPickFlow.`,
+  heading: item.name,
+  summary: `Embeddable ${item.name} tool.`,
+  noIndex: true,
+}));
+
 function main() {
   const indexHtmlPath = path.join(DIST_DIR, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
@@ -1813,6 +1933,17 @@ function main() {
     }
     generatedCount++;
   }
+
+  for (const embedRoute of EMBED_ROUTES) {
+    const html = renderHtml(template, embedRoute);
+    const routeDir = path.join(DIST_DIR, embedRoute.path.replace(/^\/+/, ''));
+    fs.mkdirSync(routeDir, { recursive: true });
+    fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf8');
+    generatedCount++;
+  }
+
+  // Sync public/sitemap.xml + dist/sitemap.xml with content-hash lastmod tracking
+  syncSitemapWithManifest(PUBLIC_ROUTES);
 
   // Generate true static 404.html for static hosts (Cloudflare Pages, Vercel, Netlify, Nginx)
   const notFoundHtml = renderHtml(template, {

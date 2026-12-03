@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '../../config/site';
 import { ToolFaq } from '../../types';
 import { trackEvent, trackPageView } from '../../lib/analytics/tracker';
+import { useAppStore } from '../../stores/useAppStore';
 
 export interface GenericFaqItem {
   question?: string;
@@ -137,6 +138,9 @@ export function SeoHead({
     if (toolSlug && lastTrackedToolKeyRef.current !== nextToolKey) {
       lastTrackedToolKeyRef.current = nextToolKey;
       trackEvent('tool_viewed', { tool: toolSlug });
+      if (!pathname.startsWith('/embed/')) {
+        useAppStore.getState().recordToolVisit(pathname);
+      }
     }
   }, [title, description, noIndex, pathname, toolSlug, faqsKey, breadcrumbsKey]);
 

@@ -23,18 +23,18 @@ export function SeasonalToolsHubPage({
   const seoTitle =
     customTitle ||
     (canonicalPath === '/christmas-2026'
-      ? 'Christmas 2026: Wishes, Gifts, Secret Santa & Free Tools | RandomPickFlow'
+      ? 'Christmas 2026: Secret Santa, Wishes & Tools | RandomPickFlow'
       : canonicalPath === '/happy-new-year-2027'
-        ? 'Happy New Year 2027: Wishes, Photo Maker, Countdown & Resolution Wheel | RandomPickFlow'
-        : 'Seasonal Tools: Free Holiday, Christmas & New Year Pickers | RandomPickFlow');
+        ? 'Happy New Year 2027: Wishes, Cards & Tools | RandomPickFlow'
+        : 'Seasonal Tools: Christmas & New Year 2027 | RandomPickFlow');
 
   const seoDescription =
     customDescription ||
     (canonicalPath === '/christmas-2026'
-      ? 'Celebrate Christmas 2026 with free online tools. Includes Secret Santa generator, holiday wishes, greeting card maker, gift ideas, party games, and live countdown.'
+      ? 'Celebrate Christmas 2026 with free online tools: Secret Santa generator, holiday wishes, card maker, gift ideas, party games, and countdown.'
       : canonicalPath === '/happy-new-year-2027'
-        ? 'Ring in Happy New Year 2027 with free online tools: multilingual New Year wishes, personalized greeting cards with names, 2027 photo frames, live countdown, and resolution wheel.'
-        : 'Discover free seasonal online tools for Christmas 2026 and Happy New Year 2027. Includes Secret Santa generator, holiday wishes, greeting cards, resolution wheels, and live countdown timers.');
+        ? 'Ring in 2027 with free New Year tools: multilingual wishes, personalized greeting cards, photo frames, live countdown, and resolution wheel.'
+        : 'Free seasonal tools for Christmas 2026 and Happy New Year 2027: Secret Santa, holiday wishes, greeting cards, resolution wheel, and countdowns.');
 
   const h1Title =
     canonicalPath === '/christmas-2026'
@@ -192,6 +192,13 @@ export function SeasonalToolsHubPage({
                 </div>
               ))}
             </div>
+          </div>
+          <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Explore Evergreen Tools:</span>
+            <Link to="/" className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-violet-400 text-slate-700 dark:text-slate-300">Spin the Wheel</Link>
+            <Link to="/random-name-picker" className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-violet-400 text-slate-700 dark:text-slate-300">Random Name Picker</Link>
+            <Link to="/random-team-generator" className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-violet-400 text-slate-700 dark:text-slate-300">Random Team Generator</Link>
+            <Link to="/giveaway-picker" className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-violet-400 text-slate-700 dark:text-slate-300">Giveaway Picker</Link>
           </div>
         </section>
       </section>

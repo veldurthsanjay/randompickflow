@@ -45,8 +45,8 @@ export function TemplatesPage() {
   return (
     <>
       <SeoHead
-        title="Wheel Templates Library: Ready-to-Spin Presets | RandomPickFlow"
-        description="Browse ready-made random wheel templates for classrooms, giveaways, dinner decisions, office lucky draws, fitness circuits, and party games. Preview and launch instantly."
+        title="Wheel Templates: 12 Ready-to-Spin Presets | RandomPickFlow"
+        description="Browse 12 ready-to-spin wheel templates for classrooms, giveaways, dinner decisions, games, and team icebreakers."
         toolSlug="templates"
         breadcrumbs={[
           { name: 'Home', path: '/' },

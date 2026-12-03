@@ -19,6 +19,8 @@ import {
 } from '../../lib/export/exporter';
 import { trackEvent } from '../../lib/analytics/tracker';
 import { useDialogFocusTrap } from '../../hooks/useDialogFocusTrap';
+import { ShareActions } from '../share/ShareActions';
+import { SITE_CONFIG } from '../../config/site';
 
 interface WinnerModalProps {
   record: WinnerRecord | null;
@@ -210,7 +212,7 @@ export function WinnerModal({
 
         {/* Single Scrollable Winner Showcase */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 sm:py-5">
-          <div className="py-5 sm:py-6 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-center">
+          <div data-no-translate="true" className="py-5 sm:py-6 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-center">
             {record.winners.length === 1 ? (
               <div className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white break-words">
                 {record.winners[0].label}
@@ -310,6 +312,15 @@ export function WinnerModal({
               <Share2 className="w-3.5 h-3.5" />
               <span>{shared ? 'Summary Copied' : 'Share'}</span>
             </button>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <ShareActions
+              title={heading}
+              shareText={`${heading}: ${winnerLabels.join(', ')} (via RandomPickFlow)`}
+              url={typeof window !== 'undefined' ? `${SITE_CONFIG.url}${window.location.pathname}` : SITE_CONFIG.url}
+              toolSlug="winner-modal"
+            />
           </div>
         </div>
       </div>

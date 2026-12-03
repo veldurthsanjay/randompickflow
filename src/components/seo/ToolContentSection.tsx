@@ -6,6 +6,7 @@ import { TOOLS } from '../../config/tools';
 import { AdSlot } from '../ads/AdSlot';
 import { ToolDiscoveryCard } from '../tools/ToolDiscoveryCard';
 import { RelatedToolsCarousel } from '../tools/RelatedToolsCarousel';
+import { EmbedCodeSection } from '../share/EmbedCodeSection';
 import { useAppStore } from '../../stores/useAppStore';
 
 interface ToolContentSectionProps {
@@ -99,6 +100,9 @@ export function ToolContentSection({ tool, showAllToolsExplorer = false }: ToolC
           </div>
         </section>
       )}
+
+      {/* Embeddable Widget (for supported public tools) */}
+      <EmbedCodeSection toolSlug={tool.slug} toolName={tool.name} />
 
       {/* FAQs */}
       <section className="space-y-5 max-w-3xl">

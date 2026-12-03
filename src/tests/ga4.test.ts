@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   __resetAnalyticsTrackerForTests,
+  classifyReferralSource,
   DEFAULT_GA_MEASUREMENT_ID,
   getAnalyticsConfig,
   getSanitizedCanonicalUrl,
   SafeAnalyticsEvent,
   sanitizeAnalyticsParams,
+  sanitizeExternalReferrer,
   saveConsentState,
   syncAnalyticsConsent,
   trackEvent,
@@ -346,5 +348,60 @@ describe('Google Analytics 4 (GA4) Integration & Google Basic Consent Mode', () 
       expect(eventNames).toContain(required);
     }
     expect(eventsFired.length).toBe(13);
+  });
+
+  it('sanitizes external referrers and classifies AI, search, and social referrals without leaking query strings', () => {
+    expect(sanitizeExternalReferrer('https://chatgpt.com/c/secret-id?foo=bar')).toBe('https://chatgpt.com/');
+    expect(sanitizeExternalReferrer('https://randompickflow.online/?wheel=secret')).toBe('');
+    expect(sanitizeExternalReferrer('javascript:alert(1)')).toBe('');
+
+    expect(classifyReferralSource('https://chatgpt.com/')).toEqual({
+      referral_source: 'chatgpt',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('', '?utm_source=chatgpt.com')).toEqual({
+      referral_source: 'chatgpt',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://www.perplexity.ai/search/123')).toEqual({
+      referral_source: 'perplexity',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://gemini.google.com/app')).toEqual({
+      referral_source: 'gemini',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://copilot.microsoft.com/')).toEqual({
+      referral_source: 'copilot',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://claude.ai/chat/abc')).toEqual({
+      referral_source: 'claude',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://grok.com/')).toEqual({
+      referral_source: 'grok',
+      referral_category: 'ai_search',
+    });
+    expect(classifyReferralSource('https://www.google.com/search?q=spin+the+wheel')).toEqual({
+      referral_source: 'google',
+      referral_category: 'organic_search',
+    });
+    expect(classifyReferralSource('https://www.bing.com/')).toEqual({
+      referral_source: 'bing',
+      referral_category: 'organic_search',
+    });
+    expect(classifyReferralSource('https://duckduckgo.com/')).toEqual({
+      referral_source: 'duckduckgo',
+      referral_category: 'organic_search',
+    });
+    expect(classifyReferralSource('https://www.reddit.com/r/teachers')).toEqual({
+      referral_source: 'reddit',
+      referral_category: 'social',
+    });
+    expect(classifyReferralSource('')).toEqual({
+      referral_source: 'direct',
+      referral_category: 'direct',
+    });
   });
 });

@@ -8,5 +8,6 @@ User-agent: *
 Allow: /
 Disallow: /saved-wheels
 Disallow: /live/
+Disallow: /embed/
 
 Sitemap: https://randompickflow.online/sitemap.xml

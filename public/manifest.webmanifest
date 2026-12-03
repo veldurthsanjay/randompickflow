@@ -1,0 +1,66 @@
+{
+  "name": "RandomPickFlow — Free Random Picker Tools",
+  "short_name": "RandomPickFlow",
+  "description": "Free spin the wheel, random name picker, team generator, classroom picker, and seasonal tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Spin the Wheel",
+      "short_name": "Wheel",
+      "description": "Open the interactive Spin the Wheel picker",
+      "url": "/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Random Name Picker",
+      "short_name": "Names",
+      "description": "Pick random winners from any name list",
+      "url": "/random-name-picker",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Random Team Generator",
+      "short_name": "Teams",
+      "description": "Split participants into balanced random teams",
+      "url": "/random-team-generator",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Christmas 2026 Hub",
+      "short_name": "Christmas",
+      "description": "Christmas countdown, Secret Santa, and greetings",
+      "url": "/christmas-2026",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

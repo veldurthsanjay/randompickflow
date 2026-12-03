@@ -1882,9 +1882,10 @@ describe('Final Release Audit: Regression Verification (BUG-01 through BUG-09)',
     expect(favBuf.readUInt32BE(20)).toBe(96);
 
     const indexHtmlText = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    const iconTags = indexHtmlText.match(/<link[^>]*rel=["'][^"']*icon[^"']*["'][^>]*>/gi) || [];
+    const iconTags = indexHtmlText.match(/<link[^>]*rel=["']icon["'][^>]*>/gi) || [];
     expect(iconTags).toHaveLength(1);
     expect(iconTags[0]).toBe('<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />');
+    expect(indexHtmlText).toContain('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />');
 
     const robotsTxt = fs.readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
     expect(robotsTxt).not.toContain('/favicon');
@@ -1991,6 +1992,83 @@ describe('Segment Text Color Customization (White, Black, Red, Blue & Auto Contr
     expect(drawerSrc).toContain('Auto Contrast');
     expect(drawerSrc).toContain('Custom Color');
     expect(drawerSrc).toContain('onInput={(e) => selectCustomTextColor');
+  });
+
+  it('generates valid QR code matrices and enforces embed route security isolation', async () => {
+    const { generateQrMatrix } = await import('../lib/export/qr');
+    const m = generateQrMatrix('https://randompickflow.online/');
+    expect(m.length).toBeGreaterThanOrEqual(21);
+    expect(m.length).toBe(m[0].length);
+    // Top-left finder pattern corner must be dark
+    expect(m[0][0]).toBe(true);
+    expect(m[0][6]).toBe(true);
+    expect(m[6][0]).toBe(true);
+
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const root = path.resolve(import.meta.dirname, '..', '..');
+    const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf8');
+    expect(headers).toContain('X-Frame-Options: SAMEORIGIN');
+    expect(headers).toContain("frame-ancestors 'self'");
+    expect(headers).toContain('/embed/*');
+    expect(headers).toContain('! X-Frame-Options');
+    expect(headers).toContain('frame-ancestors *');
+  });
+
+  it('provides all 22 languages with Russian priority, RTL Arabic/Urdu, Italian/Turkish preserved, and 100% dictionary key parity', async () => {
+    const { SITE_LANGUAGES, getLanguageMeta } = await import('../lib/i18n/languages');
+    const { UI_TRANSLATIONS } = await import('../lib/i18n/dictionaries');
+
+    expect(SITE_LANGUAGES).toHaveLength(22);
+    expect(SITE_LANGUAGES.some((l) => l.code === 'ru')).toBe(true);
+    expect(SITE_LANGUAGES.some((l) => l.code === 'it')).toBe(true);
+    expect(SITE_LANGUAGES.some((l) => l.code === 'tr')).toBe(true);
+    expect(SITE_LANGUAGES.some((l) => l.code === 'gu')).toBe(true);
+    expect(SITE_LANGUAGES.some((l) => l.code === 'ur')).toBe(true);
+    expect(getLanguageMeta('ar').dir).toBe('rtl');
+    expect(getLanguageMeta('ur').dir).toBe('rtl');
+    expect(getLanguageMeta('gu').dir).toBe('ltr');
+    expect(getLanguageMeta('ru').dir).toBe('ltr');
+    expect(getLanguageMeta('en').dir).toBe('ltr');
+
+    const baseKeys = Object.keys(UI_TRANSLATIONS.ru);
+    expect(baseKeys.length).toBeGreaterThanOrEqual(220);
+
+    for (const lang of SITE_LANGUAGES) {
+      if (lang.code === 'en') continue;
+      const dict = UI_TRANSLATIONS[lang.code];
+      expect(dict, `Missing dictionary for ${lang.code}`).toBeDefined();
+      const missing = baseKeys.filter((k) => !dict[k] || !String(dict[k]).trim());
+      expect(missing, `Missing keys for ${lang.code}: ${missing.slice(0, 5).join(', ')}`).toHaveLength(0);
+    }
+  });
+
+  it('ships complete PWA icons, manifest shortcuts, versioned sw.js cache, and safe embed numeric bounds', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const root = path.resolve(import.meta.dirname, '..', '..');
+
+    for (const icon of ['public/icon-192.png', 'public/icon-512.png', 'public/apple-touch-icon.png']) {
+      expect(fs.existsSync(path.join(root, icon)), `Missing ${icon}`).toBe(true);
+    }
+
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'public/manifest.webmanifest'), 'utf8'));
+    expect(manifest.icons.some((i: { sizes: string }) => i.sizes === '192x192')).toBe(true);
+    expect(manifest.icons.some((i: { sizes: string }) => i.sizes === '512x512')).toBe(true);
+    expect(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length).toBeGreaterThanOrEqual(4);
+
+    const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
+    expect(sw).toContain('rpf-static-v2');
+    expect(sw).toContain('/icon-192.png');
+    expect(sw).toContain('/icon-512.png');
+
+    const { clampEmbedRange, EMBED_NUMERIC_MAX, EMBED_NUMERIC_MIN } = await import('../pages/EmbedToolPage');
+    expect(clampEmbedRange(Number.NaN, Number.POSITIVE_INFINITY)).toEqual({ lo: 1, hi: 100, span: 100 });
+    expect(clampEmbedRange(50, 10)).toEqual({ lo: 10, hi: 50, span: 41 });
+    const huge = clampEmbedRange(-1e20, 1e20);
+    expect(huge.lo).toBe(EMBED_NUMERIC_MIN);
+    expect(huge.hi).toBeLessThanOrEqual(EMBED_NUMERIC_MAX);
+    expect(huge.span).toBeLessThanOrEqual(EMBED_NUMERIC_MAX + 1);
   });
 });
 
